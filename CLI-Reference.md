@@ -16,6 +16,7 @@ yby init
 2.  Baixa o Blueprint padrão.
 3.  Criptografa segredos iniciais com SOPS/Age.
 4.  Gera arquivos de configuração.
+5.  **Smart Path Patching:** Se instalado em subdiretório (ex: `infra/`), reescreve automaticamente paths do ArgoCD, Sensor e Workflows.
 
 ## `yby dev`
 

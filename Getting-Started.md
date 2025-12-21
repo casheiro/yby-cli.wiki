@@ -64,6 +64,21 @@ yby dev
 *   Seus segredos locais foram gerados e criptografados.
 *   Você tem um cluster pronto para receber seus serviços!
 
+## 🔌 Adotando em um Projeto Existente (Integration Mode)
+
+O Yby não precisa ser o dono de todo o repositório. Você pode integrá-lo em um monorepo ou projeto existente.
+
+1.  Entre na raiz do seu projeto (onde já existe a pasta `.git`):
+    ```bash
+    cd meu-monorepo
+    yby init
+    ```
+2.  O CLI detectará que o diretório não está vazio e perguntará:
+    > "Deseja integrar a infraestrutura do Yby neste projeto?"
+
+3.  Escolha o subdiretório de destino (padrão: `infra`).
+4.  **Mágica:** O Yby instalará os arquivos apenas na pasta `infra/` e ajustará automaticamente todos os caminhos no GitOps (ArgoCD) e CI/CD (GitHub Workflows) para funcionar nesse novo local.
+
 ---
 **Próximos Passos:**
 *   Aprenda sobre [[Core Concepts]].
