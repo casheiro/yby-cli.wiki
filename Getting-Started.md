@@ -1,0 +1,70 @@
+# Getting Started
+
+Comece a usar o **Yby CLI** em minutos.
+
+## 📋 Pré-requisitos
+
+Para utilizar todas as funcionalidades do Yby (especialmente o ambiente local `dev`), você precisará de:
+
+*   **Linux ou macOS** (Windows via WSL2 é suportado, mas experimental).
+*   **[Docker](https://docs.docker.com/get-docker/)**: Essencial para rodar o cluster local (k3d).
+*   **[Git](https://git-scm.com/downloads)**: Para versionamento.
+
+*Ferramentas que o Yby instala automaticamente se não encontrar:*
+*   *k3d*
+*   *kubectl*
+*   *Helm*
+
+## 🚀 Instalação
+
+### Método Recomendado (Script)
+
+A maneira mais rápida de começar. Baixa o binário e o coloca no seu PATH.
+
+```bash
+curl -sfL https://raw.githubusercontent.com/casheiro/yby-cli/main/install.sh | sh -
+```
+
+### Método para Desenvolvedores (Go)
+
+Se você já tem o ambiente Go configurado (1.22+):
+
+```bash
+go install github.com/casheiro/yby-cli/cmd/yby@latest
+```
+
+## 👶 Seu Primeiro Projeto
+
+Vamos criar uma infraestrutura completa do zero.
+
+### 1. Inicialize o Projeto
+
+Crie uma pasta vazia e rode o comando de inicialização:
+
+```bash
+mkdir meu-app && cd meu-app
+yby init
+```
+
+O CLI fará perguntas interativas para configurar seu **Blueprint** (tipo de projeto, repositório git, etc.).
+
+### 2. Suba o Ambiente (`dev`)
+
+A mágica acontece aqui. Este comando sobe um cluster Kubernetes local, instala o ArgoCD, configura a rede e prepara tudo para você codar.
+
+```bash
+yby dev
+```
+
+> **Dica**: A primeira execução pode levar alguns minutos enquanto baixa as imagens Docker. Pegue um ☕.
+
+### 3. O que acontece agora?
+
+*   O **ArgoCD** está rodando e sincronizando sua infraestrutura.
+*   Seus segredos locais foram gerados e criptografados.
+*   Você tem um cluster pronto para receber seus serviços!
+
+---
+**Próximos Passos:**
+*   Aprenda sobre [[Core Concepts]].
+*   Veja a [[CLI Reference]] completa.

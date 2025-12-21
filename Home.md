@@ -1,1 +1,33 @@
-Welcome to the yby-cli wiki!
+# Yby CLI Wiki
+
+Bem-vindo à Wiki oficial do **Yby CLI**!
+
+> **Mantido com ❤️ pela [Casheiro](https://github.com/casheiro)**
+
+## 🌱 O que é o Yby?
+
+O **Yby** (tupi-guarani para "Terra") é um ecossistema projetado para remover o atrito do desenvolvimento moderno em nuvem. A **Yby CLI** é a sua porta de entrada para esse mundo.
+
+Ela abstrai a complexidade brutal de configurar e manter clusters Kubernetes, pipelines de CI/CD (ArgoCD), observabilidade e auto-scaling, empacotando tudo em comandos simples e intuitivos.
+
+## ✨ Filosofia "Zero Touch"
+
+Acreditamos que desenvolvedores não deveriam gastar dias configurando arquivos YAML apenas para ver um "Hello World".
+
+*   **Zero Configuração Inicial**: `yby init` cria tudo que você precisa.
+*   **Zero Manutenção de Infra**: O ecossistema se auto-repara.
+*   **Zero Curva de Aprendizado**: Abstrações focadas em DX (Developer Experience).
+
+## 🚀 Comece Agora
+
+*   **[[Getting Started]]**: Instale a CLI e inicie seu primeiro projeto em 5 minutos.
+*   **[[Core Concepts]]**: Entenda a mágica por trás dos contextos e blueprints.
+*   **[[CLI Reference]]**: Explore todos os comandos disponíveis.
+
+## 🏗️ Para Arquitetos e DevOps
+
+*   **[[Architecture]]**: Mergulhe no design do sistema (k3d, ArgoCD, KEDA, Kepler).
+*   **[[Troubleshooting]]**: Resolva problemas comuns e aprenda a diagnosticar a saúde do cluster.
+
+---
+*Este projeto é open-source e contribuições são bem-vindas! Confira nosso [Guia de Contribuição](https://github.com/casheiro/yby-cli/blob/main/CONTRIBUTING.md).*
