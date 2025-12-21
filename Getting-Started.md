@@ -42,7 +42,7 @@ Vamos criar uma infraestrutura completa do zero.
 Crie uma pasta vazia e rode o comando de inicialização:
 
 ```bash
-mkdir meu-app && cd meu-app
+mkdir meu-app; cd meu-app
 yby init
 ```
 
