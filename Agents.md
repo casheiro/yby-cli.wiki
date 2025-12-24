@@ -1,6 +1,6 @@
 # Conheça a Squad (Agentes de IA)
 
-O `yby-cli` é desenvolvido por um "Squad of One" (Você) amplificado por Agentes de IA. Conheça seus papéis:
+O `yby-cli` é desenvolvido por um "Squad of One" amplificado por Agentes de IA. Conheça seus papéis:
 
 ## 1. Governance Steward
 🤖 **O Bibliotecário**

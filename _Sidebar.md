@@ -2,5 +2,7 @@
 * [[Getting Started]]
 * [[Core Concepts]]
 * [[CLI Reference]]
+* [[Agents]]
+* [[Governance]]
 * [[Architecture]]
 * [[Troubleshooting]]

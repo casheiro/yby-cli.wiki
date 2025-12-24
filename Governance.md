@@ -3,7 +3,7 @@
 Este projeto utiliza um sistema de **Governança Semântica** baseado em arquivos Markdown residindo em `.synapstor/`.
 
 ## 1. O que são UKIs?
-**Units of Knowledge Intelligence (UKI)** são a menor unidade de conhecimento rastreável do projeto. Elas evitam que regras fiquem "implícitas" na cabeça das pessoas ou perdidas em chats.
+**Units of Knowledge Interlinked (UKI)** são a menor unidade de conhecimento rastreável do projeto. Elas evitam que regras fiquem "implícitas" na cabeça das pessoas ou perdidas em chats.
 
 ### Tipos de UKI
 - **Regra (Rule):** "Não pode dar commit direto na main".
