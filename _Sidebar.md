@@ -5,5 +5,5 @@
 * [[Agents]]
 * [[Governance]]
 * [[Architecture]]
-* [[Secure Architecture]]
+* [[Security Architecture]]
 * [[Troubleshooting]]
