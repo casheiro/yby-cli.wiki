@@ -51,6 +51,7 @@ O CLI fará perguntas interativas para configurar seu **Blueprint** (tipo de pro
 ### 2. Suba o Ambiente (`dev`)
 
 A mágica acontece aqui. Este comando sobe um cluster Kubernetes local, instala o ArgoCD, configura a rede e prepara tudo para você codar.
+> **Importante:** Este comando é exclusivo para desenvolvimento local. Para staging/prod, use `yby bootstrap cluster`.
 
 ```bash
 yby dev

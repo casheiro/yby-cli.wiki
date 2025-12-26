@@ -16,13 +16,14 @@ yby init
 2.  Baixa o Blueprint padrão.
 3.  Criptografa segredos iniciais com SOPS/Age.
 4.  Gera arquivos de configuração.
-5.  **Smart Path Patching:** Se instalado em subdiretório (ex: `infra/`), reescreve automaticamente paths do ArgoCD, Sensor e Workflows.
+5.  **Smart Path Patching:** Detecta onde a infraestrutura foi instalada (raiz, `infra/`, ou qualquer subdiretório) e ajusta automaticamente os paths do ArgoCD, Sensor e Workflows.
 
 ## `yby dev`
 
 Sobe o ambiente de desenvolvimento local.
 *   Interativo: Não (log streaming)
 *   Requer Cluster: Cria um se não existir
+*   **Restrição:** Disponível apenas no contexto `local`.
 
 ```bash
 yby dev
