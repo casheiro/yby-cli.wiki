@@ -2,24 +2,31 @@
 
 Entenda os pilares que tornam o Yby poderoso e simples.
 
-## 🏗️ Blueprints
+## 🏗️ Scaffold Engine
 
-Um **Blueprint** é a "receita" do seu projeto. Ele define:
-*   Quais ferramentas instalar (ArgoCD, Prometheus, etc.).
-*   A estrutura inicial de diretórios.
-*   Configurações padrão.
+O Yby substituiu o conceito estático de "Blueprints" por uma **Engine de Scaffold Dinâmica**.
+Ao rodar `yby init`, você compõe seu projeto escolhendo:
 
-Quando você roda `yby init`, está escolhendo e instanciando um Blueprint. Isso garante padronização entre todos os projetos da organização.
+1.  **Topologia**:
+    *   `single`: Apenas Produção. Simples e direto.
+    *   `standard`: Local + Prod. Ideal para projetos pequenos.
+    *   `complete`: Local → Dev → Staging → Prod. Fluxo completo de promoção.
 
-## 🌍 Contextos
+2.  **Workflow Pattern**:
+    *   `essential`: O mínimo para garantir qualidade (Lint/Test).
+    *   `gitflow`: Release automatizado, branches de feature, tag semântica.
+    *   `trunkbased`: Releases frequentes direto da main.
 
-O Yby gerencia diferentes "Contextos" para isolar configurações entre ambientes.
+## 🌍 Gestão de Ambientes
 
-*   **local**: Seu playground. Roda no k3d na sua máquina. Tudo é efêmero.
-*   **staging**: Ambiente de homologação, espelha a produção.
-*   **prod**: O ambiente real, onde seus usuários finais acessam o serviço.
+O Yby agora trata **Ambientes como Cidadãos de Primeira Classe**.
+Nada de arquivos `.env` soltos e perigosos.
 
-Use `yby context set <env>` para alternar entre eles. A CLI ajusta automaticamente qual cluster Kubernetes ela está controlando.
+*   Toda configuração de ambiente reside em `.yby/environments.yaml`.
+*   Cada ambiente possui seu próprio arquivo de valores em `config/values-<env>.yaml`.
+*   Use `yby env create <nome>` para escalar sua infraestrutura facilmente.
+
+Use `yby env use <env>` para alternar contextos. A CLI automaticamente aponta o `kubectl` e `helm` para o cluster correto.
 
 ## 🔄 GitOps (via ArgoCD)
 

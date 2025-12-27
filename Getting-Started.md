@@ -33,18 +33,30 @@ Se você já tem o ambiente Go configurado (1.22+):
 go install github.com/casheiro/yby-cli/cmd/yby@latest
 ```
 
-## 👶 Seu Primeiro Projeto
+## 🏁 Iniciando um Novo Projeto
 
-Vamos criar uma infraestrutura completa do zero.
+A maneira mais rápida de começar é utilizando o wizard interativo.
 
-### 1. Inicialize o Projeto
+1.  Crie um diretório para seu projeto:
+    ```bash
+    mkdir meurepo
+    cd meurepo
+    git init
+    # Adicione remote origin se tiver
+    git remote add origin ...
+    ```
 
-Crie uma pasta vazia e rode o comando de inicialização:
+2.  Rode o comando de inicialização:
+    ```bash
+    yby init
+    ```
 
-```bash
-mkdir meu-app; cd meu-app
-yby init
-```
+3.  Responda as perguntas:
+    *   **Topologia**: Escolha `standard` (Local + Prod) se estiver testando.
+    *   **Workflow**: Escolha `gitflow` se quiser releases automatizados.
+    *   **Repo URL**: A URL HTTPS do seu repositório.
+
+O Yby vai gerar toda a estrutura de pastas (`infra/`, `.github/`, `.yby/`).
 
 O CLI fará perguntas interativas para configurar seu **Blueprint** (tipo de projeto, repositório git, etc.).
 
