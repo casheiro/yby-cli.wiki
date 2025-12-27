@@ -2,8 +2,10 @@
 * [[Getting Started]]
 * [[Core Concepts]]
 * [[CLI Reference]]
+* [[Migration Guide v2]]
 * [[Agents]]
 * [[Governance]]
 * [[Architecture]]
 * [[Security Architecture]]
 * [[Troubleshooting]]
+
