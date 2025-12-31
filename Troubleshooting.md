@@ -37,7 +37,7 @@ Geralmente culpa do Docker.
 ### 4. Deletei a pasta `infra` sem querer!
 Não entre em pânico. O mecanismo de **Auto-Repair** te salva.
 1.  Apenas rode `yby dev` novamente.
-2.  A CLI vai perceber que falta a pasta, baixar o blueprint original e reconstruir o que foi perdido.
+2.  A CLI vai detectar a falta de arquivos críticos e ativar o **Auto-Repair**, restaurando a estrutura original a partir dos arquivos embutidos no binário (offline) e reaplicando sua configuração.
 
 ### 5. "TLS handshake timeout" ou K3s instável
 Provavelmente **falta de memória RAM**.

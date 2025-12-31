@@ -94,7 +94,7 @@ spec:
 Por padrão, o Argo CD verifica mudanças a cada 3 minutos. Para deploys instantâneos (Push-to-Deploy), configure o Webhook usando o comando:
 
  ```bash
- yby webhook show
+ yby secret webhook
  ```
 
 Use o segredo retornado para configurar o Webhook no GitHub (Eventos de Push) apontando para o Ingress do ArgoCD.

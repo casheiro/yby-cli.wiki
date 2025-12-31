@@ -6,6 +6,7 @@ Comece a usar o **Yby CLI** em minutos.
 
 Para utilizar todas as funcionalidades do Yby (especialmente o ambiente local `dev`), você precisará de:
 
+*   **Hardware**: Mínimo de **4GB de RAM** e 2 CPUs (para rodar a stack completa).
 *   **Linux ou macOS** (Windows via WSL2 é suportado, mas experimental).
 *   **[Docker](https://docs.docker.com/get-docker/)**: Essencial para rodar o cluster local (k3d).
 *   **[Git](https://git-scm.com/downloads)**: Para versionamento.

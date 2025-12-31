@@ -9,11 +9,12 @@ Inicializa um novo projeto.
 *   Headless: Sim (via flags)
 
 ```bash
-yby init --topology standard --workflow gitflow --env dev
+yby init --topology standard --workflow gitflow --env dev --project-name meu-projeto
 ```
 **Flags Principais:**
 *   `--topology`: `single`, `standard`, `complete`
 *   `--workflow`: `essential`, `gitflow`, `trunkbased`
+*   `--project-name`: Define o slug do projeto (substitui derivação automática)
 *   `--include-ci`: Gera pipelines GitHub Actions (default: true)
 *   `--include-devcontainer`: Gera config para VSCode Remote (default: true)
 
@@ -28,7 +29,8 @@ Lista todos os ambientes cadastrados no projeto.
 Define o ambiente ativo. Ajusta KUBECONFIG se necessário.
 
 ### `yby env create <nome>`
-Cria um novo ambiente, registrando em `.yby/environments.yaml` e gerando `config/values-<nome>.yaml`.
+Cria um novo ambiente.
+`yby env create qa --type remote --description "Ambiente de QA"`
 
 ### `yby env show`
 Mostra detalhes do ambiente atual.
@@ -56,9 +58,10 @@ Verifica a saúde das ferramentas instaladas e dependências.
 yby doctor
 ```
 **Verificações:**
-*   Versões de ferramentas (Go, Docker, Helm, etc.).
-*   Acesso ao cluster Kubernetes.
-*   Conectividade de rede.
+*   **Recursos (Novo)**: Memória RAM disponível (>4GB recomendado).
+*   **Ferramentas**: Go, Docker (incluindo permissões de grupo), Helm, Kubeseal.
+*   **Conectividade**: Acesso ao cluster Kubernetes.
+*   **Integridade**: Validação de CRDs essenciais instalados.
 
 ## `yby status`
 
@@ -72,9 +75,52 @@ yby status
 *   Status do ArgoCD (Sync/Healthy).
 *   Métricas de KEDA e Kepler (se instalados).
 
-## `yby bootstrap cluster`
+## `yby dev`
+Inicia um ambiente de desenvolvimento local usando **k3d** e **Hybrid GitOps**.
+*   Exclusivo para uso local.
+*   Inicializa o Local Mirror Git Server (`localhost:3000`).
+*   Mantém sincronia bidirecional entre pasta local e cluster.
 
-Instala a infraestrutura base do Yby em um cluster Kubernetes *existente* (que não foi criado pelo `yby dev`). Útil para ambientes de Staging/Prod.
+```bash
+yby dev
+# Para resetar (destruir e recriar):
+yby dev --restart
+```
+
+## `yby access`
+Estabelece túneis seguros (port-forward) para os serviços do cluster.
+Mantém a conexão aberta até ser cancelada (`Ctrl+C`).
+
+```bash
+yby access
+# Especificando contexto
+yby access --context prod
+```
+**Serviços Acessados:**
+*   **Argo CD**: `localhost:8085`
+*   **MinIO**: `localhost:9000/9001`
+*   **Grafana**: `localhost:3000` (via Docker local)
+
+## `yby bootstrap`
+
+### `yby bootstrap vps`
+Provisiona um servidor Linux "do zero" para ser um node do cluster.
+Conecta via SSH, instala dependências (Docker, K3s) e configura o cluster.
+
+```bash
+# Modo Remoto (lê .env para IP/User)
+yby bootstrap vps
+
+# Modo Local (setup da própria máquina)
+sudo yby bootstrap vps --local
+```
+**Pré-requisitos**:
+*   Ubuntu 22.04+ (Recomendado)
+*   4GB RAM / 2 CPUs
+*   Acesso root/sudo
+
+### `yby bootstrap cluster`
+Instala a stack GitOps (ArgoCD, Workflows, Controllers) em um cluster Kubernetes *já existente* e conectado.
 
 ```bash
 yby bootstrap cluster

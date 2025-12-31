@@ -41,7 +41,7 @@ Você não faz `kubectl apply` manualmente. Você faz `git push`.
 A resiliência é fundamental no Yby.
 
 Se você acidentalmente deletar a pasta `infra/` ou arquivos críticos de configuração, o comando `yby dev` (e outros) detectará a corrupção.
-1.  Ele baixa os arquivos originais do Blueprint correspondente.
+1.  Ele restaura os arquivos originais a partir dos assets embutidos no binário (offline).
 2.  Restaura a estrutura de diretórios.
 3.  Reinjeta as configurações específicas do seu projeto (como a URL do git).
 
