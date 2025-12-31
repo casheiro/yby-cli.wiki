@@ -39,6 +39,32 @@ Não entre em pânico. O mecanismo de **Auto-Repair** te salva.
 1.  Apenas rode `yby dev` novamente.
 2.  A CLI vai perceber que falta a pasta, baixar o blueprint original e reconstruir o que foi perdido.
 
+### 5. "TLS handshake timeout" ou K3s instável
+Provavelmente **falta de memória RAM**.
+*   **Sintoma**: O cluster cai durante a instalação do ArgoCD.
+*   **Causa**: O stack completo consome ~3GB só no boot.
+*   **Solução**: Aumente a RAM da VM/Máquina para **4GB ou mais**.
+
+### 6. "permission denied while trying to connect to the Docker daemon"
+*   **Causa**: Seu usuário não está no grupo `docker`.
+*   **Solução**:
+    ```bash
+    sudo usermod -aG docker $USER
+    newgrp docker
+    ```
+
+### 7. "Error: type mismatch on headlamp" ou falha no Helm
+*   **Causa**: Dependências do chart não foram baixadas.
+*   **Solução**:
+    ```bash
+    cd infra/charts/bootstrap
+    helm dependency update
+    ```
+
+### 8. `yby access` parece travado
+*   **Comportamento Normal**: O comando mantém túneis ativos.
+*   **Ação**: Verifique se a linha "Tunnels established" apareceu. Pressione `Ctrl+C` quando quiser parar de acessar os serviços.
+
 ---
 **Ainda com problemas?**
 Abra uma [Issue no GitHub](https://github.com/casheiro/yby-cli/issues) com o output do `yby doctor`.
