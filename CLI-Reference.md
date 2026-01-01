@@ -89,18 +89,36 @@ yby dev --restart
 ```
 
 ## `yby access`
-Estabelece túneis seguros (port-forward) para os serviços do cluster.
-Mantém a conexão aberta até ser cancelada (`Ctrl+C`).
+Gera e injeta o `kubeconfig` do cluster (local ou remoto) no seu terminal.
+Facilita o acesso ao cluster sem precisar gerenciar arquivos config manualmente.
 
 ```bash
 yby access
-# Especificando contexto
-yby access --context prod
 ```
-**Serviços Acessados:**
-*   **Argo CD**: `localhost:8085`
-*   **MinIO**: `localhost:9000/9001`
-*   **Grafana**: `localhost:3000` (via Docker local)
+
+## `yby setup`
+Verifica e auxilia na instalação das dependências necessárias para rodar o ambiente localmente (kubectl, helm, k3d, direnv).
+
+```bash
+yby setup
+```
+
+## `yby secret`
+Utilitários para gerenciamento de segredos (Sealed Secrets, Webhooks, etc).
+
+### `yby secret seal`
+Helper interativo para criar e selar segredos Kubernetes. Gera o YAML criptografado pronto para commit.
+
+```bash
+yby secret seal
+```
+
+### `yby secret webhook`
+Gera ou exibe segredo do Webhook (ex: GitHub) para o Argo Events.
+
+```bash
+yby secret webhook github [secret-value]
+```
 
 ## `yby bootstrap`
 
