@@ -59,3 +59,25 @@ Este documento detalha as mudanças quebrando a compatibilidade (Breaking Change
     yby env list
     yby doctor
     ```
+
+## Migrando de `.env` para Manifesto
+
+Na v1, a configuração do VPS e cluster dependia de um arquivo `.env`.
+Na v2, adotamos **Infrastructure as Code** puro.
+
+### O que muda?
+1.  **Bootstrap VPS**: Use flags (`--host`, `--user`) ou defina no manifesto (futuro). O uso de `.env` gera aviso de depreciação.
+2.  **Ambientes**: Definidos em `.yby/environments.yaml`.
+3.  **Secrets**: Gerenciados via Sealed Secrets ou Vault, não variáveis de ambiente soltas.
+
+### Ação Necessária
+Se você tem scripts que dependem de `.env`, atualize-os para passar argumentos para a CLI:
+
+```bash
+# Antes
+# .env contém VPS_HOST=1.2.3.4
+yby bootstrap vps
+
+# Agora
+yby bootstrap vps --host 1.2.3.4 --user root
+```

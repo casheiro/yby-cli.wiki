@@ -61,22 +61,23 @@ O Yby vai gerar toda a estrutura de pastas (`infra/`, `.github/`, `.yby/`).
 
 O CLI fará perguntas interativas para configurar seu **Blueprint** (tipo de projeto, repositório git, etc.).
 
-### 2. Suba o Ambiente (`dev`)
+### 3. Ambiente Local (`yby dev`)
 
-A mágica acontece aqui. Este comando sobe um cluster Kubernetes local, instala o ArgoCD, configura a rede e prepara tudo para você codar.
-> **Importante:** Este comando é exclusivo para desenvolvimento local. Para staging/prod, use `yby bootstrap cluster`.
+Para iniciar o desenvolvimento local (offline):
 
 ```bash
 yby dev
 ```
 
-> **Dica**: A primeira execução pode levar alguns minutos enquanto baixa as imagens Docker. Pegue um ☕.
+Este comando:
+1.  Sobe um cluster `k3d` (se não existir).
+2.  Inicia um **Mirror Git** interno (sem precisar de GitHub).
+3.  Faz bootstrap do Argo CD apontando para este mirror.
+4.  Mantém seus arquivos locais sincronizados com o cluster.
 
-### 3. O que acontece agora?
+> **Dica**: Em monorepos, você pode rodar este comando da raiz do projeto, mesmo que a infra esteja em `infra/`.
 
-*   O **ArgoCD** está rodando e sincronizando sua infraestrutura.
-*   Seus segredos locais foram gerados e criptografados.
-*   Você tem um cluster pronto para receber seus serviços!
+### 4. Deploy em Produção
 
 ## 🔌 Adotando em um Projeto Existente (Integration Mode)
 

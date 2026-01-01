@@ -77,7 +77,8 @@ yby status
 
 ## `yby dev`
 Inicia um ambiente de desenvolvimento local usando **k3d** e **Hybrid GitOps**.
-*   Exclusivo para uso local.
+*   **Offline-First**: Não requer `GITHUB_REPO` ou tokens para rodar. Usa um Mirror Git interno.
+*   **Monorepo Aware**: Detecta automaticamente se a infra está em `infra/` ou na raiz.
 *   Inicializa o Local Mirror Git Server (`localhost:3000`).
 *   Mantém sincronia bidirecional entre pasta local e cluster.
 
@@ -108,12 +109,22 @@ Provisiona um servidor Linux "do zero" para ser um node do cluster.
 Conecta via SSH, instala dependências (Docker, K3s) e configura o cluster.
 
 ```bash
-# Modo Remoto (lê .env para IP/User)
-yby bootstrap vps
+# Modo Remoto (Uso de Flags - Recomendado)
+yby bootstrap vps --host 192.168.1.10 --user root --port 22
 
 # Modo Local (setup da própria máquina)
 sudo yby bootstrap vps --local
 ```
+
+**Flags Principais:**
+*   `--host`: IP ou Hostname do VPS.
+*   `--user`: Usuário SSH (default: root).
+*   `--port`: Porta SSH (default: 22).
+*   `--local`: Provisiona a própria máquina.
+*   `--k3s-version`: Define versão do K3s.
+
+> **Nota**: O uso de arquivo `.env` para este comando foi **depreciado**. Utilize flags ou manifesto `.yby/environments.yaml`.
+
 **Pré-requisitos**:
 *   Ubuntu 22.04+ (Recomendado)
 *   4GB RAM / 2 CPUs

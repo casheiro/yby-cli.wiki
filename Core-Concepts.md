@@ -28,6 +28,21 @@ Nada de arquivos `.env` soltos e perigosos.
 
 Use `yby env use <env>` para alternar contextos. A CLI automaticamente aponta o `kubectl` e `helm` para o cluster correto.
 
+### Gerenciamento de Contexto
+A fonte única da verdade para ambientes é o manifesto `.yby/environments.yaml`.
+Não utilizamos arquivos `.env` para configuração de infraestrutura, exceto como fallback legado (com aviso de depreciação).
+
+```yaml
+current: local
+environments:
+  local:
+    type: local
+    values: config/values-local.yaml
+  prod:
+    type: remote
+    values: config/values-prod.yaml
+```
+
 ## 🔄 GitOps (via ArgoCD)
 
 O Yby adota **GitOps** como fonte da verdade.
