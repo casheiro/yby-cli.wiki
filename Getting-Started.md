@@ -34,17 +34,22 @@ Se você já tem o ambiente Go configurado (1.22+):
 go install github.com/casheiro/yby-cli/cmd/yby@latest
 ```
 
+## ⚡ Setup Inicial (Essencial)
+
+Após instalar o binário, execute o setup para garantir que todas as dependências (k3d, kubectl, helm) estejam prontas.
+
+```bash
+yby setup
+```
+
 ## 🏁 Iniciando um Novo Projeto
 
 A maneira mais rápida de começar é utilizando o wizard interativo.
 
-1.  Crie um diretório para seu projeto:
+1.  Crie um diretório para seu projeto (ou use um existente):
     ```bash
-    mkdir meurepo
-    cd meurepo
+    mkdir meurepo && cd meurepo
     git init
-    # Adicione remote origin se tiver
-    git remote add origin ...
     ```
 
 2.  Rode o comando de inicialização:
@@ -52,49 +57,38 @@ A maneira mais rápida de começar é utilizando o wizard interativo.
     yby init
     ```
 
-3.  Responda as perguntas:
-    *   **Topologia**: Escolha `standard` (Local + Prod) se estiver testando.
-    *   **Workflow**: Escolha `gitflow` se quiser releases automatizados.
-    *   **Repo URL**: A URL HTTPS do seu repositório.
+3.  Responda as perguntas do Mago 🧙‍♂️:
+    *   **Diretório Alvo**: Escolha `.` (raiz) ou `infra` (para monorepos).
+    *   **Topologia**: Escolha `standard` (Local + Prod) para iniciar.
+    *   **Workflow**: `gitflow` é o recomendado para ciclos de release seguros.
+    *   **Git URL**: Indique seu repositório remoto (ou pule se estiver offline).
 
 O Yby vai gerar toda a estrutura de pastas (`infra/`, `.github/`, `.yby/`).
 
-O CLI fará perguntas interativas para configurar seu **Blueprint** (tipo de projeto, repositório git, etc.).
-
 ### 3. Ambiente Local (`yby dev`)
 
-Para iniciar o desenvolvimento local (offline):
+Para iniciar o desenvolvimento local:
 
 ```bash
 yby dev
 ```
 
-Este comando:
-1.  Sobe um cluster `k3d` (se não existir).
-2.  Inicia um **Mirror Git** interno (sem precisar de GitHub).
-3.  Faz bootstrap do Argo CD apontando para este mirror.
-4.  Mantém seus arquivos locais sincronizados com o cluster.
+Este comando sobe um cluster `k3d`, inicia o **Mirror Git** interno e configura o Argo CD.
 
-> **Dica**: Em monorepos, você pode rodar este comando da raiz do projeto, mesmo que a infra esteja em `infra/`.
+> **Modo Offline**: Se estiver sem internet, use `yby init --offline` e `yby dev` funcionará 100% localmente.
 
-### 4. Deploy em Produção
+## 🔌 Projetos Existentes (Monorepos)
 
-## 🔌 Adotando em um Projeto Existente (Integration Mode)
+Se você já tem um projeto (ex: backend em Node.js) e quer adicionar a infraestrutura do Yby:
 
-O Yby não precisa ser o dono de todo o repositório. Você pode integrá-lo em um monorepo ou projeto existente.
-
-1.  Entre na raiz do seu projeto (onde já existe a pasta `.git`):
+1.  Na raiz do repositório, rode:
     ```bash
-    cd meu-monorepo
-    yby init
+    yby init --target-dir infra
     ```
-2.  O CLI detectará que o diretório não está vazio e perguntará:
-    > "Deseja integrar a infraestrutura do Yby neste projeto?"
-
-3.  Escolha o subdiretório de destino (padrão: `infra`).
-4.  **Mágica:** O Yby instalará os arquivos apenas na pasta `infra/` e ajustará automaticamente todos os caminhos no GitOps (ArgoCD) e CI/CD (GitHub Workflows) para funcionar nesse novo local.
+2.  Isso criará a pasta `infra/` contendo todo o código Terraform/Kubernetes.
+3.  O CLI é inteligente: rode `yby dev` da raiz e ele detectará a infra automaticamente.
 
 ---
 **Próximos Passos:**
-*   Aprenda sobre [[Core Concepts]].
-*   Veja a [[CLI Reference]] completa.
+*   Veja a [[CLI Reference]] completa (lista de comandos).
+*   Entenda os [[Core Concepts]].

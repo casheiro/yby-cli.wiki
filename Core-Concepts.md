@@ -1,63 +1,62 @@
-# Core Concepts
+# Conceitos Core
 
-Entenda os pilares que tornam o Yby poderoso e simples.
+O **Yby** não é apenas um script de automação; é uma plataforma de engenharia construída sobre princípios sólidos. Entender estes conceitos é crucial para extrair o máximo da ferramenta.
 
-## 🏗️ Scaffold Engine
+## 🏗️ 1. A Engine de Blueprints (v2)
 
-O Yby substituiu o conceito estático de "Blueprints" por uma **Engine de Scaffold Dinâmica**.
-Ao rodar `yby init`, você compõe seu projeto escolhendo:
+Diferente de geradores estáticos (como Yeoman ou Cookiecutter), o Yby utiliza uma **Engine Dinâmica de Contexto**.
 
-1.  **Topologia**:
-    *   `single`: Apenas Produção. Simples e direto.
-    *   `standard`: Local + Prod. Ideal para projetos pequenos.
-    *   `complete`: Local → Dev → Staging → Prod. Fluxo completo de promoção.
+Ao rodar `yby init`, a ferramenta não apenas copia arquivos. Ela:
+1.  **Resolve o Contexto**: Analisa flags (`--topology`), ambiente (`--env`) e Git Remoto.
+2.  **Calcula Variáveis**: Deriva nomes de projeto, domínios e slugs automaticamente.
+3.  **Injeta Lógica**: Gera pipelines CI/CD condicionais (ex: GitHub Actions só são criados se `--include-ci` for true).
 
-2.  **Workflow Pattern**:
-    *   `essential`: O mínimo para garantir qualidade (Lint/Test).
-    *   `gitflow`: Release automatizado, branches de feature, tag semântica.
-    *   `trunkbased`: Releases frequentes direto da main.
+### Topologias Suportadas
 
-## 🌍 Gestão de Ambientes
+A topologia define a complexidade do seu ciclo de vida:
 
-O Yby agora trata **Ambientes como Cidadãos de Primeira Classe**.
-Nada de arquivos `.env` soltos e perigosos.
+| Topologia | Ambientes | Uso Ideal |
+| :--- | :--- | :--- |
+| **Simple** (`single`) | `prod` | Projetos pessoais, POCs rápidas. |
+| **Standard** (`standard`) | `local` → `prod` | Maioria dos microserviços. Desenvolva localmente, deploy direto. |
+| **Complete** (`complete`) | `local` → `dev` → `staging` → `prod` | Enterprise, Regulated Industries. |
 
-*   Toda configuração de ambiente reside em `.yby/environments.yaml`.
-*   Cada ambiente possui seu próprio arquivo de valores em `config/values-<env>.yaml`.
-*   Use `yby env create <nome>` para escalar sua infraestrutura facilmente.
+## 🌍 2. Contextos e Ambientes
 
-Use `yby env use <env>` para alternar contextos. A CLI automaticamente aponta o `kubectl` e `helm` para o cluster correto.
+O Yby elimina o "Inferno dos `.env`". A configuração da infraestrutura é tratada como código (IaC).
 
-### Gerenciamento de Contexto
-A fonte única da verdade para ambientes é o manifesto `.yby/environments.yaml`.
-Não utilizamos arquivos `.env` para configuração de infraestrutura, exceto como fallback legado (com aviso de depreciação).
+### O Manifesto `.yby/environments.yaml`
+
+Este é o cérebro do seu projeto. Ele mapeia nomes lógicos (`local`, `prod`) para configurações concretas.
 
 ```yaml
-current: local
+context: local  # Ambiente ativo no momento
+
 environments:
   local:
-    type: local
-    values: config/values-local.yaml
+    type: "local"     # Comportamento: Roda em k3d, usa Mirror Git interno
+    values: "config/values-local.yaml"
+  
   prod:
-    type: remote
-    values: config/values-prod.yaml
+    type: "remote"    # Comportamento: Conecta via SSH/API, usa Git Real (GitHub)
+    values: "config/values-prod.yaml"
 ```
 
-## 🔄 GitOps (via ArgoCD)
+### Arquivos de Valores (`values-*.yaml`)
 
-O Yby adota **GitOps** como fonte da verdade.
-*   **O Repositório Git é o Estado**: O que está no seu repositório Git DEVE ser o que está rodando no cluster.
-*   **Sincronização Automática**: O ArgoCD monitora seu repositório. Se você commitar uma mudança no YAML, o ArgoCD aplica essa mudança no cluster automaticamente.
+Cada ambiente possui seu próprio arquivo de valores, que segue a especificação Helm. Isso permite que você tenha:
+*   `local`: Réplicas=1, CPU=100m (Economia).
+*   `prod`: Réplicas=Autoscaling (1-10), CPU=1000m (Performance).
 
-Você não faz `kubectl apply` manualmente. Você faz `git push`.
+## 🪞 3. Arquitetura "Offline-First" (Mirror Git)
 
-## 🛡️ Auto-Repair (Auto-Reparo)
+Uma das maiores inovações do Yby v2 é a capacidade de rodar GitOps **sem internet** e **sem GitHub**.
 
-A resiliência é fundamental no Yby.
+### Como funciona?
+Quando você roda `yby dev`:
+1.  O CLI sobe um servidor Git leve dentro do cluster (`gitea` ou `git-server` minimalista).
+2.  Ele configura o Argo CD para observar esse servidor interno (`http://git-server...`), não o GitHub.
+3.  O `watchexec` (file watcher) sincroniza seus arquivos locais para esse servidor interno instantaneamente.
 
-Se você acidentalmente deletar a pasta `infra/` ou arquivos críticos de configuração, o comando `yby dev` (e outros) detectará a corrupção.
-1.  Ele restaura os arquivos originais a partir dos assets embutidos no binário (offline).
-2.  Restaura a estrutura de diretórios.
-3.  Reinjeta as configurações específicas do seu projeto (como a URL do git).
-
-Isso garante que seu ambiente de desenvolvimento seja quase inquebrável.
+**Resultado**: Você tem a experiência completa de GitOps (Commits, Sync, Rollbacks) rodando 100% no seu laptop, com feedback loop de milissegundos.
+```
