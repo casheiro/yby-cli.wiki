@@ -7,11 +7,13 @@
   - [Visão Geral](Architecture)
   - [Segurança](Security-Architecture)
   - [Governança (DevGovOps)](Governance)
-  - [Arquivos Gerados & Blueprint](Generated-Files)
-
-- **Operação**
-  - [Manual de Operações](Operations-Manual)
-  - [Guia: Monorepo & Secrets](Monorepo-and-Secrets)
+  - **Guides & Concepts**
+  - [AI-Native Infrastructure](AI-Agents)
+  - [Architecture Principles](Architecture-Principles)
+  - [DocOps Strategy](DocOps-Strategy)
+  - [Generated Files Structure](Generated-Files)
+  - [Monorepo & Secrets](Monorepo-and-Secrets)
+  - [Project Init Flow](Project-Init-Flow)
 <!-- CLI_REF_START -->
 - **CLI Reference**
   - [yby (root)](yby)
