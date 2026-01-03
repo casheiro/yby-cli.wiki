@@ -10,6 +10,11 @@ When you run `yby init`, the CLI acts as a "Virtual Architect" by connecting to 
 | **2** | **Google Gemini** | Env Var `GEMINI_API_KEY` |
 | **3** | **OpenAI / Anthropic** | Env Var `OPENAI_API_KEY` |
 
+**Manual Override**: You can force a specific provider using:
+```bash
+yby init --ai-provider gemini --description "..."
+```
+
 1.  **Inference**: It analyzes your `project-name` and selected options to infer your **Business Domain** (e.g., Fintech, E-Commerce) and **Risk Profile**.
 2.  **Context Injection**: It generates a rich `.synapstor` directory containing:
     *   **ADRs (Architecture Decision Records)**: Explaining *why* the infrastructure is set up this way.
