@@ -20,13 +20,15 @@ yby init [flags]
   # Modo Headless (CI/CD ou Scripts)
   yby init --project-name meu-app --git-repo https://github.com/org/repo.git --topology standard --workflow gitflow --target-dir infra
 
-  # Inicializar em monorepo existente
-  yby init --target-dir infra
+  # AI-Native Initialization
+  yby init --description "A secure payment gateway for crypto assets"
 ```
 
 ### Options
 
 ```
+      --ai-provider string     Force specific AI provider (ollama, gemini, openai)
+      --description string     Natural language description of the project (Enable AI generation)
       --domain string          Cluster base domain (default "yby.local")
       --email string           Admin email (default "admin@yby.local")
       --enable-keda            Enable KEDA module
