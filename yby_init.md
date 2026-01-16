@@ -40,6 +40,7 @@ yby init [flags]
   -h, --help                   help for init
       --include-ci             Enable CI/CD generation (default true)
       --include-devcontainer   Generate .devcontainer configuration
+      --non-interactive        Modo Não-Interativo: Falha se argumentos obrigatórios estiverem faltando (Ideal para VPS/CI)
       --offline                Modo Offline: Pula verificações de Git remoto e usa defaults locais
       --project-name string    Project Name/Slug (Override default derivation)
   -t, --target-dir string      Target directory for project initialization

@@ -18,7 +18,8 @@ yby setup [flags]
 ### Options
 
 ```
-  -h, --help   help for setup
+  -h, --help             help for setup
+      --profile string   Perfil de configuração: 'dev' (completo) ou 'server' (operações básicas) (default "dev")
 ```
 
 ### Options inherited from parent commands
