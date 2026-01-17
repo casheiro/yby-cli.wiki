@@ -37,3 +37,7 @@
 - **Guias**
   - [Migração v2](Migration-Guide-v2)
   - [Agentes IA](Agents)
+
+- **Extensibilidade**
+  - [Guia do Usuário](Plugin-Usage)
+  - [Guia do Desenvolvedor](Plugin-Developer-Guide)
