@@ -25,6 +25,7 @@ seguindo os princípios GitOps.
 * [yby env](yby_env.md)	 - Gerencia ambientes e contextos (dev, staging, prod)
 * [yby generate](yby_generate.md)	 - Gerar recursos e manifestos (alias: gen)
 * [yby init](yby_init.md)	 - Inicializa um novo projeto Yby (Scaffold)
+* [yby plugin](yby_plugin.md)	 - Gerencia plugins do YBY CLI
 * [yby secret](yby_secret.md)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
 * [yby setup](yby_setup.md)	 - Configura o ambiente de desenvolvimento local
 * [yby status](yby_status.md)	 - Verifica status do cluster e apps
