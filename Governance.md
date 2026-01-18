@@ -27,7 +27,7 @@
  
  ### UKIs (`.synapstor/.uki/`)
  
- **Units of Knowledge Intelligence (UKIs)** são a unidade atômica de conhecimento.
+ **Units of Knowledge Interlinked (UKIs)** são a unidade atômica de conhecimento.
  
  > **Exemplo**: Em vez de explicar em todo Pull Request que usamos "Conventional Commits", criamos uma UKI `UKI-COD-001` sobre padronização de commits. O agente lê isso e aplica automaticamente.
  
