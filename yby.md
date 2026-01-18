@@ -12,7 +12,7 @@ seguindo os princípios GitOps.
 ```
   -c, --context string   Define o contexto de execução (ex: local, staging, prod)
   -h, --help             help for yby
-  -t, --toggle           Help message for toggle
+  -t, --toggle           Mensagem de ajuda para alternância
 ```
 
 ### SEE ALSO
@@ -29,6 +29,7 @@ seguindo os princípios GitOps.
 * [yby secret](yby_secret.md)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
 * [yby setup](yby_setup.md)	 - Configura o ambiente de desenvolvimento local
 * [yby status](yby_status.md)	 - Verifica status do cluster e apps
+* [yby uki](yby_uki.md)	 - Gerencia Unidades de Conhecimento Interligada (UKIs)
 * [yby uninstall](yby_uninstall.md)	 - Desinstala o Yby CLI do sistema
 * [yby validate](yby_validate.md)	 - Valida charts Helm e manifests
 * [yby version](yby_version.md)	 - Exibe informações de versão do Yby CLI

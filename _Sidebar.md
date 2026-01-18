@@ -29,6 +29,7 @@
   - [yby secret](yby_secret)
   - [yby setup](yby_setup)
   - [yby status](yby_status)
+  - [yby uki](yby_uki)
   - [yby uninstall](yby_uninstall)
   - [yby validate](yby_validate)
   - [yby version](yby_version)
