@@ -28,15 +28,28 @@ Plugins aqui estão disponíveis em qualquer lugar onde você execute o comando 
 
 ### Como Instalar
 
-Para instalar um plugin, basta colocar o arquivo executável em um desses diretórios. O nome do arquivo **deve** começar com o prefixo `yby-plugin-`.
+Existem duas formas principais de instalar plugins:
 
-**Exemplo:**
+#### 1. Plugins Nativos (Recomendado)
+
+Plugins oficiais (como `atlas`, `bard`, `sentinel`) podem ser instalados diretamente pelo nome. O CLI irá baixar automaticamente a versão compatível com seu sistema operacional e arquitetura a partir do repositório oficial.
+
 ```bash
-# Instalar globalmente
-mkdir -p ~/.yby/plugins
-cp meu-script-incrivel.sh ~/.yby/plugins/yby-plugin-meu-script
-chmod +x ~/.yby/plugins/yby-plugin-meu-script
+yby plugin install bard
+yby plugin install sentinel
 ```
+
+#### 2. Plugins Locais (Desenvolvimento/Custom)
+
+Você pode instalar um binário local fornecendo o caminho para o arquivo.
+
+```bash
+yby plugin install ./bin/meu-plugin-customizado
+```
+
+Ao fazer isso, o CLI copia o arquivo para a pasta `~/.yby/plugins` com o nome correto.
+
+> **Nota:** O binário deve ser compatível com seu SO e Arquitetura.
 
 ## Gerenciamento
 

@@ -1,17 +1,42 @@
 # Plugin: Bard 🤖
 
-**Bard** é o assistente interativo de chat do YBY CLI. Ele permite que o desenvolvedor converse com o contexto do projeto carregado (Blueprint) para tirar dúvidas, pedir sugestões de código ou arquitetura.
+**Bard** é o assistente interativo de chat do YBY CLI. Ele atua como uma interface de linguagem natural para interagir com o ecossistema YBY, permitindo que você faça perguntas sobre o projeto, solicite comandos e receba assistência contextualizada.
+
+## Instalação
+
+### Usuários (Produção)
+
+Instale a versão estável mais recente diretamente via CLI:
+```bash
+yby plugin install bard
+```
+
+### Desenvolvedores (Source)
+
+Para testar modificações locais, compile e instale manualmente:
+
+1. Compile o plugin:
+   ```bash
+   go build -o ./bin/yby-plugin-bard ./plugins/bard
+   ```
+
+2. Instale via arquivo local:
+   ```bash
+   yby plugin install ./bin/yby-plugin-bard
+   ```
 
 ## Funcionalidade
 
-### Comandos
-- `yby bard`: Inicia uma sessão de chat interativa no terminal.
+O Bard interage diretamente com o usuário no terminal, provendo uma experiência de chat (TUI).
 
-### Integração de Contexto
-O Bard recebe o contexto do **Atlas** (Blueprint do projeto) e o injeta no System Prompt da IA (LLM). Isso permite perguntas contextualizadas como:
-- "Como adiciono um novo endpoint na minha API?" (Sabendo que é um projeto Go/Gin)
-- "Quais dependências estou usando?"
+### Comandos
+- `yby bard`: Inicia uma sessão de chat interativo. O plugin carrega automaticamente o contexto do projeto (blueprint simplificado) para responder perguntas específicas sobre a arquitetura atual.
+
+### Arquitetura
+- **Provider Agnostic:** Usa a camada `pkg/ai` do YBY para se comunicar com Ollama, OpenAI ou Gemini, dependendo da configuração.
+- **Context Aware:** Injeta o estado atual do projeto no System Prompt.
+- **Interactive TUI:** Utiliza `bubbletea/lipgloss` para uma interface de chat rica no terminal.
 
 ### Status
-- ✅ **Chat MVP:** Funcional com suporte a OpenAI e Ollama.
-- 🚧 **Actions:** Capacidade de executar comandos sugeridos (Planejado).
+- ✅ **Chat MVP:** Funcional (integração básica com `pkg/ai` e TUI).
+- 🚧 **Action Execution:** Planejado (o Bard poderá propor e executar comandos shell).
