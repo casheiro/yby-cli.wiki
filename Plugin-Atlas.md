@@ -1,14 +1,41 @@
-# Plugin: Atlas 🗺️
+# 🗺️ Atlas Plugin
 
-O **Atlas** é o motor de descoberta do YBY CLI. Ele é responsável por varrer o projeto e construir o `Blueprint` de contexto.
+O **Atlas** é o cartógrafo do Yby. Ele é um plugin de **Contexto** (embora possa expor comandos de debug) responsável por entender a estrutura do projeto e alimentar outros plugins com metadados.
 
-## Funcionalidade
+## 🎯 Objetivo
 
-O Atlas não possui comandos de usuário direto (além de hooks internos). Ele é invocado automaticamente pelo Core CLI quando outros plugins (como Bard) precisam de contexto.
+Fornecer uma representação estruturada e unificada do projeto (o "Blueprint") sem que cada ferramenta precise reimplementar lógica de parsing de arquivos.
 
-### Mecânica
-1.  **Scan:** Varre recursivamente o diretório atual.
-2.  **Ignora:** Respeita `.yby/atlas.yaml` (ignore patterns) ou defaults (`node_modules`, `.git`, `vendor`).
-3.  **Identifica:** Detecta tipos de componentes (Go App, Dockerfile, Helm Chart) baseado em regras.
+## Funcionalidade Principal
 
-Este plugin é a base da "inteligência situacional" do Yby.
+O Atlas roda silenciosamente. Quando você executa `yby init` ou `yby viz`, o Atlas é consultado internamente para responder perguntas como:
+*   "Quais aplicações existem na pasta `apps/`?"
+*   "Qual a linguagem predominante?"
+*   "Existem manifestos Helm ou Kustomize?"
+
+### Comandos de Debug
+
+Para ver o que o Atlas está enxergando no seu projeto:
+
+```bash
+# (Se instalado como comando)
+yby atlas map
+```
+*Geralmente o comando `map` exibe a árvore de componentes detectada em JSON ou Árvore ASCII.*
+
+## Integração
+
+*   **Bard:** Usa o Atlas para saber sobre quais serviços o usuário está falando.
+*   **Viz:** Usa o Atlas para agrupar Pods por Aplicação lógica.
+
+## Configuração
+
+O Atlas respeita o arquivo de configuração `.yby/atlas.yaml` na raiz do projeto para ignorar pastas ou forçar detecção de tipos.
+
+```yaml
+ignore:
+  - "legacy-app"
+  - "scripts"
+overrides:
+  "apps/my-python-script": "python-service"
+```

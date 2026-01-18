@@ -1,42 +1,66 @@
-# Plugin: Bard 🤖
+# 🤖 Bard Plugin
 
-**Bard** é o assistente interativo de chat do YBY CLI. Ele atua como uma interface de linguagem natural para interagir com o ecossistema YBY, permitindo que você faça perguntas sobre o projeto, solicite comandos e receba assistência contextualizada.
+O **Bard** é a interface humana do Yby. Ele transforma o CLI de uma ferramenta imperativa em um assistente conversacional inteligente, ciente do contexto do seu projeto.
+
+## 🎯 Objetivo
+
+Diminuir a barreira de entrada para Kubernetes e GitOps, permitindo que usuários expressem intenções em linguagem natural ("Como aumento a réplica do frontend?") e recebam orientações precisas ou execuções automáticas.
 
 ## Instalação
 
-### Usuários (Produção)
+### Via Yby CLI (Recomendado)
 
-Instale a versão estável mais recente diretamente via CLI:
 ```bash
+# Usuários
 yby plugin install bard
+
+# Desenvolvedores (após build local)
+yby plugin install ./bin/yby-plugin-bard
 ```
 
-### Desenvolvedores (Source)
+## Comandos
 
-Para testar modificações locais, compile e instale manualmente:
+### `yby bard`
 
-1. Compile o plugin:
-   ```bash
-   go build -o ./bin/yby-plugin-bard ./plugins/bard
-   ```
+Inicia o modo de chat interativo (TUI).
 
-2. Instale via arquivo local:
-   ```bash
-   yby plugin install ./bin/yby-plugin-bard
-   ```
+```bash
+yby bard
+```
 
-## Funcionalidade
+**Funcionalidades na TUI:**
+*   **Chat:** Converse naturalmente. O Bard conhece seu `blueprint.yaml` e a estrutura do projeto.
+*   **Exemplos de Perguntas:**
+    *   "Quais serviços estão rodando?"
+    *   "Gere um manifesto para um Redis com 1GB de RAM."
+    *   "Por que meu pod está em CrashLoop?"
 
-O Bard interage diretamente com o usuário no terminal, provendo uma experiência de chat (TUI).
+## Arquitetura
 
-### Comandos
-- `yby bard`: Inicia uma sessão de chat interativo. O plugin carrega automaticamente o contexto do projeto (blueprint simplificado) para responder perguntas específicas sobre a arquitetura atual.
+O Bard opera no modelo **"Brain in the Shell"**:
+1.  **Contexto Local:** O plugin coleta metadados do projeto (via Atlas e arquivos locais).
+2.  **LLM:** Envia o contexto + pergunta para o provedor de IA configurado (OpenAI, Anthropic, ou Ollama local).
+3.  **Resposta:** Renderiza Markdown rico no terminal.
 
-### Arquitetura
-- **Provider Agnostic:** Usa a camada `pkg/ai` do YBY para se comunicar com Ollama, OpenAI ou Gemini, dependendo da configuração.
-- **Context Aware:** Injeta o estado atual do projeto no System Prompt.
-- **Interactive TUI:** Utiliza `bubbletea/lipgloss` para uma interface de chat rica no terminal.
+## Configuração
 
-### Status
-- ✅ **Chat MVP:** Funcional (integração básica com `pkg/ai` e TUI).
-- 🚧 **Action Execution:** Planejado (o Bard poderá propor e executar comandos shell).
+O Bard utiliza um sistema de **Auto-Detecção Inteligente** para escolher o melhor provedor de IA disponível, priorizando privacidade e custo.
+
+### Ordem de Prioridade
+
+1.  **Ollama (Local):** Se o servidor Ollama estiver rodando em `localhost:11434`, ele será a escolha padrão. (Privacidade Máxima).
+2.  **Google Gemini:** Se a variável `GEMINI_API_KEY` estiver definida.
+3.  **OpenAI:** Se a variável `OPENAI_API_KEY` estiver definida.
+
+### Variáveis de Ambiente
+
+Você pode forçar um provedor específico ou configurar chaves via variáveis de ambiente:
+
+```bash
+# Provedores
+export GEMINI_API_KEY="sua-chave-aqui"
+export OPENAI_API_KEY="sk-..."
+
+# Configuração Opcional Ollama
+export OLLAMA_HOST="http://localhost:11434"
+```

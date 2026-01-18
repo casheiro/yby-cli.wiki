@@ -1,78 +1,74 @@
-# Guia de Uso: Plugins YBY CLI
+# 🧩 Guia de Uso: Plugins Yby
 
-O YBY CLI foi projetado para ser extensível. Utilizando plugins, você pode adicionar novas funcionalidades, integrar com outras ferramentas ou personalizar o comportamento padrão do CLI para o seu fluxo de trabalho.
+Os plugins são a alma da extensibilidade do **Yby CLI**. Eles permitem que qualquer pessoa adicione novos comandos, ferramentas de IA, dashboards ou geradores de código sem esperar por uma atualização oficial do Yby.
 
-## O Que São Plugins?
+## 🛠️ Gerenciando Plugins
 
-Plugins são pequenos programas externos que o YBY CLI carrega e executa sob demanda. Eles funcionam de forma independente do núcleo do CLI, permitindo:
+O comando raiz para tudo relacionado a plugins é `yby plugin`.
 
-*   **Segurança:** Falhas em um plugin não derrubam o CLI.
-*   **Flexibilidade:** Plugins podem ser escritos em qualquer linguagem.
-*   **Personalização:** Adicione lógica específica do seu projeto sem esperar por uma nova versão do CLI.
-
-## Instalação de Plugins
-
-Plugins são, essencialmente, arquivos executáveis. O YBY CLI procura por plugins em dois locais, na seguinte ordem de prioridade:
-
-### 1. Diretório do Projeto (Local)
-
-**Path:** `./.yby/plugins/` (relativo à raiz do seu projeto)
-
-Plugins colocados aqui afetam apenas o projeto atual. Isso é ideal para compartilhar ferramentas específicas da equipe, pois a pasta `.yby/plugins/` pode ser versionada no Git.
-
-### 2. Diretório do Usuário (Global)
-
-**Path:** `~/.yby/plugins/` (no diretório home do seu usuário)
-
-Plugins aqui estão disponíveis em qualquer lugar onde você execute o comando `yby`. Útil para ferramentas pessoais de produtividade.
-
-### Como Instalar
-
-Existem duas formas principais de instalar plugins:
-
-#### 1. Plugins Nativos (Recomendado)
-
-Plugins oficiais (como `atlas`, `bard`, `sentinel`) podem ser instalados diretamente pelo nome. O CLI irá baixar automaticamente a versão compatível com seu sistema operacional e arquitetura a partir do repositório oficial.
-
-```bash
-yby plugin install bard
-yby plugin install sentinel
-```
-
-#### 2. Plugins Locais (Desenvolvimento/Custom)
-
-Você pode instalar um binário local fornecendo o caminho para o arquivo.
-
-```bash
-yby plugin install ./bin/meu-plugin-customizado
-```
-
-Ao fazer isso, o CLI copia o arquivo para a pasta `~/.yby/plugins` com o nome correto.
-
-> **Nota:** O binário deve ser compatível com seu SO e Arquitetura.
-
-## Gerenciamento
-
-O gerenciamento de plugins é feito através do comando `yby plugin`.
-
-### Listar Plugins Ativos
-
-Para ver quais plugins o YBY CLI detectou e carregou:
+### Listar Plugins Instalados
+Veja o que você tem disponível na sua máquina:
 
 ```bash
 yby plugin list
 ```
+*Saída Exemplo:*
+```
+NOME      VERSÃO   CAMINHO
+atlas     1.2.0    /home/user/.yby/plugins/yby-plugin-atlas
+forge     0.1.0    (nativo)
+oracle    0.1.0    (nativo)
+meu-app   1.0.0    /home/user/.yby/plugins/yby-plugin-meu-app
+```
 
-A saída mostrará:
-*   **Nome:** O nome identificado do plugin.
-*   **Versão:** A versão informada pelo plugin.
-*   **Caminho:** O local físico do arquivo.
-*   **Status:** Se está ativo ou se houve erro ao carregar.
+### Instalar Plugins
 
-### Verificando Problemas
+Existem três formas de instalar plugins:
 
-Se um plugin não aparecer na lista ou apresentar erros, verifique:
+#### 1. Plugins Nativos (Built-in Wishlist)
+O Yby conhece alguns plugins oficiais "de cor". Basta digitar o nome:
 
-1.  **Permissão de Execução:** O arquivo tem permissão `+x`? (`chmod +x ...`)
-2.  **Prefixo do Nome:** O arquivo começa com `yby-plugin-`?
-3.  **Saída de Erro:** Execute um comando que ative o plugin e observe o terminal. Plugins enviam logs de erro diretamente para o terminal do usuário.
+```bash
+yby plugin install bard      # Instala o Assistente de IA
+yby plugin install sentinel  # Instala o Guardião de Segurança
+```
+
+#### 2. Via URL (Genérico) 🌍
+Você pode instalar plugins de **qualquer lugar da internet**. Se um desenvolvedor disponibilizou um binário, você pode instalá-lo diretamente:
+
+```bash
+yby plugin install https://github.com/user/repo/releases/download/v1.0/my-plugin-linux-amd64
+```
+> O Yby irá baixar, dar permissão de execução e registrá-lo automaticamente.
+
+#### 3. Via Arquivo Local (Sideload) 📂
+Útil para desenvolvedores testando seus próprios plugins:
+
+```bash
+yby plugin install ./meu-projeto/bin/yby-plugin-teste
+```
+
+### Remover Plugins
+Para desinstalar:
+
+```bash
+yby plugin remove nome-do-plugin
+```
+
+---
+
+## 🔍 Onde os Plugins Vivem?
+
+O Yby procura plugins em dois locais:
+
+1.  **Global:** `~/.yby/plugins/` (Disponível para todos os seus projetos)
+2.  **Local do Projeto:** `./.yby/plugins/` (Disponível apenas quando você roda o yby dentro daquele diretório)
+
+O diretório **Local** tem precedência sobre o Global, permitindo que você tenha versões específicas de ferramentas para projetos diferentes.
+
+---
+
+## 💡 Dicas de Uso
+
+*   **Help Automático:** Todo plugin instalado ganha uma entrada no help do Yby. Tente rodar `yby --help` após instalar um plugin para vê-lo listado nos comandos.
+*   **Atualização:** Para atualizar um plugin, basta rodar o comando `install` novamente. Ele irá sobrescrever a versão antiga.

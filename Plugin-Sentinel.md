@@ -1,41 +1,48 @@
-# Plugin: Sentinel 🛡️
+# 🛡️ Sentinel Plugin
 
-**Sentinel** é o agente de segurança e observabilidade do YBY CLI. Ele atua como um "guardião" que investiga o estado do cluster Kubernetes e analisa logs e eventos em busca de anomalias.
+O **Sentinel** é o guardião da infraestrutura. Ele combina observabilidade com análise forense automatizada para detectar, diagnosticar e mitigar problemas no cluster.
+
+## 🎯 Objetivo
+
+Reduzir o MTTR (Mean Time To Recovery) automatizando a investigação de falhas. Em vez de rodar 10 comandos `kubectl` manuais, o Sentinel coleta tudo e analisa para você.
 
 ## Instalação
 
-### Usuários (Produção)
+### Via Yby CLI
 
-Instale a versão estável mais recente diretamente via CLI:
 ```bash
 yby plugin install sentinel
 ```
 
-### Desenvolvedores (Source)
+## Comandos
 
-Para testar modificações locais, compile e instale manualmente:
+### `yby sentinel investigate`
 
-1. Compile o plugin:
-   ```bash
-   go build -o ./bin/yby-plugin-sentinel ./plugins/sentinel/cli
-   ```
+O comando principal para análise reativa.
 
-2. Instale via arquivo local:
-   ```bash
-   yby plugin install ./bin/yby-plugin-sentinel
-   ```
+```bash
+# Sintaxe
+yby sentinel investigate [pod-name] -n [namespace]
 
-## Funcionalidade
+# Exemplo
+yby sentinel investigate payment-service-7d8f9 -n production
+```
 
-O Sentinel é invocado via comando CLI ou automaticamente em resposta a webhooks (futuro).
+**O que ele faz:**
+1.  **Coleta:** Logs recentes, 'kubectl describe', eventos do namespace e métricas de uso (CPU/RAM).
+2.  **Analisa:** Procura padrões de erro conhecidos (OOMKilled, Liveness Probe failed, port binding error).
+3.  **Relata:** Gera um diagnóstico conciso com sugestões de correção.
 
-### Comandos
-- `yby sentinel investigate [pod] [namespace]`: Coleta logs e eventos de um pod específico e utiliza IA para analisar a causa raiz de falhas (CrashLoopBackOff, OOMKilled, etc.).
+## Modos de Operação
 
-### Arquitetura
-- **Agent:** Processo background (ou sidecar) que monitora streams de eventos K8s.
-- **CLI:** Interface interativa para investigação sob demanda.
+### 1. CLI (Investigation)
+Modo interativo rodado pelo desenvolvedor sob demanda.
 
-### Status
-- ✅ **Investigate:** Funcional (integração com `kubectl logs/events` e IA).
-- 🚧 **Watch Mode:** Em desenvolvimento experimental (monitoramento contínuo).
+### 2. Agent (Watchdog) - *Em Breve*
+Modo daemon que roda dentro do cluster, monitorando anomalias em tempo real e notificando via Slack/Discord, potencialmente acionando auto-remediação.
+
+## Roadmap 🚧
+
+*   [x] Investigate (Logs & Events)
+*   [ ] Integração com Prometheus para métricas históricas.
+*   [ ] Watch Mode (Cluster-side agent).

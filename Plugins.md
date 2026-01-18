@@ -1,20 +1,26 @@
-# Ecossistema de Plugins YBY CLI
+# 🧩 Catálogo de Plugins Yby
 
-O `yby-cli` é projetado para ser modular. Abaixo a lista de plugins oficiais e experimentais.
+O ecossistema do Yby é composto por plugins nativos (mantidos pelo core team) e plugins da comunidade.
 
-## Core Plugins
-Disponíveis e mantidos pelo time principal.
+## Plugins Nativos (Core)
 
-- **[Atlas](Plugin-Atlas.md)**: Descoberta e Contexto. (Nativo/Embutido)
-- **[Bard](Plugin-Bard.md)**: Assistente de Chat com IA.
-- **[Sentinel](Plugin-Sentinel.md)**: Segurança e Observabilidade K8s.
+Estes plugins são "First-Class Citizens", testados e distribuídos junto com as releases oficiais ou via `yby plugin install <nome>`.
 
-## Experimental / Roadmap
-Plugins em fase de concepção ou prova de conceito.
+| Plugin | Tipo | Descrição | Status |
+| :--- | :--- | :--- | :--- |
+| [**Bard**](Plugin-Bard.md) 🤖 | Command | Interface de Chat IA (Brain in the Shell). | ✅ Stable |
+| [**Sentinel**](Plugin-Sentinel.md) 🛡️ | Command/Agent | Observabilidade e Segurança automatizada. | ✅ Stable |
+| [**Viz**](Plugin-Viz.md) 📊 | Command | Dashboard TUI para monitoramento de infra. | 🚧 Beta |
+| [**Forge**](Plugin-Forge.md) 🔨 | Command | Engine de Codemods e Refatoração. | 🚧 Alpha |
+| [**Oracle**](Plugin-Oracle.md) 🔮 | Command | Knowledge Base & RAG Local. | 🚧 Alpha |
+| [**Atlas**](Plugin-Atlas.md) 🗺️ | Context | Discovery e mapeamento de projetos. | ✅ Core |
 
-- **[Oracle](Plugin-Oracle.md)**: Knowledge Base & RAG.
-- **[Forge](Plugin-Forge.md)**: Engenharia e Refatoração (Day 2).
-- **[Viz](Plugin-Viz.md)**: Dashboards e Visualização.
+## Plugins da Comunidade e Customizados
 
-## Guia de Desenvolvimento
-Para criar seus próprios plugins, consulte o [Developer Guide](../PRD.md).
+Qualquer executável pode ser um plugin. Veja como criar o seu no [Guia do Desenvolvedor](Plugin-Developer-Guide.md).
+
+### Exemplos de Ideias
+
+*   **yby-plugin-aws:** Gerenciador de credenciais AWS específico.
+*   **yby-plugin-migration:** Scripts de migração de legado.
+*   **yby-plugin-linter:** Validador de regras de negócio específicas da empresa.
