@@ -35,9 +35,9 @@ Geralmente culpa do Docker.
 *   Tente listar os containers manuais: `docker ps`.
 
 ### 4. Deletei a pasta `infra` sem querer!
-Não entre em pânico. O mecanismo de **Auto-Repair** te salva.
-1.  Apenas rode `yby dev` novamente.
-2.  A CLI vai detectar a falta de arquivos críticos e ativar o **Auto-Repair**, restaurando a estrutura original a partir dos arquivos embutidos no binário (offline) e reaplicando sua configuração.
+Não entre em pânico.
+1.  Rode `yby init` novamente.
+2.  A CLI vai detectar a falta de arquivos e perguntar se você deseja regenerar a configuração.
 
 ### 5. "TLS handshake timeout" ou K3s instável
 Provavelmente **falta de memória RAM**.
