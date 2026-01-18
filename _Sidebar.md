@@ -15,12 +15,6 @@
   - [Monorepo & Secrets](Monorepo-and-Secrets)
   - [Project Init Flow](Project-Init-Flow)
 <!-- CLI_REF_START -->
-- **Plugins Reference**
-  - [Architecture & Guide](Plugin-Architecture.md)
-  - [Atlas Discovery](Plugin-Atlas.md)
-  - [Bard AI](Plugin-Bard.md)
-  - [Sentinel Observability](Plugin-Sentinel.md)
-
 - **CLI Reference**
   - [yby (root)](yby)
   - [yby access](yby_access)
@@ -31,6 +25,7 @@
   - [yby env](yby_env)
   - [yby generate](yby_generate)
   - [yby init](yby_init)
+  - [yby plugin](yby_plugin)
   - [yby secret](yby_secret)
   - [yby setup](yby_setup)
   - [yby status](yby_status)
