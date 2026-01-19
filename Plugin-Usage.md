@@ -17,7 +17,7 @@ yby plugin list
 NOME      VERSÃO   CAMINHO
 atlas     1.2.0    /home/user/.yby/plugins/yby-plugin-atlas
 forge     0.1.0    (nativo)
-oracle    0.1.0    (nativo)
+synapstor 0.1.0    (nativo)
 meu-app   1.0.0    /home/user/.yby/plugins/yby-plugin-meu-app
 ```
 
