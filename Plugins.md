@@ -11,7 +11,7 @@ Estes plugins são "First-Class Citizens", testados e distribuídos junto com as
 | [**Bard**](Plugin-Bard.md) 🤖 | Command | Interface de Chat IA (Brain in the Shell). | ✅ Stable |
 | [**Sentinel**](Plugin-Sentinel.md) 🛡️ | Command/Agent | Observabilidade e Segurança automatizada. | ✅ Stable |
 | [**Viz**](Plugin-Viz.md) 📊 | Command | Dashboard TUI para monitoramento de infra. | 🚧 Beta |
-| [**Forge**](Plugin-Forge.md) 🔨 | Command | Engine de Codemods e Refatoração. | 🚧 Alpha |
+
 | [**Synapstor**](Plugin-Synapstor.md) 🧠 | Agent | Governança Ativa e Engenharia Reversa. | ✅ Stable |
 | [**Atlas**](Plugin-Atlas.md) 🗺️ | Context | Discovery e mapeamento de projetos. | ✅ Core |
 

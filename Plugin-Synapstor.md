@@ -33,20 +33,29 @@ O agente:
 2.  Lê o código e abstrai a lógica.
 3.  Gera um documento UKI explicando a arquitetura e referenciando os arquivos.
 
-### 3. Index (Indexação)
-Atualiza o índice local para que outros plugins (como o Bard) possam encontrar esse conhecimento rapidamente.
+### 3. Index (Indexação Semântica)
+Converte o conhecimento Markdown em vetores matemáticos (Embeddings) para busca semântica pelo Bard.
 
 **Uso:**
 ```bash
+# Reconfigura o índice completo em .synapstor/.index
 yby synapstor index
 ```
+*Dica: Defina `YBY_AI_PROVIDER=gemini` para indexação mais rápida em batch.*
 
 ## Arquitetura Interna
 
-O Synapstor opera no padrão **Agentic Workflow**:
-1.  **Scanner:** Localiza arquivos (Codebase Retrieval).
-2.  **LLM Reasoning:** Processa o contexto e gera estruturas (Markdown/JSON).
-3.  **Storage:** Persiste artefatos em `.synapstor` (Source of Truth).
+O Synapstor opera no padrão **Producer-Consumer**:
+1.  **Producer (Indexador):**
+    *   Varre arquivos `.md` recursivamente.
+    *   Quebra conteúdo em chunks lógicos (Headers/Sessions).
+    *   Gera Vetores (via Gemini/Ollama).
+    *   Salva no Banco Vetorial Embedded (`chromem-go`).
+2.  **Consumer (Bard):**
+    *   Carrega o índice em modo leitura para RAG (Retrieval-Augmented Generation).
+
+**Armazenamento:**
+O banco de dados vetorial reside localmente em `.synapstor/.index`. Este diretório é agnóstico (não é commitado no Git) mas pode ser reconstruído a qualquer momento rodando `index`.
 
 ## Integrações
 *   **Bard:** O Bard pode invocar o Synapstor automaticamente quando percebe que falta documentação sobre um tópico perguntado pelo usuário.

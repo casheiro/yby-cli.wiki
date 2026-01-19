@@ -14,7 +14,7 @@ O Yby CLI utiliza uma arquitetura de **Fat Binary per Plugin** com descoberta di
 
 Existem dois tipos principais de interação (Hooks):
 
-*   **Command Plugin (`command`)**: Adiciona um subcomando inteiramente novo (ex: `yby forge`, `yby viz`). O plugin assume o controle do terminal.
+*   **Command Plugin (`command`)**: Adiciona um subcomando inteiramente novo (ex: `yby viz`). O plugin assume o controle do terminal.
 *   **Context Plugin (`context`)**: Executa silenciosamente em background durante o `yby init` ou `yby generate` para injetar variáveis inteligentes nos templates.
 
 ---

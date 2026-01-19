@@ -44,23 +44,35 @@ O Bard opera no modelo **"Brain in the Shell"**:
 
 ## Configuração
 
-O Bard utiliza um sistema de **Auto-Detecção Inteligente** para escolher o melhor provedor de IA disponível, priorizando privacidade e custo.
+### Configuração
 
-### Ordem de Prioridade
+O Bard utiliza um sistema de **Auto-Detectação Híbrida** para escolher o melhor provedor de IA disponível, priorizando privacidade e custo. Você também pode forçar um provedor específico.
 
-1.  **Ollama (Local):** Se o servidor Ollama estiver rodando em `localhost:11434`, ele será a escolha padrão. (Privacidade Máxima).
+#### Ordem de Prioridade (Auto)
+
+1.  **Ollama (Local):** Se `OLLAMA_HOST` estiver definido ou rodando em `localhost:11434`. (Privacidade Máxima).
 2.  **Google Gemini:** Se a variável `GEMINI_API_KEY` estiver definida.
 3.  **OpenAI:** Se a variável `OPENAI_API_KEY` estiver definida.
 
-### Variáveis de Ambiente
+#### Controle Explícito
 
-Você pode forçar um provedor específico ou configurar chaves via variáveis de ambiente:
+Você pode definir a variável `YBY_AI_PROVIDER` para **gemini**, **ollama** ou **openai**. Isso ignora a ordem automática e força o uso do provedor escolhido.
 
 ```bash
-# Provedores
+# Exemplo: Forçar Gemini (Recomendado para performance)
+export YBY_AI_PROVIDER=gemini
 export GEMINI_API_KEY="sua-chave-aqui"
-export OPENAI_API_KEY="sk-..."
 
-# Configuração Opcional Ollama
+# Exemplo: Forçar Local
+export YBY_AI_PROVIDER=ollama
+# Opcional se for localhost:
 export OLLAMA_HOST="http://localhost:11434"
 ```
+
+## Memória Semântica (RAG)
+
+Ao iniciar, o Bard carrega automaticamente o índice vetorial criado pelo **Synapstor**.
+*   **Vector Search:** Busca fragmentos relevantes em `.synapstor` e `docs/wiki`.
+*   **Contexto Inteligente:** Injeta apenas os trechos necessários no prompt do LLM.
+
+Certifique-se de manter o índice atualizado rodando `yby synapstor index` regularmente.
