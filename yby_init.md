@@ -27,25 +27,25 @@ yby init [flags]
 ### Options
 
 ```
-      --ai-provider string     Force specific AI provider (ollama, gemini, openai)
-      --description string     Natural language description of the project (Enable AI generation)
-      --domain string          Cluster base domain (default "yby.local")
-      --email string           Admin email (default "admin@yby.local")
-      --enable-keda            Enable KEDA module
-      --enable-kepler          Enable Kepler module
-      --enable-minio           Enable MinIO module
-      --env string             Initial environment name (default "dev")
-      --git-branch string      Main git branch (default "main")
-      --git-repo string        Git Repository URL
+      --ai-provider string     Forçar provedor de IA específico (ollama, gemini, openai)
+      --description string     Descrição em linguagem natural do projeto (Habilita geração por IA)
+      --domain string          Domínio base do cluster (default "yby.local")
+      --email string           Email do admin (default "admin@yby.local")
+      --enable-keda            Habilitar módulo KEDA
+      --enable-kepler          Habilitar módulo Kepler
+      --enable-minio           Habilitar módulo MinIO
+      --env string             Nome do ambiente inicial (default "dev")
+      --git-branch string      Branch principal do git (default "main")
+      --git-repo string        URL do Repositório Git
   -h, --help                   help for init
-      --include-ci             Enable CI/CD generation (default true)
-      --include-devcontainer   Generate .devcontainer configuration
+      --include-ci             Habilitar geração de CI/CD (default true)
+      --include-devcontainer   Gerar configuração .devcontainer
       --non-interactive        Modo Não-Interativo: Falha se argumentos obrigatórios estiverem faltando (Ideal para VPS/CI)
       --offline                Modo Offline: Pula verificações de Git remoto e usa defaults locais
-      --project-name string    Project Name/Slug (Override default derivation)
-  -t, --target-dir string      Target directory for project initialization
-      --topology string        Topology strategy: single, standard, complete
-      --workflow string        Workflow pattern: essential, gitflow, trunkbased
+      --project-name string    Nome do Projeto/Slug (Sobrescreve derivação padrão)
+  -t, --target-dir string      Diretório alvo para inicialização do projeto
+      --topology string        Estratégia de Topologia: single, standard, complete
+      --workflow string        Padrão de Workflow: essential, gitflow, trunkbased
 ```
 
 ### Options inherited from parent commands

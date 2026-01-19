@@ -40,6 +40,7 @@ Você pode instalar plugins de **qualquer lugar da internet**. Se um desenvolved
 yby plugin install https://github.com/user/repo/releases/download/v1.0/my-plugin-linux-amd64
 ```
 > O Yby irá baixar, dar permissão de execução e registrá-lo automaticamente.
+> Use `--version` para instalar uma versão específica (se suportado) e `--force` para reinstalar caso já exista.
 
 #### 3. Via Arquivo Local (Sideload) 📂
 Útil para desenvolvedores testando seus próprios plugins:
@@ -68,7 +69,24 @@ O diretório **Local** tem precedência sobre o Global, permitindo que você ten
 
 ---
 
+### Atualizar Plugins
+Para atualizar um plugin para a versão mais recente (compatível apenas com plugins nativos por enquanto):
+
+```bash
+yby plugin update atlas
+# Ou atualize todos de uma vez:
+yby plugin update
+```
+
+Para plugins genéricos ou versões específicas, use o comando `install` novamente com a flag `--force`:
+
+```bash
+yby plugin install atlas --version v1.5.0 --force
+```
+
+---
+
 ## 💡 Dicas de Uso
 
 *   **Help Automático:** Todo plugin instalado ganha uma entrada no help do Yby. Tente rodar `yby --help` após instalar um plugin para vê-lo listado nos comandos.
-*   **Atualização:** Para atualizar um plugin, basta rodar o comando `install` novamente. Ele irá sobrescrever a versão antiga.
+*   **Segurança:** Sempre verifique a procedência de plugins genéricos antes de instalar. Plugins rodam com as permissões do seu usuário.

@@ -9,7 +9,9 @@ yby plugin install [path|name] [flags]
 ### Options
 
 ```
-  -h, --help   help for install
+  -f, --force            Forçar reinstalação se já existir
+  -h, --help             help for install
+      --version string   Versão específica para instalar (ex: v1.0.0)
 ```
 
 ### Options inherited from parent commands

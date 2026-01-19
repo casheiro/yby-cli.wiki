@@ -18,6 +18,7 @@
 - **CLI Reference**
   - [yby (root)](yby)
   - [yby access](yby_access)
+  - [yby bard](yby_bard)
   - [yby bootstrap](yby_bootstrap)
   - [yby completion](yby_completion)
   - [yby dev](yby_dev)
@@ -29,6 +30,7 @@
   - [yby secret](yby_secret)
   - [yby setup](yby_setup)
   - [yby status](yby_status)
+  - [yby uki](yby_uki)
   - [yby uninstall](yby_uninstall)
   - [yby validate](yby_validate)
   - [yby version](yby_version)
