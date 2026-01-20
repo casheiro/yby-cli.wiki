@@ -22,9 +22,9 @@ seguindo os princípios GitOps.
 ### SEE ALSO
 
 * [yby access](#yby-access)	 - Abre túneis de acesso aos serviços do cluster
-* [yby bard](#yby-bard)	 - Executes bard plugin
+* [yby bard](#yby-bard)	 - Assistente de IA interativo para diagnóstico e operações
 * [yby bootstrap](#yby-bootstrap)	 - Comandos para bootstrap (VPS ou Cluster)
-* [yby completion](#yby-completion)	 - Generate the autocompletion script for the specified shell
+* [yby completion](#yby-completion)	 - Gera script de autocompletar para seu shell
 * [yby dev](#yby-dev)	 - Inicia ambiente de desenvolvimento completo (Cluster + Argo CD)
 * [yby doctor](#yby-doctor)	 - Verifica dependências e saúde do ambiente
 * [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
@@ -32,15 +32,15 @@ seguindo os princípios GitOps.
 * [yby init](#yby-init)	 - Inicializa um novo projeto Yby (Scaffold)
 * [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
 * [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-* [yby sentinel](#yby-sentinel)	 - Executes sentinel plugin
+* [yby sentinel](#yby-sentinel)	 - Auditoria de segurança e conformidade (CIS/NSA)
 * [yby setup](#yby-setup)	 - Configura o ambiente de desenvolvimento local
 * [yby status](#yby-status)	 - Verifica status do cluster e apps
-* [yby synapstor](#yby-synapstor)	 - Executes synapstor plugin
+* [yby synapstor](#yby-synapstor)	 - Governança semântica e gestão de conhecimento (UKIs)
 * [yby uki](#yby-uki)	 - Gerencia Unidades de Conhecimento Interligada (UKIs)
 * [yby uninstall](#yby-uninstall)	 - Desinstala o Yby CLI do sistema
 * [yby validate](#yby-validate)	 - Valida charts Helm e manifests
 * [yby version](#yby-version)	 - Exibe informações de versão do Yby CLI
-* [yby viz](#yby-viz)	 - Executes viz plugin
+* [yby viz](#yby-viz)	 - Observabilidade visual no terminal (Dashboards TUI)
 
 
 ---
@@ -80,7 +80,7 @@ yby access [flags]
 
 ## yby bard
 
-Executes bard plugin
+Assistente de IA interativo para diagnóstico e operações
 
 ```
 yby bard [flags]
@@ -243,13 +243,30 @@ yby bootstrap vps [flags]
 
 ## yby completion
 
-Generate the autocompletion script for the specified shell
+Gera script de autocompletar para seu shell
 
 ### Synopsis
 
-Generate the autocompletion script for yby for the specified shell.
-See each sub-command's help for details on how to use the generated script.
+Para carregar as completions em sua sessão de shell atual:
 
+Bash:
+  $ source <(yby completion bash)
+
+Zsh:
+  # Se o autocompletion shell não estiver ativado adicione a seu .zshrc:
+  autoload -U compinit; compinit
+  $ source <(yby completion zsh)
+
+Fish:
+  $ yby completion fish | source
+
+PowerShell:
+  PS> yby completion powershell | Out-String | Invoke-Expression
+
+
+```
+yby completion [bash|zsh|fish|powershell]
+```
 
 ### Options
 
@@ -266,199 +283,6 @@ See each sub-command's help for details on how to use the generated script.
 ### SEE ALSO
 
 * [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
-* [yby completion bash](#yby-completion-bash)	 - Generate the autocompletion script for bash
-* [yby completion fish](#yby-completion-fish)	 - Generate the autocompletion script for fish
-* [yby completion powershell](#yby-completion-powershell)	 - Generate the autocompletion script for powershell
-* [yby completion zsh](#yby-completion-zsh)	 - Generate the autocompletion script for zsh
-
-
----
-
-## yby completion bash
-
-Generate the autocompletion script for bash
-
-### Synopsis
-
-Generate the autocompletion script for the bash shell.
-
-This script depends on the 'bash-completion' package.
-If it is not installed already, you can install it via your OS's package manager.
-
-To load completions in your current shell session:
-
-	source <(yby completion bash)
-
-To load completions for every new session, execute once:
-
-#### Linux:
-
-	yby completion bash > /etc/bash_completion.d/yby
-
-#### macOS:
-
-	yby completion bash > $(brew --prefix)/etc/bash_completion.d/yby
-
-You will need to start a new shell for this setup to take effect.
-
-
-```
-yby completion bash
-```
-
-### Options
-
-```
-  -h, --help              help for bash
-      --no-descriptions   disable completion descriptions
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
-```
-
-### SEE ALSO
-
-* [yby completion](#yby-completion)	 - Generate the autocompletion script for the specified shell
-
-
----
-
-## yby completion fish
-
-Generate the autocompletion script for fish
-
-### Synopsis
-
-Generate the autocompletion script for the fish shell.
-
-To load completions in your current shell session:
-
-	yby completion fish | source
-
-To load completions for every new session, execute once:
-
-	yby completion fish > ~/.config/fish/completions/yby.fish
-
-You will need to start a new shell for this setup to take effect.
-
-
-```
-yby completion fish [flags]
-```
-
-### Options
-
-```
-  -h, --help              help for fish
-      --no-descriptions   disable completion descriptions
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
-```
-
-### SEE ALSO
-
-* [yby completion](#yby-completion)	 - Generate the autocompletion script for the specified shell
-
-
----
-
-## yby completion powershell
-
-Generate the autocompletion script for powershell
-
-### Synopsis
-
-Generate the autocompletion script for powershell.
-
-To load completions in your current shell session:
-
-	yby completion powershell | Out-String | Invoke-Expression
-
-To load completions for every new session, add the output of the above command
-to your powershell profile.
-
-
-```
-yby completion powershell [flags]
-```
-
-### Options
-
-```
-  -h, --help              help for powershell
-      --no-descriptions   disable completion descriptions
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
-```
-
-### SEE ALSO
-
-* [yby completion](#yby-completion)	 - Generate the autocompletion script for the specified shell
-
-
----
-
-## yby completion zsh
-
-Generate the autocompletion script for zsh
-
-### Synopsis
-
-Generate the autocompletion script for the zsh shell.
-
-If shell completion is not already enabled in your environment you will need
-to enable it.  You can execute the following once:
-
-	echo "autoload -U compinit; compinit" >> ~/.zshrc
-
-To load completions in your current shell session:
-
-	source <(yby completion zsh)
-
-To load completions for every new session, execute once:
-
-#### Linux:
-
-	yby completion zsh > "${fpath[1]}/_yby"
-
-#### macOS:
-
-	yby completion zsh > $(brew --prefix)/share/zsh/site-functions/_yby
-
-You will need to start a new shell for this setup to take effect.
-
-
-```
-yby completion zsh [flags]
-```
-
-### Options
-
-```
-  -h, --help              help for zsh
-      --no-descriptions   disable completion descriptions
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
-```
-
-### SEE ALSO
-
-* [yby completion](#yby-completion)	 - Generate the autocompletion script for the specified shell
 
 
 ---
@@ -1242,7 +1066,7 @@ yby secret webhook [provider] [secret] [flags]
 
 ## yby sentinel
 
-Executes sentinel plugin
+Auditoria de segurança e conformidade (CIS/NSA)
 
 ```
 yby sentinel [flags]
@@ -1344,7 +1168,7 @@ yby status [flags]
 
 ## yby synapstor
 
-Executes synapstor plugin
+Governança semântica e gestão de conhecimento (UKIs)
 
 ```
 yby synapstor [flags]
@@ -1535,7 +1359,7 @@ yby version [flags]
 
 ## yby viz
 
-Executes viz plugin
+Observabilidade visual no terminal (Dashboards TUI)
 
 ```
 yby viz [flags]
