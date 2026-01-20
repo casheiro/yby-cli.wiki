@@ -1,57 +1,72 @@
 # Governança e Inteligência Sintética (DevGovOps)
- 
- Este projeto implementa uma arquitetura **DevGovOps**, onde a governança não é um processo externo burocrático, mas parte integrante do código-fonte, legível tanto por humanos quanto por agentes de IA.
- 
- ---
- 
- ## 🌟 Visão
- 
- Queremos que qualquer agente de IA (Claude, ChatGPT, IDE Agents) que entre neste repositório seja capaz de:
- 1.  Entender o negócio e o contexto técnico instantaneamente.
- 2.  Respeitar as decisões arquiteturais passadas.
- 3.  Evoluir o conhecimento do projeto de forma estruturada.
- 
- Para isso, utilizamos o **Synapstor** como cérebro do projeto.
- 
- ---
- 
- ## 🧠 Synapstor (`.synapstor/`)
- 
- O diretório `.synapstor` é a fonte canônica da verdade. NENHUM agente deve tomar decisões importantes sem consultar esta base.
- 
- ### Estrutura
- 
- - **`00_PROJECT_OVERVIEW.md`**: O "Manual de Instruções" do projeto. Objetivo, escopo e tecnologias.
- - **`02_BACKLOG_AND_DEBT.md`**: O que precisa ser feito e o que precisamos pagar de dívida técnica.
- - **`01_EXECUTION_LOG.md`**: Um diário de bordo imutável das ações importantes realizadas por agentes.
- 
- ### UKIs (`.synapstor/.uki/`)
- 
- **Units of Knowledge Interlinked (UKIs)** são a unidade atômica de conhecimento.
- 
- > **Exemplo**: Em vez de explicar em todo Pull Request que usamos "Conventional Commits", criamos uma UKI `UKI-COD-001` sobre padronização de commits. O agente lê isso e aplica automaticamente.
- 
- ---
- 
- ## 🤖 Configuração de Agentes
- 
- Diferentes IDEs possuem diferentes "personas" de agentes configuradas:
- 
- ### Antigravithy (`.agent/`)
- A IDE oficial do projeto.
- - **`task.md`**: O backlog de curto prazo da sessão atual.
- - **`implementation_plan.md`**: O plano técnico detalhado antes da execução.
- - **`walkthrough.md`**: O relatório de entrega com evidências de teste.
- 
- ### Outros
- - **`.trae/`**: Configurações para Trae IDE.
- - **`.claude/`**: Settings para Claude CLI.
- 
- ---
- 
- ## 🔄 Ciclo de Vida do Conhecimento
- 
- 1.  **Descoberta**: O desenvolvedor ou agente identifica um padrão recorrente.
- 2.  **Captura (`yby uki capture`)**: O padrão é documentado como uma nova UKI.
- 3.  **Aplicação**: Os agentes passam a usar essa UKI como regra em futuras tarefas.
- 4.  **Evolução**: Se o padrão muda, a UKI é atualizada, propagando o conhecimento.
+
+Este projeto implementa uma arquitetura **DevGovOps**, onde a governança não é um processo externo burocrático, mas parte integrante do código-fonte, legível tanto por humanos quanto por agentes de IA.
+
+O Yby CLI é "AI-Native". Ele cria uma camada semântica (**Synapstor**) otimizada para LLMs e Agentes em IDEs.
+
+---
+
+## 🌟 Visão
+
+Queremos que qualquer agente de IA (Claude, ChatGPT, IDE Agents) que entre neste repositório seja capaz de:
+1.  Entender o negócio e o contexto técnico instantaneamente.
+2.  Respeitar as decisões arquiteturais passadas.
+3.  Evoluir o conhecimento do projeto de forma estruturada.
+
+### Benefícios Reais
+*   **Zero-Shot Onboarding**: Um novo Agente de IA (ou humano) abrindo o projeto pela primeira vez sabe exatamente como verificar a saúde (`yby doctor`), onde estão os logs e qual a estratégia de branches, apenas lendo o `.synapstor`.
+*   **Contextual Awareness**: A IA não vai sugerir "instalar Postgres via Docker" se ler um ADR no `.synapstor` declarando que "Usamos RDS Gerenciado".
+
+---
+
+## 🧠 Synapstor (`.synapstor/`)
+
+O diretório `.synapstor` é a fonte canônica da verdade.
+
+### Estrutura
+- **`00_PROJECT_OVERVIEW.md`**: O "Manual de Instruções" do projeto.
+- **`02_BACKLOG_AND_DEBT.md`**: Backlog e Dívida Técnica.
+- **`01_EXECUTION_LOG.md`**: Diário de bordo imutável das ações dos agentes.
+
+### UKIs (Units of Knowledge Interlinked)
+As UKIs (`.synapstor/.uki/`) são unidades atômicas de conhecimento (ex: `UKI-COD-001` sobre Conventional Commits). O agente lê isso e aplica automaticamente.
+
+---
+
+## 🤖 Agentes (Matrix Protocol)
+
+O `yby-cli` é desenvolvido sob o **[Matrix Protocol](https://matrix-protocol.org)**. Estas são as personas que operam no repoisitório:
+
+### 1. Governance Steward (O Bibliotecário)
+- **Função:** Organizar o `.synapstor` e garantir conformidade.
+- **Frase:** *"Isso conflita com a UKI `cli.ux.colors`..."*
+
+### 2. DevEx Guardian (O Advogado do Usuário)
+- **Função:** Garantir usabilidade e documentação clara.
+- **Frase:** *"Esse erro 500 não ajuda o usuário. Sugira uma ação."*
+
+### 3. Platform Engineer (A Rocha)
+- **Função:** Implementação técnica segura, scripts de build e release.
+- **Frase:** *"O linter falhou. Não posso aprovar."*
+
+---
+
+## 🧠 Integração AI
+
+O CLI atua como um "Arquiteto Virtual" conectando-se ao seu provedor de IA preferido:
+
+| Prioridade | Provedor | Requisito |
+| :---: | :--- | :--- |
+| **1** | **Ollama (Local)** | `localhost` ou `OLLAMA_HOST` |
+| **2** | **Google Gemini** | `GEMINI_API_KEY` |
+| **3** | **OpenAI / Anthropic** | `OPENAI_API_KEY` |
+
+Ao rodar `yby init`, ele gera um `.synapstor` rico contendo **ADRs** (Decisões Arquiteturais) e **Skills** (`UKI_AGENT_SKILLS.md`) ensinando a IA a operar *este projeto específico*.
+
+---
+
+## 🔄 Ciclo de Vida
+1.  **Descoberta**: Padrão identificado.
+2.  **Captura (`yby uki capture`)**: Documentado como UKI.
+3.  **Aplicação**: Agentes usam UKI como regra.
+4.  **Evolução**: UKI atualizada se o padrão mudar.

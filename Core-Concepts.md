@@ -1,61 +1,62 @@
 # Conceitos Core
 
-O **Yby** não é apenas um script de automação; é uma plataforma de engenharia construída sobre princípios sólidos. Entender estes conceitos é crucial para extrair o máximo da ferramenta.
+O **Yby** não é apenas um script de automação; é uma plataforma de engenharia Iac (Infrastructure as Code).
 
-## 🏗️ 1. A Engine de Blueprints (v2)
+## 1. Engine de Blueprints & Contextos
 
-Diferente de geradores estáticos (como Yeoman ou Cookiecutter), o Yby utiliza uma **Engine Dinâmica de Contexto**.
+Ao rodar `yby init`, a ferramenta usa uma **Engine Dinâmica** que:
+1.  **Resolve o Contexto**: Analisa flags e ambiente.
+2.  **Calcula Variáveis**: Nomes de projeto, domínios, slugs.
+3.  **Gera Arquivos**: Cria pipelines CI/CD e manifestos Kubernetes sob medida.
 
-Ao rodar `yby init`, a ferramenta não apenas copia arquivos. Ela:
-1.  **Resolve o Contexto**: Analisa flags (`--topology`), ambiente (`--env`) e Git Remoto.
-2.  **Calcula Variáveis**: Deriva nomes de projeto, domínios e slugs automaticamente.
-3.  **Injeta Lógica**: Gera pipelines CI/CD condicionais (ex: GitHub Actions só são criados se `--include-ci` for true).
-
-### Topologias Suportadas
-
-A topologia define a complexidade do seu ciclo de vida:
-
-| Topologia | Ambientes | Uso Ideal |
-| :--- | :--- | :--- |
-| **Simple** (`single`) | `prod` | Projetos pessoais, POCs rápidas. |
-| **Standard** (`standard`) | `local` → `prod` | Maioria dos microserviços. Desenvolva localmente, deploy direto. |
-| **Complete** (`complete`) | `local` → `dev` → `staging` → `prod` | Enterprise, Regulated Industries. |
-
-## 🌍 2. Contextos e Ambientes
-
-O Yby elimina o "Inferno dos `.env`". A configuração da infraestrutura é tratada como código (IaC).
-
-### O Manifesto `.yby/environments.yaml`
-
-Este é o cérebro do seu projeto. Ele mapeia nomes lógicos (`local`, `prod`) para configurações concretas.
+### Manifesto `.yby/environments.yaml`
+O cérebro do projeto, mapeando nomes lógicos (`local`, `prod`) para configurações concretas.
 
 ```yaml
-context: local  # Ambiente ativo no momento
-
+context: local
 environments:
-  local:
-    type: "local"     # Comportamento: Roda em k3d, usa Mirror Git interno
-    values: "config/values-local.yaml"
-  
-  prod:
-    type: "remote"    # Comportamento: Conecta via SSH/API, usa Git Real (GitHub)
-    values: "config/values-prod.yaml"
+  local: { type: "local", values: "config/values-local.yaml" }
+  prod:  { type: "remote", values: "config/values-prod.yaml" }
 ```
 
-### Arquivos de Valores (`values-*.yaml`)
+---
 
-Cada ambiente possui seu próprio arquivo de valores, que segue a especificação Helm. Isso permite que você tenha:
-*   `local`: Réplicas=1, CPU=100m (Economia).
-*   `prod`: Réplicas=Autoscaling (1-10), CPU=1000m (Performance).
+## 2. Estrutura de Diretórios (`infra/`)
 
-## 🪞 3. Arquitetura "Offline-First" (Mirror Git)
+O `yby init` gera uma estrutura "Infra-as-Code First":
 
-Uma das maiores inovações do Yby v2 é a capacidade de rodar GitOps **sem internet** e **sem GitHub**.
+```
+infra/
+├── .yby/                     # Estado Local e Blueprint
+├── charts/                   # Helm Charts Locais
+│   └── system/               # Chart "Umbrella" de Sistema (CRDs, Controladores)
+├── config/                   # Values por Ambiente (Umbrella Pattern)
+│   ├── cluster-values.yaml   # Config Global
+│   ├── values-local.yaml     # Config Dev (k3d)
+│   └── values-prod.yaml      # Config Prod
+├── manifests/                # GitOps Root (Argo CD App of Apps)
+└── templates/                # Templates Argo Workflows
+```
 
-### Como funciona?
-Quando você roda `yby dev`:
-1.  O CLI sobe um servidor Git leve dentro do cluster (`gitea` ou `git-server` minimalista).
-2.  Ele configura o Argo CD para observar esse servidor interno (`http://git-server...`), não o GitHub.
-3.  O `watchexec` (file watcher) sincroniza seus arquivos locais para esse servidor interno instantaneamente.
+---
 
-**Resultado**: Você tem a experiência completa de GitOps (Commits, Sync, Rollbacks) rodando 100% no seu laptop, com feedback loop de milissegundos.
+## 3. Monorepo & Segredos
+
+### Estratégia Monorepo
+O Yby suporta nativamente monorepos (múltiplos serviços no mesmo repo).
+Para isso, isole a infraestrutura na pasta `infra/`:
+
+```bash
+yby init --target-dir infra
+```
+O CLI configura o ArgoCD para ler os caminhos relativos corretamente.
+
+### Segredos (Sealed Secrets)
+O princípio GitOps exige que **nada em texto plano** vá para o Git. Usamos **Bitnami Sealed Secrets**.
+
+**Workflow:**
+1.  Crie o Secret Kubernetes normal (`kubectl create secret ... --dry-run=client -o yaml`).
+2.  Encripte: `yby secret seal secret.yaml > infra/sealed-secret.yaml`.
+3.  Apague o arquivo original e commite o selado.
+
+A chave privada fica apenas dentro do cluster e **não sai de lá**.
