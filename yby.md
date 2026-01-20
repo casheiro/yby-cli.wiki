@@ -18,7 +18,6 @@ seguindo os princípios GitOps.
 ### SEE ALSO
 
 * [yby access](yby_access.md)	 - Abre túneis de acesso aos serviços do cluster
-* [yby bard](yby_bard.md)	 - Executes bard plugin
 * [yby bootstrap](yby_bootstrap.md)	 - Comandos para bootstrap (VPS ou Cluster)
 * [yby completion](yby_completion.md)	 - Generate the autocompletion script for the specified shell
 * [yby dev](yby_dev.md)	 - Inicia ambiente de desenvolvimento completo (Cluster + Argo CD)
