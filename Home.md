@@ -27,7 +27,7 @@ Acreditamos que desenvolvedores não deveriam gastar dias configurando arquivos 
 ## 🏗️ Para Arquitetos e DevOps
 
 *   **[[Architecture]]**: Mergulhe no design do sistema (k3d, ArgoCD, KEDA, Kepler).
-*   **[[Troubleshooting]]**: Resolva problemas comuns e aprenda a diagnosticar a saúde do cluster.
+*   **[[Operations]]**: Resolva problemas comuns e aprenda a diagnosticar a saúde do cluster.
 
 ---
 *Este projeto é open-source e contribuições são bem-vindas! Confira nosso [Guia de Contribuição](https://github.com/casheiro/yby-cli/blob/main/CONTRIBUTING.md).*
