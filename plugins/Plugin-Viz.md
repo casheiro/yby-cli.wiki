@@ -23,12 +23,17 @@ yby viz
 **Controles:**
 *   `q` ou `Ctrl+C`: Sair do dashboard.
 
-## Funcionalidades (v0.1.0)
+## Funcionalidades
 
-*   **Cluster Monitor (Mock):** Visualização demonstrativa de Pods Kubernetes com status (Running/Error) e consumo de CPU. Serve como base para a implementação real conectada à API do K8s.
+*   **Cluster Monitor (Real):** Conecta-se ao cluster Kubernetes configurado (`~/.kube/config`) e lista Pods em tempo real.
+*   **Status Live:** Visualização instantânea de status (Running, Pending, Error, CrashLoopBackOff).
 
-## Roadmap 🚧
+## Roadmap para Stable 🚧
 
-*   [ ] Conexão real com `client-go` para listar Pods do cluster atual.
-*   [ ] Logs em tempo real (stream).
-*   [ ] Gráficos ASCII de consumo de recursos.
+Para atingir o status **Stable**, o plugin precisa das seguintes features:
+
+*   [x] Conexão real com `client-go` para listar Pods.
+*   [ ] **Métricas**: Exibir consumo de CPU e Memória (Integração com Metrics Server).
+*   [ ] **Logs**: Stream de logs (`kubectl logs -f`) dentro da TUI.
+*   [ ] **Describe**: Visualização detalhada de eventos e configs do Pod.
+*   [ ] **Tratamento de Erros**: Melhor lidar com desconexões ou falta de permissão.

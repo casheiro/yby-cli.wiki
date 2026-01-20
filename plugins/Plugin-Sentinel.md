@@ -30,19 +30,14 @@ yby sentinel investigate payment-service-7d8f9 -n production
 
 **O que ele faz:**
 1.  **Coleta:** Logs recentes, 'kubectl describe', eventos do namespace e métricas de uso (CPU/RAM).
-2.  **Analisa:** Procura padrões de erro conhecidos (OOMKilled, Liveness Probe failed, port binding error).
-3.  **Relata:** Gera um diagnóstico conciso com sugestões de correção.
-
-## Modos de Operação
-
-### 1. CLI (Investigation)
-Modo interativo rodado pelo desenvolvedor sob demanda.
-
-### 2. Agent (Watchdog) - *Em Breve*
-Modo daemon que roda dentro do cluster, monitorando anomalias em tempo real e notificando via Slack/Discord, potencialmente acionando auto-remediação.
+32. **Analisa com IA:** Envia o contexto para um LLM (Gemini/OpenAI/Ollama) que identifica padrões complexos de falha.
+33. **Relata:** Gera um diagnóstico conciso com sugestões de correção e comandos `kubectl` prontos.
 
 ## Roadmap 🚧
 
-*   [x] Investigate (Logs & Events)
-*   [ ] Integração com Prometheus para métricas históricas.
-*   [ ] Watch Mode (Cluster-side agent).
+*   [x] Investigate (Logs, Events & Metrics Snapshot).
+*   [x] Integração com IA Generativa (LLM).
+*   [ ] Integração com Prometheus/Grafana para métricas históricas ("O pico de CPU começou às 03:00").
+*   [ ] **Watch Mode (Daemon):** Agente residente no cluster para monitoramento contínuo.
+*   [ ] **Alertas:** Notificações via Slack/Discord no Watch Mode.
+*   [ ] **Self-Healing:** Execução autônoma de correções seguras (ex: restart de pod travado).

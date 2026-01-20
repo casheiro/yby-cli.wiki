@@ -11,32 +11,15 @@ Para utilizar todas as funcionalidades do Yby (especialmente o ambiente local `d
 *   **[Docker](https://docs.docker.com/get-docker/)**: Essencial para rodar o cluster local (k3d).
 *   **[Git](https://git-scm.com/downloads)**: Para versionamento.
 
-*Ferramentas que o Yby instala automaticamente se não encontrar:*
-*   *k3d*
-*   *kubectl*
-*   *Helm*
+_O comando `yby doctor` verificará essas ferramentas para você._
 
 ## 🚀 Instalação
 
-### Método Recomendado (Script)
-
-A maneira mais rápida de começar. Baixa o binário e o coloca no seu PATH.
-
-```bash
-curl -sfL https://raw.githubusercontent.com/casheiro/yby-cli/main/install.sh | sh -
-```
-
-### Método para Desenvolvedores (Go)
-
-Se você já tem o ambiente Go configurado (1.22+):
-
-```bash
-go install github.com/casheiro/yby-cli/cmd/yby@latest
-```
+Consulte o [README principal](../../README.md) para instruções de instalação.
 
 ## ⚡ Setup Inicial (Essencial)
 
-Após instalar o binário, execute o setup para garantir que todas as dependências (k3d, kubectl, helm) estejam prontas.
+Após instalar o binário, execute o setup para garantir que todas as dependências internas (k3d, kubectl, helm embutidos ou linkados) estejam prontas.
 
 ```bash
 yby setup
@@ -90,5 +73,5 @@ Se você já tem um projeto (ex: backend em Node.js) e quer adicionar a infraest
 
 ---
 **Próximos Passos:**
-*   Veja a [[CLI Reference]] completa (lista de comandos).
-*   Entenda os [[Core Concepts]].
+*   Veja a [CLI Reference](CLI-Reference.md) completa.
+*   Entenda os [Core Concepts](Core-Concepts.md).

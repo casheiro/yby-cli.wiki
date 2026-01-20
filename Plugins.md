@@ -8,16 +8,16 @@ Estes plugins são "First-Class Citizens", testados e distribuídos junto com as
 
 | Plugin | Tipo | Descrição | Status |
 | :--- | :--- | :--- | :--- |
-| [**Bard**](Plugin-Bard.md) 🤖 | Command | Interface de Chat IA (Brain in the Shell). | ✅ Stable |
-| [**Sentinel**](Plugin-Sentinel.md) 🛡️ | Command/Agent | Observabilidade e Segurança automatizada. | ✅ Stable |
-| [**Viz**](Plugin-Viz.md) 📊 | Command | Dashboard TUI para monitoramento de infra. | 🚧 Beta |
+| [**Bard**](plugins/Plugin-Bard.md) 🤖 | Command | Interface de Chat IA (Brain in the Shell). | ✅ Stable |
+| [**Sentinel**](plugins/Plugin-Sentinel.md) 🛡️ | Command/Agent | Observabilidade e Segurança automatizada. | ✅ Stable |
+| [**Viz**](plugins/Plugin-Viz.md) 📊 | Command | Dashboard TUI para monitoramento de infra. | 🚧 Beta |
 
-| [**Synapstor**](Plugin-Synapstor.md) 🧠 | Agent | Governança Ativa e Engenharia Reversa. | ✅ Stable |
-| [**Atlas**](Plugin-Atlas.md) 🗺️ | Context | Discovery e mapeamento de projetos. | ✅ Core |
+| [**Synapstor**](plugins/Plugin-Synapstor.md) 🧠 | Agent | Governança Ativa e Engenharia Reversa. | ✅ Stable |
+| [**Atlas**](plugins/Plugin-Atlas.md) 🗺️ | Context | Discovery e mapeamento de projetos. | ✅ Core |
 
 ## Plugins da Comunidade e Customizados
 
-Qualquer executável pode ser um plugin. Veja como criar o seu no [Guia do Desenvolvedor](Plugin-Developer-Guide.md).
+Qualquer executável pode ser um plugin. Veja como criar o seu no [Guia do Desenvolvedor](plugins/Plugin-Developer-Guide.md).
 
 ### Exemplos de Ideias
 

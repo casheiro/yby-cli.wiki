@@ -13,29 +13,23 @@ O Atlas roda silenciosamente. Quando você executa `yby init` ou `yby viz`, o At
 *   "Qual a linguagem predominante?"
 *   "Existem manifestos Helm ou Kustomize?"
 
-### Comandos de Debug
+### Comandos de Debug (Roadmap)
 
-Para ver o que o Atlas está enxergando no seu projeto:
+Futuramente, o usuário poderá inspecionar o mapa gerado:
 
 ```bash
-# (Se instalado como comando)
+# (Planejado)
 yby atlas map
 ```
-*Geralmente o comando `map` exibe a árvore de componentes detectada em JSON ou Árvore ASCII.*
-
-## Integração
-
-*   **Bard:** Usa o Atlas para saber sobre quais serviços o usuário está falando.
-*   **Viz:** Usa o Atlas para agrupar Pods por Aplicação lógica.
 
 ## Configuração
 
-O Atlas respeita o arquivo de configuração `.yby/atlas.yaml` na raiz do projeto para ignorar pastas ou forçar detecção de tipos.
+O Atlas respeitará o arquivo de configuração `.yby/atlas.yaml` (Ainda não implementado, hardcoded no momento).
 
-```yaml
-ignore:
-  - "legacy-app"
-  - "scripts"
-overrides:
-  "apps/my-python-script": "python-service"
-```
+## Roadmap 🚧
+
+*   [x] Hook de `manifest` e `context`.
+*   [x] Scan básico de diretórios.
+*   [ ] Ler arquivo de configuração `.yby/atlas.yaml`.
+*   [ ] Hook `command` para expor `yby atlas map` (Debug).
+*   [ ] Suporte avançado a detecção de linguagens (Python, Go, Node).

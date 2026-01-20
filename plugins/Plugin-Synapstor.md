@@ -6,7 +6,7 @@ O **Synapstor** é o agente de governança ativa do Yby. Muito mais que um siste
 
 Automatizar a criação e manutenção da base de conhecimento (`.synapstor`), garantindo que o conhecimento tribal seja capturado e que a documentação técnica esteja sempre sincronizada com a realidade do código.
 
-## Funcionalidades (v0.1.0)
+## Funcionalidades
 
 ### 1. Capture (Ingestão de Conhecimento)
 Transforma inputs desestruturados (ideias, notas de reunião, decisões rápidas) em documentos estruturados UKI (Unit of Knowledge Interlinked).
@@ -58,4 +58,14 @@ O Synapstor opera no padrão **Producer-Consumer**:
 O banco de dados vetorial reside localmente em `.synapstor/.index`. Este diretório é agnóstico (não é commitado no Git) mas pode ser reconstruído a qualquer momento rodando `index`.
 
 ## Integrações
+
 *   **Bard:** O Bard pode invocar o Synapstor automaticamente quando percebe que falta documentação sobre um tópico perguntado pelo usuário.
+
+## Roadmap 🚧
+
+*   [x] Ingestão de conhecimento (`capture`).
+*   [x] Engenharia Reversa (`study`).
+*   [x] Indexação local com `chromem-go` e `yby init`.
+*   [ ] Suporte a Bancos Vetoriais Remotos (Pinecone/Weaviate) para times distribuídos.
+*   [ ] Agente Autônomo para manutenção proativa de documentação (Cron jobs).
+*   [ ] Interface TUI para navegar no grafo de conhecimento.

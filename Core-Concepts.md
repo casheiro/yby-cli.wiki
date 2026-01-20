@@ -59,4 +59,3 @@ Quando você roda `yby dev`:
 3.  O `watchexec` (file watcher) sincroniza seus arquivos locais para esse servidor interno instantaneamente.
 
 **Resultado**: Você tem a experiência completa de GitOps (Commits, Sync, Rollbacks) rodando 100% no seu laptop, com feedback loop de milissegundos.
-```
