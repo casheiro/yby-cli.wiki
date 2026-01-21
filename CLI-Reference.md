@@ -35,10 +35,12 @@ seguindo os princípios GitOps.
 * [yby sentinel](#yby-sentinel)	 - Auditoria de segurança e conformidade (CIS/NSA)
 * [yby setup](#yby-setup)	 - Configura o ambiente de desenvolvimento local
 * [yby status](#yby-status)	 - Verifica status do cluster e apps
+* [yby synapstor](#yby-synapstor)	 - Governança semântica e gestão de conhecimento (UKIs)
 * [yby uki](#yby-uki)	 - Gerencia Unidades de Conhecimento Interligada (UKIs)
 * [yby uninstall](#yby-uninstall)	 - Desinstala o Yby CLI do sistema
 * [yby validate](#yby-validate)	 - Valida charts Helm e manifests
 * [yby version](#yby-version)	 - Exibe informações de versão do Yby CLI
+* [yby viz](#yby-viz)	 - Observabilidade visual no terminal (Dashboards TUI)
 
 
 ---
@@ -1164,6 +1166,33 @@ yby status [flags]
 
 ---
 
+## yby synapstor
+
+Governança semântica e gestão de conhecimento (UKIs)
+
+```
+yby synapstor [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for synapstor
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+
+
+---
+
 ## yby uki
 
 Gerencia Unidades de Conhecimento Interligada (UKIs)
@@ -1313,6 +1342,33 @@ yby version [flags]
 
 ```
   -h, --help   help for version
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+
+
+---
+
+## yby viz
+
+Observabilidade visual no terminal (Dashboards TUI)
+
+```
+yby viz [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for viz
 ```
 
 ### Options inherited from parent commands
