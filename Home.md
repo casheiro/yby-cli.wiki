@@ -22,7 +22,7 @@ Acreditamos que desenvolvedores não deveriam gastar dias configurando arquivos 
 
 *   **[[Getting Started]]**: Instale a CLI e inicie seu primeiro projeto em 5 minutos.
 *   **[[Core Concepts]]**: Entenda a mágica por trás dos contextos e blueprints.
-*   **[[yby]]**: Referência completa de todos os comandos (Gerada Automaticamente).
+*   **[[CLI Reference]]**: Referência completa de todos os comandos (Gerada Automaticamente).
 
 ## 🏗️ Para Arquitetos e DevOps
 
