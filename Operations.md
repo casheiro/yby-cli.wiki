@@ -37,7 +37,8 @@ yby context use prod
 O Yby usa **Zero-Touch Discovery**. Para criar um novo app:
 1.  Crie um repositório no GitHub.
 2.  Adicione a pasta `infra/` com seus manifestos.
-3.  Adicione o tópico `yby-app` nas configurações do repositório.
+3.  Adicione o tópico `yby-cluster` (ou o tópico configurado no `values.yaml`) nas configurações do repositório.
+    *   *Nota*: Sem essa tag, o Argo CD ignorará o repositório como medida de segurança.
 4.  O Argo CD detectará o app e fará o deploy.
 
 ---

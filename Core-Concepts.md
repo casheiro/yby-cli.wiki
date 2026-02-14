@@ -9,6 +9,11 @@ Ao rodar `yby init`, a ferramenta usa uma **Engine Dinâmica** que:
 2.  **Calcula Variáveis**: Nomes de projeto, domínios, slugs.
 3.  **Gera Arquivos**: Cria pipelines CI/CD e manifestos Kubernetes sob medida.
 
+### Engine de Discovery (Zero-Touch)
+O Yby utiliza o **Argo CD ApplicationSet** para varrer sua organização no GitHub/GitLab.
+*   **Filtro**: Ele busca apenas repositórios com o tópico (tag) `yby-cluster` (configurável).
+*   **Benefício**: Basta criar um repo novo, adicionar a tag, e o cluster faz o deploy automaticamente. Nenhuma configuração extra necessária.
+
 ### Manifesto `.yby/environments.yaml`
 O cérebro do projeto, mapeando nomes lógicos (`local`, `prod`) para configurações concretas.
 
