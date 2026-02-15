@@ -35,11 +35,14 @@ yby context use prod
 
 ### Publicar Nova Aplicação
 O Yby usa **Zero-Touch Discovery**. Para criar um novo app:
-1.  Crie um repositório no GitHub.
-2.  Adicione a pasta `infra/` com seus manifestos.
-3.  Adicione o tópico `yby-cluster` (ou o tópico configurado no `values.yaml`) nas configurações do repositório.
+1.  Crie um novo chart autogerenciado:
+    ```bash
+    yby chart create nome-do-app
+    ```
+2.  Commite e envie para o repositório (Git Push).
+3.  Adicione o tópico `yby-cluster` (ou o tópico configurado no `values.yaml`) nas configurações do repositório GitHub.
     *   *Nota*: Sem essa tag, o Argo CD ignorará o repositório como medida de segurança.
-4.  O Argo CD detectará o app e fará o deploy.
+4.  O Argo CD detectará o app e fará o deploy automaticamente.
 
 ---
 
@@ -95,7 +98,7 @@ Antes de abrir uma issue, sempre rode `yby doctor`.
 
 | Sintoma | Causa Provável | Solução |
 | :--- | :--- | :--- |
-| **ArgoCD Travado / App Unhealthy** | Rede ou OOM | `yby dev --restart` ou `kubectl rollout restart deploy argocd-server -n argocd` |
+| **ArgoCD Travado / App Unhealthy** | Rede ou OOM | `yby up --restart` ou `kubectl rollout restart deploy argocd-server -n argocd` |
 | **TLS Handshake Timeout** | Falta de RAM (Cluster) | Aumente VM para 4GB+. Verifique `kubectl top nodes`. |
 | **Permission Denied (Docker)** | Usuário fora do grupo | `sudo usermod -aG docker $USER` |
 | **SealedSecret Error (Key)** | Chave errada ou cluster novo | Restaure o backup da chave mestra (`yby secret restore`). |

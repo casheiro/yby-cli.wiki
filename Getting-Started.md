@@ -48,17 +48,17 @@ A maneira mais rápida de começar é utilizando o wizard interativo.
 
 O Yby vai gerar toda a estrutura de pastas (`infra/`, `.github/`, `.yby/`).
 
-### 3. Ambiente Local (`yby dev`)
+### 3. Ambiente Local (`yby up`)
 
 Para iniciar o desenvolvimento local:
 
 ```bash
-yby dev
+yby up
 ```
 
 Este comando sobe um cluster `k3d`, inicia o **Mirror Git** interno e configura o Argo CD.
 
-> **Modo Offline**: Se estiver sem internet, use `yby init --offline` e `yby dev` funcionará 100% localmente.
+> **Modo Offline**: Se estiver sem internet, use `yby init --offline` e `yby up` funcionará 100% localmente.
 
 ## 🔌 Projetos Existentes (Monorepos)
 
@@ -69,7 +69,7 @@ Se você já tem um projeto (ex: backend em Node.js) e quer adicionar a infraest
     yby init --target-dir infra
     ```
 2.  Isso criará a pasta `infra/` contendo todo o código Terraform/Kubernetes.
-3.  O CLI é inteligente: rode `yby dev` da raiz e ele detectará a infra automaticamente.
+3.  O CLI é inteligente: rode `yby up` da raiz e ele detectará a infra automaticamente.
 
 ---
 **Próximos Passos:**

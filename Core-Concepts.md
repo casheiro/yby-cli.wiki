@@ -65,3 +65,41 @@ O princípio GitOps exige que **nada em texto plano** vá para o Git. Usamos **B
 3.  Apague o arquivo original e commite o selado.
 
 A chave privada fica apenas dentro do cluster e **não sai de lá**.
+
+---
+
+## 4. Ciclo de Vida (`yby up` vs `yby destroy`)
+
+O Yby introduz uma abordagem declarativa para o ciclo de vida do ambiente:
+
+### `yby up` (Single Entrypoint)
+Comando idempotente que "traz o ambiente à vida", com comportamento adaptativo:
+- **Contexto Local**:
+    - Cria/Inicia cluster k3d.
+    - Configura espelho Git interno.
+    - Abre túneis de rede (Port-Forward).
+    - Inicia loop de sincronização de arquivos.
+- **Contexto Remoto**:
+    - Verifica credenciais e acesso ao cluster.
+    - Garante que a stack de GitOps (ArgoCD) está saudável.
+    - Não faz sync de arquivos (usa Git push puro).
+
+### `yby destroy`
+Comando seguro para desmontar o ambiente **local**.
+- Remove o cluster k3d e volumes Docker.
+- Limpa arquivos de cache locais (`.yby/`).
+- **Segurança**: Recusa-se a rodar em contextos remotos (prod/staging).
+
+---
+
+## 5. Abstração de Workloads (`yby chart create`)
+
+Para evitar o "copia-e-cola" de YAMLs, o Yby oferece um gerador de scaffolds que segue as *Golden Paths* da organização.
+
+Ao rodar `yby chart create meu-app`, ele gera em `charts/meu-app`:
+1.  **Deployment**: Com Liveness/Readiness probes configurados.
+2.  **Service & Ingress**: Exposição segura padrão.
+3.  **HPA**: Autoscaling horizontal pré-configurado.
+4.  **ServiceAccount**: Com workload identity se necessário.
+
+Isso garante que todo novo serviço nasça "Production Ready" por padrão.
