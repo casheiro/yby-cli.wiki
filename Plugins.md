@@ -1,8 +1,10 @@
 # 🧩 Plugins Yby: O Guia Completo
 
-Os plugins são a alma da extensibilidade do **Yby CLI**. Eles permitem que qualquer pessoa adicione novos comandos, ferramentas de IA, dashboards ou geradores de código sem esperar por uma atualização oficial do Yby.
+Os plugins são a alma da extensibilidade do **Yby CLI**. Eles transformam a ferramenta de um "binário estático" em uma **Plataforma Viva**.
 
-O YBY CLI V2 introduz um sistema de plugins nativos baseados em binários independentes (**Fat Binary**), permitindo que a CLI seja estendida com novas capacidades sem recompilação do core.
+> 💡 **Você não depende da nossa Roadmap.** Precisa de um comando `yby database restore`? Crie um script de 10 linhas, coloque na pasta de plugins e pronto. Você estendeu a CLI.
+
+O YBY CLI introduz um sistema de plugins nativos baseados em binários independentes (**Fat Binary**), permitindo que a CLI seja estendida com novas capacidades sem recompilação do core.
 
 ---
 

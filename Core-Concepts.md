@@ -92,11 +92,11 @@ Comando seguro para desmontar o ambiente **local**.
 
 ---
 
-## 5. Abstração de Workloads (`yby chart create`)
+## 5. Padronização de Workloads (`yby chart create`)
 
 Para evitar o "copia-e-cola" de YAMLs, o Yby oferece um gerador de scaffolds que segue as *Golden Paths* da organização.
 
-Ao rodar `yby chart create meu-app`, ele gera em `charts/meu-app`:
+Ao rodar `yby chart create meu-app`, ele gera os manifestos padrão do Kubernetes em `charts/meu-app`:
 1.  **Deployment**: Com Liveness/Readiness probes configurados.
 2.  **Service & Ingress**: Exposição segura padrão.
 3.  **HPA**: Autoscaling horizontal pré-configurado.

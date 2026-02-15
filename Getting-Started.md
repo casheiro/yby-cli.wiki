@@ -19,7 +19,7 @@ Consulte o [README principal](../../README.md) para instruções de instalação
 
 ## ⚡ Setup Inicial (Essencial)
 
-Após instalar o binário, execute o setup para garantir que todas as dependências internas (k3d, kubectl, helm embutidos ou linkados) estejam prontas.
+Após instalar o binário, execute o setup para garantir que todas as ferramentas padrão da indústria (k3d, kubectl, helm) estejam instaladas e linkadas corretamente no seu path. O Yby as utiliza por baixo dos panos.
 
 ```bash
 yby setup

@@ -6,7 +6,7 @@ O Yby implementa uma arquitetura **GitOps Híbrida**, projetada para oferecer a 
 
 ## 🏗️ Diagrama de Alto Nível (Local Dev)
 
-A mágica do `yby up` (contexto local) reside na criação de um "loop fechado" de GitOps dentro do seu computador.
+O mecanismo do `yby up` (contexto local) reside na criação de um "loop fechado" de GitOps dentro do seu computador.
 
 ```mermaid
 flowchart TD
