@@ -24,8 +24,9 @@ seguindo os princípios GitOps.
 * [yby access](#yby-access)	 - Abre túneis de acesso aos serviços do cluster
 * [yby bard](#yby-bard)	 - Assistente de IA interativo para diagnóstico e operações
 * [yby bootstrap](#yby-bootstrap)	 - Comandos para bootstrap (VPS ou Cluster)
+* [yby chart](#yby-chart)	 - Gerenciamento de Helm Charts (Workload Abstraction)
 * [yby completion](#yby-completion)	 - Gera script de autocompletar para seu shell
-* [yby dev](#yby-dev)	 - Inicia ambiente de desenvolvimento completo (Cluster + Argo CD)
+* [yby destroy](#yby-destroy)	 - Destroi o ambiente local (cluster k3d)
 * [yby doctor](#yby-doctor)	 - Verifica dependências e saúde do ambiente
 * [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
 * [yby generate](#yby-generate)	 - Gerar recursos e manifestos (alias: gen)
@@ -38,6 +39,7 @@ seguindo os princípios GitOps.
 * [yby synapstor](#yby-synapstor)	 - Governança semântica e gestão de conhecimento (UKIs)
 * [yby uki](#yby-uki)	 - Gerencia Unidades de Conhecimento Interligada (UKIs)
 * [yby uninstall](#yby-uninstall)	 - Desinstala o Yby CLI do sistema
+* [yby up](#yby-up)	 - Inicia ou verifica o ambiente (Local = Sync, Remoto = Check)
 * [yby validate](#yby-validate)	 - Valida charts Helm e manifests
 * [yby version](#yby-version)	 - Exibe informações de versão do Yby CLI
 * [yby viz](#yby-viz)	 - Observabilidade visual no terminal (Dashboards TUI)
@@ -241,6 +243,61 @@ yby bootstrap vps [flags]
 
 ---
 
+## yby chart
+
+Gerenciamento de Helm Charts (Workload Abstraction)
+
+### Synopsis
+
+Utilitários para criar, validar e gerenciar Charts Helm seguindo os padrões do Yby.
+
+### Options
+
+```
+  -h, --help   help for chart
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby chart create](#yby-chart-create)	 - Cria um novo Helm Chart otimizado para a stack Yby
+
+
+---
+
+## yby chart create
+
+Cria um novo Helm Chart otimizado para a stack Yby
+
+```
+yby chart create [NAME] [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for create
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+```
+
+### SEE ALSO
+
+* [yby chart](#yby-chart)	 - Gerenciamento de Helm Charts (Workload Abstraction)
+
+
+---
+
 ## yby completion
 
 Gera script de autocompletar para seu shell
@@ -287,35 +344,24 @@ yby completion [bash|zsh|fish|powershell]
 
 ---
 
-## yby dev
+## yby destroy
 
-Inicia ambiente de desenvolvimento completo (Cluster + Argo CD)
+Destroi o ambiente local (cluster k3d)
 
 ### Synopsis
 
-Sobe um cluster local usando k3d e instala toda a stack GitOps.
-Idempotente: Se o cluster já existir, apenas garante que está rodando e atualiza a stack.
-
-Equivalente ao antigo 'make dev'.
-
-```
-yby dev [flags]
-```
-
-### Examples
+Remove o cluster Yby local e limpa recursos associados.
+ATENÇÃO: Este comando é destrutivo e removerá o cluster criado pelo 'yby up' no modo local.
+Não afeta ambientes remotos (dev/staging/prod) por segurança.
 
 ```
-  # Iniciar ambiente local
-  yby dev
-
-  # Resetar ambiente local (deleta cluster e recria)
-  yby destroy && yby dev
+yby destroy [flags]
 ```
 
 ### Options
 
 ```
-  -h, --help   help for dev
+  -h, --help   help for destroy
 ```
 
 ### Options inherited from parent commands
@@ -1277,6 +1323,41 @@ yby uninstall [flags]
 
 ```
   -h, --help   help for uninstall
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+
+
+---
+
+## yby up
+
+Inicia ou verifica o ambiente (Local = Sync, Remoto = Check)
+
+### Synopsis
+
+O comando 'up' coloca o ambiente no estado desejado.
+
+Comportamento por Ambiente:
+  - local: Inicia cluster (se necessário), configura Git Mirror, cria Túnel de Sync e mantém sincronização automática.
+  - dev/staging/prod: Verifica acesso ao cluster e estado do GitOps. NÃO inicia sincronização local (use 'git push').
+
+```
+yby up [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for up
 ```
 
 ### Options inherited from parent commands
