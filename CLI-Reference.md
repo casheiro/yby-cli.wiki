@@ -4,12 +4,12 @@ Referência completa de todos os comandos do Yby CLI.
 
 ## yby
 
-Yby - Zero-Touch Kubernetes Automation
+Yby - Developer Experience & Infrastructure Assistant
 
 ### Synopsis
 
-Yby CLI: Ferramenta oficial para automação e gerenciamento de clusters
-seguindo os princípios GitOps.
+Yby CLI: Plataforma de Engenharia e Assistente Inteligente para clusters Kubernetes.
+Atua no bootstrap, governança e operação assistida, complementando o uso do kubectl.
 
 ### Options
 
@@ -75,7 +75,7 @@ yby access [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -102,7 +102,7 @@ yby bard [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -138,7 +138,7 @@ yby bootstrap [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 * [yby bootstrap cluster](#yby-bootstrap-cluster)	 - Instala a stack GitOps (ArgoCD, Workflows) no cluster conectado
 * [yby bootstrap vps](#yby-bootstrap-vps)	 - Provisiona um VPS com K3s e prepara para GitOps
 
@@ -265,7 +265,7 @@ Utilitários para criar, validar e gerenciar Charts Helm seguindo os padrões do
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 * [yby chart create](#yby-chart-create)	 - Cria um novo Helm Chart otimizado para a stack Yby
 
 
@@ -339,7 +339,7 @@ yby completion [bash|zsh|fish|powershell]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -372,7 +372,7 @@ yby destroy [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -410,7 +410,7 @@ yby doctor [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -433,7 +433,7 @@ Gerencia ambientes e contextos (dev, staging, prod)
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 * [yby env create](#yby-env-create)	 - Cria um novo ambiente e gera values correspondente
 * [yby env dump](#yby-env-dump)	 - Exibe o contexto atual e variáveis carregadas
 * [yby env list](#yby-env-list)	 - Lista os ambientes disponíveis
@@ -634,7 +634,7 @@ yby generate [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 * [yby generate keda](#yby-generate-keda)	 - Gerar um KEDA ScaledObject (Cron)
 
 
@@ -732,7 +732,7 @@ yby init [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -763,7 +763,7 @@ yby plugin [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 * [yby plugin install](#yby-plugin-install)	 - Instala um plugin a partir de um arquivo local ou nome (atlas, bard, sentinel)
 * [yby plugin list](#yby-plugin-list)	 - Lista plugins instalados
 * [yby plugin remove](#yby-plugin-remove)	 - Remove um plugin instalado
@@ -904,7 +904,7 @@ Agrupa utilitários para gerar e gerenciar segredos.
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 * [yby secret backup](#yby-secret-backup)	 - Backup da chave mestre do Sealed Secrets
 * [yby secret github-token](#yby-secret-github-token)	 - Cria secret para Discovery (GitHub Token)
 * [yby secret minio](#yby-secret-minio)	 - Gera Sealed Secret do MinIO
@@ -1132,7 +1132,7 @@ yby sentinel [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -1169,7 +1169,7 @@ yby setup [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -1207,7 +1207,7 @@ yby status [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -1234,7 +1234,7 @@ yby synapstor [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -1262,7 +1262,7 @@ Use 'capture' para transformar intenções e descrições em documentação estr
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 * [yby uki capture](#yby-uki-capture)	 - Captura conhecimento e gera arquivos UKI via IA
 
 
@@ -1333,7 +1333,7 @@ yby uninstall [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -1368,7 +1368,7 @@ yby up [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -1402,7 +1402,7 @@ yby validate [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -1433,7 +1433,7 @@ yby version [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
@@ -1460,7 +1460,7 @@ yby viz [flags]
 
 ### SEE ALSO
 
-* [yby](#yby)	 - Yby - Zero-Touch Kubernetes Automation
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 
 
 ---
