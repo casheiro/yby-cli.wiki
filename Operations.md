@@ -51,10 +51,10 @@ O Yby usa **Zero-Touch Discovery**. Para criar um novo app:
 Esta é a parte mais crítica da operação. Se você perder o cluster, o Git reconstrói as apps. **Se você perder as chaves mestras do Sealed Secrets, você perde todos os seus segredos para sempre.**
 
 ### Backup das Chaves Mestras (Critical)
-Assim que provisionar um cluster de produção, faça backup imeadiato das chaves privadas:
+Assim que provisionar um cluster de produção, faça backup imediato das chaves privadas:
 
 ```bash
-yby secret backup > master-key-backup.yaml
+yby secret backup master-key-backup.yaml
 ```
 > ⚠️ **Armazene este arquivo OFFLINE** (Pen Drive, Cofre, 1Password). Nunca commite no Git.
 
