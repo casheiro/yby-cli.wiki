@@ -922,10 +922,10 @@ Backup da chave mestre do Sealed Secrets
 ### Synopsis
 
 Faz backup da chave privada do Sealed Secrets (cuidado!).
-Salva em: bootstrap/sealed-secrets-backup.yaml
+Salva em: bootstrap/sealed-secrets-backup.yaml (default) ou no caminho especificado.
 
 ```
-yby secret backup [flags]
+yby secret backup [file] [flags]
 ```
 
 ### Options
