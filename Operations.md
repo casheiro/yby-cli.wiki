@@ -48,35 +48,41 @@ O Yby usa **Zero-Touch Discovery**. Para criar um novo app:
 
 ## 3. Gestão de Segredos & Disaster Recovery (DR)
 
-Esta é a parte mais crítica da operação. Se você perder o cluster, o Git reconstrói as apps. **Se você perder as chaves mestras do Sealed Secrets, você perde todos os seus segredos para sempre.**
+O Yby suporta três estratégias de segredos. As práticas de DR dependem da estratégia escolhida.
 
-### Backup das Chaves Mestras (Critical)
-Assim que provisionar um cluster de produção, faça backup imediato das chaves privadas:
+### 3.1 Sealed Secrets (DR)
 
+Se você usar `sealed-secrets`, a chave privada vive dentro do cluster. **Se perder as chaves mestras, perde todos os segredos.**
+
+**Backup das Chaves Mestras (Critical):**
 ```bash
-yby secret backup master-key-backup.yaml
+yby secrets backup master-key-backup.yaml
 ```
-> ⚠️ **Armazene este arquivo OFFLINE** (Pen Drive, Cofre, 1Password). Nunca commite no Git.
+> Armazene este arquivo OFFLINE (Pen Drive, Cofre, 1Password). Nunca commite no Git.
 
-### Restaurando um Cluster (Disaster Recovery)
-Se o cluster de produção for destruído:
-
+**Restaurando um Cluster:**
 1.  Provisione um novo cluster (`yby bootstrap vps`).
 2.  **ANTES** de instalar qualquer app, restaure a chave mestra:
     ```bash
-    yby secret restore master-key-backup.yaml
+    yby secrets restore master-key-backup.yaml
     ```
-3.  Reinicie o controlador Sealed Secrets:
+3.  Reinicie o controlador:
     ```bash
     kubectl delete pod -n yby-system -l app.kubernetes.io/name=sealed-secrets
     ```
-4.  Agora o Argo CD pode descriptografar seus segredos do Git novamente.
 
-### Rotação de Chaves
-Por segurança, recomenda-se rotacionar as chaves mestras anualmente:
-1.  O controlador cria uma nova chave automaticamente a cada 30 dias (padrão).
-2.  Para forçar: `kubectl delete secret -n yby-system -l sealedsecrets.bitnami.com/sealed-secrets-key --keep-active`.
-3.  Faça um novo backup!
+**Rotação de Chaves:**
+O controlador cria nova chave a cada 30 dias. Faça backup após cada rotação.
+
+### 3.2 SOPS + age
+
+Se você usar `sops`, as chaves `age` ficam no seu ambiente local. O DR depende de manter backup seguro do arquivo de chave age (geralmente em `~/.config/sops/age/keys.txt`).
+
+Para gerar novas chaves age: `yby secrets generate-age-key`.
+
+### 3.3 External Secrets Operator (ESO)
+
+Se usar `external-secrets`, os segredos ficam em provedores externos (Vault, AWS, GCP, Azure). O DR é responsabilidade do provedor. Garanta que as credenciais de acesso ao provedor estejam seguras e documentadas.
 
 ---
 
@@ -91,8 +97,13 @@ Por padrão, o Argo CD verifica mudanças a cada 3 minutos. Para deploys instant
 
 ## 5. Troubleshooting (SRE Guide)
 
-### 🩺 Healthcheck
+### Healthcheck
 Antes de abrir uma issue, sempre rode `yby doctor`.
+
+O doctor verifica:
+- **Ferramentas obrigatórias**: kubectl, helm, argocd, git, direnv, docker
+- **Ferramentas opcionais** (por estratégia de secrets): kubeseal, sops, age
+- **Conexão ao cluster** e **CRDs** instalados (Prometheus, Cert-Manager, KEDA)
 
 ### Matriz de Solução de Problemas
 
@@ -101,7 +112,7 @@ Antes de abrir uma issue, sempre rode `yby doctor`.
 | **ArgoCD Travado / App Unhealthy** | Rede ou OOM | `yby up --restart` ou `kubectl rollout restart deploy argocd-server -n argocd` |
 | **TLS Handshake Timeout** | Falta de RAM (Cluster) | Aumente VM para 4GB+. Verifique `kubectl top nodes`. |
 | **Permission Denied (Docker)** | Usuário fora do grupo | `sudo usermod -aG docker $USER` |
-| **SealedSecret Error (Key)** | Chave errada ou cluster novo | Restaure o backup da chave mestra (`yby secret restore`). |
+| **SealedSecret Error (Key)** | Chave errada ou cluster novo | Restaure o backup da chave mestra (`yby secrets restore`). |
 | **"Type mismatch" (Helm)** | Dependência desatualizada | `helm dependency update infra/charts/bootstrap` |
 
 ### Apagando tudo (Nuke)

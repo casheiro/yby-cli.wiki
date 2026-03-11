@@ -17,13 +17,17 @@ _O comando `yby doctor` verificará essas ferramentas para você._
 
 Consulte o [README principal](../../README.md) para instruções de instalação.
 
-## ⚡ Setup Inicial (Essencial)
+## Setup Inicial (Essencial)
 
 Após instalar o binário, execute o setup para garantir que todas as ferramentas padrão da indústria (k3d, kubectl, helm) estejam instaladas e linkadas corretamente no seu path. O Yby as utiliza por baixo dos panos.
 
 ```bash
 yby setup
 ```
+
+O setup suporta dois perfis via `--profile`:
+- **`dev`** (padrão): Instala kubectl, helm, k3d e direnv — stack completa para desenvolvimento local.
+- **`server`**: Instala apenas kubectl e helm — minimal para operações remotas em VPS.
 
 ## 🏁 Iniciando um Novo Projeto
 
@@ -40,13 +44,16 @@ A maneira mais rápida de começar é utilizando o wizard interativo.
     yby init
     ```
 
-3.  Responda as perguntas do Mago 🧙‍♂️:
+3.  Responda as perguntas do wizard:
     *   **Diretório Alvo**: Escolha `.` (raiz) ou `infra` (para monorepos).
-    *   **Topologia**: Escolha `standard` (Local + Prod) para iniciar.
-    *   **Workflow**: `gitflow` é o recomendado para ciclos de release seguros.
+    *   **Topologia**: `single` (apenas local), `standard` (local + prod) ou `complete` (multi-env).
+    *   **Workflow**: `essential`, `gitflow` ou `trunkbased`.
+    *   **Estratégia de Secrets**: `sealed-secrets`, `sops` ou `external-secrets`.
     *   **Git URL**: Indique seu repositório remoto (ou pule se estiver offline).
 
-O Yby vai gerar toda a estrutura de pastas (`infra/`, `.github/`, `.yby/`).
+    Flags opcionais de features: `--enable-kepler`, `--enable-minio`, `--enable-keda`, `--enable-metrics-server`.
+
+O Yby vai gerar toda a estrutura de pastas (`charts/`, `.github/`, `.yby/`).
 
 ### 3. Ambiente Local (`yby up`)
 
@@ -58,7 +65,8 @@ yby up
 
 Este comando sobe um cluster `k3d`, inicia o **Mirror Git** interno e configura o Argo CD.
 
-> **Modo Offline**: Se estiver sem internet, use `yby init --offline` e `yby up` funcionará 100% localmente.
+> **Modo Offline**: Use `yby init --offline` para pular verificações de Git remoto. O `yby up` funcionará 100% localmente.
+> **Modo Headless**: Use `yby init --non-interactive` com todas as flags necessárias para pipelines de CI/CD.
 
 ## 🔌 Projetos Existentes (Monorepos)
 

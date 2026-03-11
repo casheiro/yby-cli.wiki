@@ -44,9 +44,11 @@ Em vez de esperar você fazer `git push` para o GitHub, o Yby sincroniza as muda
 
 ---
 
-## 🔐 Arquitetura de Criptografia (Sealed Secrets)
+## Arquitetura de Criptografia de Segredos
 
-O Yby resolve o problema de "Segredos no Git" usando criptografia assimétrica.
+O Yby oferece três estratégias para resolver o problema de "Segredos no Git", selecionáveis via `--secrets-strategy` (no `yby init`) ou `--strategy` (no `yby seal`).
+
+### Estratégia 1: Sealed Secrets (criptografia assimétrica)
 
 ```mermaid
 sequenceDiagram
@@ -54,13 +56,13 @@ sequenceDiagram
     participant CLI as Yby CLI
     participant Git as Git Repo
     participant Controller as SealedSecrets (Cluster)
-    
+
     Note over Dev,CLI: Fase de Encriptação (Pública)
-    Dev->>CLI: yby secret seal secret.yaml
+    Dev->>CLI: yby seal
     CLI->>Controller: Busca Chave Pública (PubKey)
     CLI->>CLI: Encripta dados com PubKey
     CLI->>Git: Push sealed-secret.yaml (Seguro)
-    
+
     Note over Git,Controller: Fase de Decriptação (Privada)
     Git->>Controller: ArgoCD aplica SealedSecret
     Controller->>Controller: Decripta usando Chave Privada (PrivKey)
@@ -69,6 +71,43 @@ sequenceDiagram
 
 1.  **Chave Pública**: Livre para todos. Desenvolvedores usam para criptografar.
 2.  **Chave Privada**: Vive APENAS dentro do controlador no cluster. Nunca sai (exceto via Backup de DR).
+
+### Estratégia 2: SOPS + age (criptografia local)
+
+```mermaid
+sequenceDiagram
+    participant Dev as Desenvolvedor
+    participant CLI as Yby CLI
+    participant Git as Git Repo
+    participant CD as ArgoCD + KSOPS
+
+    Dev->>CLI: yby seal --strategy sops
+    CLI->>CLI: Encripta com age (chave local)
+    CLI->>Git: Push sops-secret.yaml (Encriptado)
+    Git->>CD: Sync e decripta via KSOPS plugin
+    CD->>Cluster: Cria Secret Nativo
+```
+
+Não requer controlador no cluster. A chave age fica no ambiente do desenvolvedor.
+
+### Estratégia 3: External Secrets Operator (provedor externo)
+
+```mermaid
+sequenceDiagram
+    participant Dev as Desenvolvedor
+    participant CLI as Yby CLI
+    participant Git as Git Repo
+    participant ESO as ESO (Cluster)
+    participant Provider as Vault / AWS / GCP / Azure
+
+    Dev->>CLI: yby init --secrets-strategy external-secrets
+    CLI->>Git: Push ExternalSecret + ClusterSecretStore manifests
+    Git->>ESO: ArgoCD aplica ExternalSecret
+    ESO->>Provider: Busca secret real
+    ESO->>Cluster: Cria Secret Nativo
+```
+
+Os segredos ficam no provedor externo. O ESO sincroniza automaticamente.
 
 ---
 

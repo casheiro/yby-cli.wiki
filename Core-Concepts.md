@@ -56,15 +56,27 @@ yby init --target-dir infra
 ```
 O CLI configura o ArgoCD para ler os caminhos relativos corretamente.
 
-### Segredos (Sealed Secrets)
-O princípio GitOps exige que **nada em texto plano** vá para o Git. Usamos **Bitnami Sealed Secrets**.
+### Segredos (Múltiplas Estratégias)
+O princípio GitOps exige que **nada em texto plano** vá para o Git. O Yby oferece três estratégias de encriptação, configuráveis via `--secrets-strategy` no `yby init` ou `--strategy` no `yby seal`:
 
-**Workflow:**
-1.  Crie o Secret Kubernetes normal (`kubectl create secret ... --dry-run=client -o yaml`).
-2.  Encripte: `yby secret seal secret.yaml > infra/sealed-secret.yaml`.
-3.  Apague o arquivo original e commite o selado.
+| Estratégia | Ferramenta | Uso recomendado |
+| :--- | :--- | :--- |
+| **sealed-secrets** | Bitnami Sealed Secrets + `kubeseal` | Padrão para clusters simples |
+| **sops** | Mozilla SOPS + `age` | Encriptação local sem controlador no cluster |
+| **external-secrets** | External Secrets Operator (ESO) | Integração com provedores externos (Vault, AWS, GCP, Azure) |
 
-A chave privada fica apenas dentro do cluster e **não sai de lá**.
+**Workflow (Sealed Secrets — padrão do `yby seal`):**
+1.  Execute `yby seal` e siga o wizard interativo (nome, namespace, dados).
+2.  O CLI gera um Secret Kubernetes e o encripta com `kubeseal`.
+3.  Commite o arquivo selado gerado em `sealed-secrets/`.
+
+**Workflow (SOPS):**
+1.  Execute `yby seal --strategy sops` e siga o wizard.
+2.  O CLI encripta usando `sops` com chaves `age`.
+3.  Commite o arquivo encriptado gerado em `sops-secrets/`.
+
+**Workflow (External Secrets — ESO):**
+Configurado durante o `yby init`. Suporta backends: Vault, AWS Secrets Manager, GCP Secret Manager e Azure Key Vault. O ESO sincroniza secrets diretamente do provedor externo para o cluster.
 
 ---
 
