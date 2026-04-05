@@ -14,9 +14,10 @@ Atua no bootstrap, governança e operação assistida, complementando o uso do k
 ### Options
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
-  -h, --help             help for yby
-  -t, --toggle           Mensagem de ajuda para alternância
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+  -h, --help                help for yby
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -73,6 +74,13 @@ yby access [flags]
   -h, --help             help for access
 ```
 
+### Options inherited from parent commands
+
+```
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
 ### SEE ALSO
 
 * [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
@@ -97,7 +105,9 @@ yby bard [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -133,7 +143,9 @@ yby bootstrap [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -181,7 +193,9 @@ yby bootstrap cluster [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -227,13 +241,16 @@ yby bootstrap vps [flags]
       --k3s-version string   Versão do K3s a ser instalada (default "v1.31.2+k3s1")
       --local                Executa o bootstrap na máquina local (auto-provisionamento)
       --port string          Porta SSH (default "22")
+      --skip-tls-verify      Desabilita verificação TLS do certificado do cluster (INSEGURO, usar apenas para debug)
       --user string          Usuário SSH (default "root")
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -260,7 +277,9 @@ Utilitários para criar, validar e gerenciar Charts Helm seguindo os padrões do
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -288,7 +307,9 @@ yby chart create [NAME] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -334,7 +355,9 @@ yby completion [bash|zsh|fish|powershell]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -367,7 +390,9 @@ yby destroy [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -405,7 +430,9 @@ yby doctor [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -428,7 +455,9 @@ Gerencia ambientes e contextos (dev, staging, prod)
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -469,7 +498,9 @@ yby env create [name] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -501,7 +532,9 @@ yby env dump [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -537,7 +570,9 @@ yby env list [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -564,7 +599,9 @@ yby env show [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -598,7 +635,9 @@ yby env use [name] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -629,7 +668,9 @@ yby generate [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -663,7 +704,9 @@ yby generate keda [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -702,32 +745,36 @@ yby init [flags]
 ### Options
 
 ```
-      --ai-provider string      Forçar provedor de IA específico (ollama, gemini, openai)
-      --description string      Descrição em linguagem natural do projeto (Habilita geração por IA)
-      --domain string           Domínio base do cluster (default "yby.local")
-      --email string            Email do admin (default "admin@yby.local")
-      --enable-keda             Habilitar módulo KEDA
-      --enable-kepler           Habilitar módulo Kepler
-      --enable-metrics-server   Habilitar Metrics Server (Observability)
-      --enable-minio            Habilitar módulo MinIO
-      --env string              Nome do ambiente inicial (default "dev")
-      --git-branch string       Branch principal do git (default "main")
-      --git-repo string         URL do Repositório Git
-  -h, --help                    help for init
-      --include-ci              Habilitar geração de CI/CD (default true)
-      --include-devcontainer    Gerar configuração .devcontainer
-      --non-interactive         Modo Não-Interativo: Falha se argumentos obrigatórios estiverem faltando (Ideal para VPS/CI)
-      --offline                 Modo Offline: Pula verificações de Git remoto e usa defaults locais
-      --project-name string     Nome do Projeto/Slug (Sobrescreve derivação padrão)
-  -t, --target-dir string       Diretório alvo para inicialização do projeto
-      --topology string         Estratégia de Topologia: single, standard, complete
-      --workflow string         Padrão de Workflow: essential, gitflow, trunkbased
+      --ai-provider string        Forçar provedor de IA específico (ollama, gemini, openai)
+      --description string        Descrição em linguagem natural do projeto (Habilita geração por IA)
+      --domain string             Domínio base do cluster (default "yby.local")
+      --email string              Email do admin (default "admin@yby.local")
+      --enable-keda               Habilitar módulo KEDA
+      --enable-kepler             Habilitar módulo Kepler
+      --enable-metrics-server     Habilitar Metrics Server (Observability)
+      --enable-minio              Habilitar módulo MinIO
+      --env string                Nome do ambiente inicial (default "dev")
+      --force                     Sobrescrever projeto existente sem confirmação
+      --git-branch string         Branch principal do git (default "main")
+      --git-repo string           URL do Repositório Git
+  -h, --help                      help for init
+      --include-ci                Habilitar geração de CI/CD (default true)
+      --include-devcontainer      Gerar configuração .devcontainer
+      --non-interactive           Modo Não-Interativo: Falha se argumentos obrigatórios estiverem faltando (Ideal para VPS/CI)
+      --offline                   Modo Offline: Pula verificações de Git remoto e usa defaults locais
+      --project-name string       Nome do Projeto/Slug (Sobrescreve derivação padrão)
+      --secrets-strategy string   Estratégia de secrets: sealed-secrets, external-secrets, sops (default "external-secrets")
+  -t, --target-dir string         Diretório alvo para inicialização do projeto
+      --topology string           Estratégia de Topologia: single, standard, complete
+      --workflow string           Padrão de Workflow: essential, gitflow, trunkbased
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -758,7 +805,9 @@ yby plugin [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -791,7 +840,9 @@ yby plugin install [path|name] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -818,7 +869,9 @@ yby plugin list [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -845,7 +898,9 @@ yby plugin remove [name] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -872,7 +927,9 @@ yby plugin update [name] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -899,7 +956,9 @@ Agrupa utilitários para gerar e gerenciar segredos.
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -907,9 +966,11 @@ Agrupa utilitários para gerar e gerenciar segredos.
 * [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
 * [yby secret backup](#yby-secret-backup)	 - Backup da chave mestre do Sealed Secrets
 * [yby secret github-token](#yby-secret-github-token)	 - Cria secret para Discovery (GitHub Token)
+* [yby secret init-eso](#yby-secret-init-eso)	 - Gera scaffold do SecretStore para External Secrets Operator
+* [yby secret init-sops](#yby-secret-init-sops)	 - Inicializa SOPS + age para o projeto
 * [yby secret minio](#yby-secret-minio)	 - Gera Sealed Secret do MinIO
 * [yby secret restore](#yby-secret-restore)	 - Restaura chave mestre do Sealed Secrets
-* [yby secret seal](#yby-secret-seal)	 - Cria e sela um Kubernetes Secret (SealedSecret)
+* [yby secret seal](#yby-secret-seal)	 - Cria e encripta um Kubernetes Secret (SealedSecret ou SOPS)
 * [yby secret webhook](#yby-secret-webhook)	 - Gera ou exibe segredo do Webhook
 
 
@@ -937,7 +998,9 @@ yby secret backup [file] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -969,7 +1032,78 @@ yby secret github-token [token] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
+
+
+---
+
+## yby secret init-eso
+
+Gera scaffold do SecretStore para External Secrets Operator
+
+### Synopsis
+
+Gera o YAML de ClusterSecretStore para o backend especificado.
+Use com --backend: vault, aws, gcp, azure
+
+```
+yby secret init-eso [flags]
+```
+
+### Options
+
+```
+      --backend string   Backend ESO: vault, aws, gcp, azure
+  -h, --help             help for init-eso
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
+
+
+---
+
+## yby secret init-sops
+
+Inicializa SOPS + age para o projeto
+
+### Synopsis
+
+Gera um par de chaves age e exibe a chave pública para configurar .sops.yaml.
+A chave privada é salva localmente e NUNCA deve ir para o Git.
+
+```
+yby secret init-sops [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for init-sops
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1001,7 +1135,9 @@ yby secret minio [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1033,7 +1169,9 @@ yby secret restore [file] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1045,13 +1183,13 @@ yby secret restore [file] [flags]
 
 ## yby secret seal
 
-Cria e sela um Kubernetes Secret (SealedSecret)
+Cria e encripta um Kubernetes Secret (SealedSecret ou SOPS)
 
 ### Synopsis
 
-Helper interativo para criar SealedSecrets.
-Coleta nome, namespace e dados, gera um Secret Kubernetes,
-sela usando 'kubeseal' e salva o arquivo YAML no local apropriado.
+Helper interativo para criar secrets encriptados.
+Coleta nome, namespace e dados, gera um Secret Kubernetes e encripta
+usando a estratégia configurada (sealed-secrets ou sops).
 
 ```
 yby secret seal [flags]
@@ -1060,13 +1198,16 @@ yby secret seal [flags]
 ### Options
 
 ```
-  -h, --help   help for seal
+  -h, --help              help for seal
+      --strategy string   Estrategia de encriptacao: sealed-secrets, sops (default "sealed-secrets")
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1100,7 +1241,9 @@ yby secret webhook [provider] [secret] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1127,7 +1270,9 @@ yby sentinel [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1164,7 +1309,9 @@ yby setup [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1202,7 +1349,9 @@ yby status [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1229,7 +1378,9 @@ yby synapstor [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1257,7 +1408,9 @@ Use 'capture' para transformar intenções e descrições em documentação estr
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1295,7 +1448,9 @@ yby uki capture [description] [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1328,7 +1483,9 @@ yby uninstall [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1363,7 +1520,9 @@ yby up [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1397,7 +1556,9 @@ yby validate [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1428,7 +1589,9 @@ yby version [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
@@ -1455,7 +1618,9 @@ yby viz [flags]
 ### Options inherited from parent commands
 
 ```
-  -c, --context string   Define o contexto de execução (ex: local, staging, prod)
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
 ```
 
 ### SEE ALSO
