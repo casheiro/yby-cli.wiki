@@ -123,6 +123,47 @@ Isso permite criar pipelines de CI/CD que rodam **dentro** do cluster Kubernetes
 
 ---
 
+## 🏢 Arquitetura de Enterprise Overrides (pkg/scaffold/overrides.go)
+
+O sistema de overrides parametriza a stack sem alterar templates:
+
+```
+yby init --config overrides.yaml
+       |
+       v
+LoadOverrides(paths...)  →  EnterpriseOverrides struct
+       |
+       v
+BlueprintContext.Overrides = &ov
+       |
+       v
+contextFuncMap(ctx)  →  template.FuncMap com Resolve*
+       |
+       ├─ .tmpl (Go templates):  {{ resolveImage "ubuntu:22.04" }}
+       │                         {{ resolveNS "argocd" }}
+       │                         {{ resolveIngress "traefik" }}
+       │
+       └─ values.yaml.tmpl → values.yaml (Helm values)
+          └─ .yaml (Helm templates): {{ .Values.images.kubectl }}
+                                     {{ .Values.namespaces.argocd }}
+```
+
+### Camadas de Resolucao
+
+| Funcao | Logica |
+| :--- | :--- |
+| `ResolveImage(img)` | Override explicito > Registry prefix > Original |
+| `ResolveNamespace(ns)` | Se prefix: `prefix-ns`, senao: `ns` |
+| `ResolveStorageClass(fb)` | Se cloud.storageClass: usa, senao: fallback |
+| `ResolveHelmRepo(url)` | Se helm.repoBaseURL: substitui, senao: original |
+| `ResolveChartVersion(c,v)` | Se helm.versions[c]: usa, senao: fallback |
+| `ResolveTLSIssuer(fb)` | Se tls.issuer: usa, senao: fallback |
+| `ResourceProfile()` | small/medium/large → CPU/Memory values |
+
+Todas as funcoes fazem nil-check — sem overrides, retornam o valor original (backward-compat total).
+
+---
+
 ## 🧠 Arquitetura de IA (pkg/ai/)
 
 O sistema de IA do Yby usa uma **cadeia de decorators** (pattern Middleware) que envolve cada provider com camadas de funcionalidade:

@@ -24,6 +24,10 @@ Acreditamos que desenvolvedores não deveriam gastar dias configurando arquivos 
 *   **[[Core Concepts]]**: Entenda a mágica por trás dos contextos e blueprints.
 *   **[[CLI Reference]]**: Referência completa de todos os comandos (Gerada Automaticamente).
 
+## 🏢 Para Empresas
+
+*   **[[Enterprise Overrides]]**: Adapte a stack para ambientes corporativos (registry privado, namespaces, TLS, compliance).
+
 ## 🏗️ Para Arquitetos e DevOps
 
 *   **[[Architecture]]**: Mergulhe no design do sistema (k3d, ArgoCD, KEDA, Kepler).

@@ -104,7 +104,29 @@ Comando seguro para desmontar o ambiente **local**.
 
 ---
 
-## 5. Padronização de Workloads (`yby chart create`)
+## 5. Stack Opinativa com Flexibilidade Enterprise
+
+O Yby entrega uma stack **"batteries-included"** com defaults prontos para produção. Os nomes dos componentes (MinIO, Kepler, KEDA, etc.) representam **capabilities** — não lock-in:
+
+| Capability | Default (PME) | Override Enterprise |
+| :--- | :--- | :--- |
+| **Object Storage** | MinIO | S3, GCS, Azure Blob, Ceph |
+| **Energy Metrics** | Kepler | Custom exporters, cloud-native |
+| **Event Autoscaling** | KEDA | HPA nativo, Knative |
+| **Monitoring** | Prometheus | Thanos, Datadog, New Relic |
+| **Ingress** | Traefik | Nginx, AWS ALB, Istio |
+| **TLS** | Let's Encrypt | CA corporativa, Vault |
+
+### Filosofia: Opinativo por Padrão, Flexível por Design
+
+-   **PME (sem overrides)**: `yby init` gera tudo com os defaults acima. Funciona out-of-the-box.
+-   **Enterprise (com overrides)**: `yby init --config .yby/overrides.yaml` parametriza registry, namespaces, ingress, TLS, versões de charts e mais. Veja [Enterprise Overrides](Enterprise-Overrides.md).
+
+O arquivo de overrides **não muda a arquitetura** — muda apenas os valores que preenchem os mesmos templates. Isso significa que a mesma estrutura de diretórios, o mesmo GitOps flow e os mesmos comandos funcionam em qualquer escala.
+
+---
+
+## 6. Padronização de Workloads (`yby chart create`)
 
 Para evitar o "copia-e-cola" de YAMLs, o Yby oferece um gerador de scaffolds que segue as *Golden Paths* da organização.
 

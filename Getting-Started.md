@@ -112,7 +112,48 @@ telemetry:
 
 > **Precedência**: Flags de linha de comando sempre têm prioridade sobre variáveis de ambiente, que por sua vez têm prioridade sobre o arquivo de config. Os valores padrão são usados quando nenhuma outra fonte os define.
 
+## 🏢 Configuração Enterprise (Overrides)
+
+Para ambientes corporativos que precisam customizar registry de imagens, ingress, namespaces ou versões de charts, crie um arquivo de overrides:
+
+```bash
+yby init --config .yby/overrides.yaml
+```
+
+O Yby também detecta automaticamente o arquivo em `.yby/overrides.yaml` (projeto) ou `~/.yby/overrides.yaml` (global).
+
+```yaml
+# .yby/overrides.yaml — Exemplo para banco digital
+registry:
+  url: 012345678.dkr.ecr.sa-east-1.amazonaws.com
+  pullSecret: regcred
+
+cloud:
+  storageClass: gp3
+
+ingress:
+  className: nginx
+
+namespaces:
+  prefix: "fintech"
+  labels:
+    cost-center: platform
+    team: devops
+
+tls:
+  issuer: custom
+  caSecretName: corp-ca
+
+helm:
+  repoBaseURL: https://charts.internal.corp
+  versions:
+    argocd: "6.7.0"
+```
+
+> **Filosofia**: Sem overrides, o Yby entrega uma stack opinativa pronta para PMEs. Com overrides, a mesma stack se adapta a qualquer ambiente enterprise. Veja detalhes em [Enterprise Overrides](Enterprise-Overrides.md).
+
 ---
 **Próximos Passos:**
 *   Veja a [CLI Reference](CLI-Reference.md) completa.
 *   Entenda os [Core Concepts](Core-Concepts.md).
+*   Configure overrides para seu ambiente em [Enterprise Overrides](Enterprise-Overrides.md).
