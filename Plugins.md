@@ -38,11 +38,13 @@ O **Atlas** é o cartógrafo do Yby. Ele roda silenciosamente na maioria dos cas
 
 *   **Funcionalidade**: Lê a estrutura de pastas (`apps/`, `infra/`) e cria um mapa mental do projeto.
 *   **Hook Principal**: `context` (Injeta metadados no contexto da IA).
+*   **Linguagens Detectadas**: Go, Node.js, Python (`pyproject.toml`, `requirements.txt`), Java (`pom.xml`, `build.gradle`), Rust (`Cargo.toml`), .NET (`*.csproj`, `*.sln`), Docker, Docker Compose (`docker-compose.yml`), Helm, Kustomize.
 
 ### 🤖 Bard (AI Assistant)
 O **Bard** é a interface humana do Yby, transformando o CLI em um assistente conversacional.
 
 *   **Comando**: `yby bard` (Inicia Chat TUI).
+*   **Token Budget**: O Bard calcula automaticamente os tokens do prompt (system prompt + histórico + contexto RAG + pergunta) e trunca o histórico ou contexto quando necessário para respeitar o context window do modelo.
 *   **Arquitetura "Brain in the Shell"**:
     1.  **Contexto Local**: Coleta metadados do projeto (via Atlas) e arquivos relevantes.
     2.  **LLM**: Envia o contexto + pergunta para o provedor de IA.
@@ -75,13 +77,16 @@ O **Synapstor** é o agente de governança ativa.
 *   **Comandos**:
     *   `capture "texto"`: Salva insights rápidos como UKIs.
     *   `study "tópico"`: Engenharia reversa de código para documentação.
+    *   `search "query" [--top-k N]`: Busca semântica no índice de conhecimento. Retorna os N resultados mais relevantes (padrão: 5) com score e preview.
 
 ### 📊 Viz (TUI Dashboard)
 Dashboard visual para monitoramento em tempo real. Feito em [Bubbletea](https://github.com/charmbracelet/bubbletea).
 
 *   **Comando**: `yby viz`
-*   **Features Atual**: Lista de Pods em tempo real (Connection via `client-go`).
-*   **Roadmap**: Logs streaming e Gráficos de CPU/RAM.
+*   **Features**:
+    *   Tabs para **Deployments**, **Services** e **Nodes** (além de Pods).
+    *   Métricas de **CPU e Memória** em tempo real via `metrics-server` (`metrics.k8s.io/v1beta1`).
+    *   Conexão via `client-go` com refresh automático.
 
 ---
 

@@ -79,6 +79,24 @@ Se você já tem um projeto (ex: backend em Node.js) e quer adicionar a infraest
 2.  Isso criará a pasta `infra/` contendo todo o código Terraform/Kubernetes.
 3.  O CLI é inteligente: rode `yby up` da raiz e ele detectará a infra automaticamente.
 
+## ⚙️ Configuração Global
+
+Para evitar repetir flags a cada execução, crie o arquivo `~/.yby/config.yaml` com suas preferências:
+
+```yaml
+ai:
+  provider: gemini       # ollama, gemini ou openai
+  model: gemini-pro      # modelo específico do provider
+  language: pt-BR        # idioma das respostas de IA
+log:
+  level: info            # debug, info, warn, error
+  format: text           # text ou json
+telemetry:
+  enabled: true
+```
+
+> **Precedência**: Flags de linha de comando sempre têm prioridade sobre variáveis de ambiente, que por sua vez têm prioridade sobre o arquivo de config. Os valores padrão são usados quando nenhuma outra fonte os define.
+
 ---
 **Próximos Passos:**
 *   Veja a [CLI Reference](CLI-Reference.md) completa.
