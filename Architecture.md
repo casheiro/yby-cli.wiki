@@ -123,6 +123,48 @@ Isso permite criar pipelines de CI/CD que rodam **dentro** do cluster Kubernetes
 
 ---
 
+## 🧠 Arquitetura de IA (pkg/ai/)
+
+O sistema de IA do Yby usa uma **cadeia de decorators** (pattern Middleware) que envolve cada provider com camadas de funcionalidade:
+
+```
+Raw Provider (Ollama/OpenAI/Gemini)
+  → CachedEmbeddingProvider (cache LRU de embeddings)
+    → TokenAwareProvider (validação de context window)
+      → CostTrackingProvider (logging de uso e custo)
+        → RateLimitProvider (token bucket + circuit breaker)
+          → RetryProvider (retry com backoff exponencial)
+```
+
+### Funcionalidades por Camada
+
+| Camada | Responsabilidade | Configuração |
+|--------|-----------------|--------------|
+| **Cache** | LRU com 1000 entries e TTL 1h para embeddings. Evita chamadas redundantes. | Automático |
+| **Token Aware** | Valida se o prompt cabe no context window (~4 chars/token). Rejeita se > 90%. | `knownModels` em tokencount.go |
+| **Cost Tracking** | Extrai `usage` das respostas OpenAI/Gemini. Loga via `slog.Info("ai.usage")`. | Automático |
+| **Rate Limit** | Token bucket + circuit breaker (abre após 5 erros 5xx, cooldown 30s). Respeita `Retry-After`. | `ai.rate_limit.requests_per_second` |
+| **Retry** | Backoff exponencial para erros 429/502/503. | `retry.DefaultOptions()` |
+
+### Vector Store
+O `VectorStore` (ChromemDB) suporta: `AddDocuments`, `Search`, `DeleteDocuments`, `DeleteByMetadata`, `Count`. O Synapstor usa `DeleteByMetadata` para limpeza automática durante reindexação.
+
+### Ollama Batch Embeddings
+Usa `/api/embed` (batch nativo, Ollama v0.5+) com batches de 50 textos. Fallback automático para `/api/embeddings` (sequencial) em versões antigas.
+
+---
+
+## 📊 Telemetria e Observabilidade
+
+O Yby coleta métricas de execução (nome, duração, sucesso/falha, timestamp) para cada comando. Os dados são:
+1.  Logados via `slog.Debug` para diagnóstico em tempo real.
+2.  Persistidos em `~/.yby/telemetry.jsonl` com rotação automática (5MB, 1 backup).
+3.  Exportáveis via `yby telemetry export`.
+
+A coleta respeita `telemetry.enabled` em `~/.yby/config.yaml` (ou `YBY_TELEMETRY_ENABLED=false`).
+
+---
+
 ## 🛡️ Segurança (Hardened by Default)
 
 ### 1. Segredos em RAM (RAM-Only Secrets)

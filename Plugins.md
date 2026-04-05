@@ -39,6 +39,12 @@ O **Atlas** é o cartógrafo do Yby. Ele roda silenciosamente na maioria dos cas
 *   **Funcionalidade**: Lê a estrutura de pastas (`apps/`, `infra/`) e cria um mapa mental do projeto.
 *   **Hook Principal**: `context` (Injeta metadados no contexto da IA).
 *   **Linguagens Detectadas**: Go, Node.js, Python (`pyproject.toml`, `requirements.txt`), Java (`pom.xml`, `build.gradle`), Rust (`Cargo.toml`), .NET (`*.csproj`, `*.sln`), Docker, Docker Compose (`docker-compose.yml`), Helm, Kustomize.
+*   **Detecção de Relações**: Além de `replace` directives em Go e `COPY`/`ADD` em Dockerfiles, o Atlas detecta:
+    *   **Go imports**: blocos `import()` que referenciam módulos internos do monorepo.
+    *   **Docker FROM multi-stage**: `COPY --from=<stage>` que referenciam componentes conhecidos.
+    *   **Helm deps remotas**: dependências com `repository:` que não sejam `file://` (tipo `"depends"`).
+    *   **package.json**: referências `file:` e `workspace:` em `dependencies`/`devDependencies`.
+*   **Ignores Inteligentes**: A filtragem de diretórios usa comparação por segmento de path (ex: `vendor` ignora `vendor/` mas NÃO `my-vendor-lib/`). Função `ShouldIgnore` exportada para reuso.
 
 ### 🤖 Bard (AI Assistant)
 O **Bard** é a interface humana do Yby, transformando o CLI em um assistente conversacional.
@@ -49,6 +55,27 @@ O **Bard** é a interface humana do Yby, transformando o CLI em um assistente co
     1.  **Contexto Local**: Coleta metadados do projeto (via Atlas) e arquivos relevantes.
     2.  **LLM**: Envia o contexto + pergunta para o provedor de IA.
     3.  **Resposta**: Renderiza Markdown rico no terminal.
+
+#### Sessões de Histórico
+O histórico do Bard é organizado por **sessões**. Cada invocação do `yby bard` cria uma nova sessão com ID baseado em timestamp. Comandos interativos:
+*   `/sessions` — lista todas as sessões disponíveis com contagem de mensagens e datas.
+*   `/session <id>` — carrega o histórico de uma sessão anterior como contexto ativo.
+*   `/clear` — limpa a sessão atual.
+
+O formato JSONL (`.yby/.bard_history.jsonl`) é backward-compatible: entradas sem `session_id` são agrupadas na sessão `"legacy"`.
+
+#### Modo Batch (Pipelines e CI)
+O Bard detecta automaticamente se o stdin é um terminal (TTY). Quando executado em modo **non-TTY** (pipe ou redirecionamento), opera em modo batch:
+```bash
+# Uma pergunta por linha
+echo "Como escalar o deployment?" | yby bard
+
+# Múltiplas perguntas de um arquivo
+cat perguntas.txt | yby bard
+```
+*   Sem prompt interativo, sem styling, sem histórico salvo.
+*   Respostas separadas por `---`. Erros logados em stderr.
+*   Exit code: `0` se tudo OK, `1` se qualquer erro de provider.
 
 #### Configuração de IA
 O Bard utiliza um sistema de **Auto-Detectação Híbrida**:
@@ -78,15 +105,32 @@ O **Synapstor** é o agente de governança ativa.
     *   `capture "texto"`: Salva insights rápidos como UKIs.
     *   `study "tópico"`: Engenharia reversa de código para documentação.
     *   `search "query" [--top-k N]`: Busca semântica no índice de conhecimento. Retorna os N resultados mais relevantes (padrão: 5) com score e preview.
+    *   `index [--full]`: Reindexação incremental (ou completa com `--full`). Exibe relatório de métricas ao final:
+        *   Arquivos escaneados/ignorados, chunks gerados, embeddings criados, duração.
+        *   Documentos de arquivos removidos são automaticamente limpos do vector store.
+*   **Hook `context`**: O Synapstor agora implementa o hook `context`, contribuindo metadados do índice (total de arquivos indexados, última data de indexação, status) para outros plugins consumirem.
+*   **Busca com BM25**: O scanner interno usa ranking BM25 (Best Match 25) para ordenar resultados por relevância, em vez de simples `string.Contains`. Disponível via `ScanWithScoring()`. Fallback para busca simples em queries de 1 token com poucos resultados.
 
 ### 📊 Viz (TUI Dashboard)
 Dashboard visual para monitoramento em tempo real. Feito em [Bubbletea](https://github.com/charmbracelet/bubbletea).
 
 *   **Comando**: `yby viz`
 *   **Features**:
-    *   Tabs para **Deployments**, **Services** e **Nodes** (além de Pods).
+    *   Tabs para **Pods**, **Deployments**, **Services** e **Nodes** (`1`-`4` ou `Tab`/`Shift+Tab`).
     *   Métricas de **CPU e Memória** em tempo real via `metrics-server` (`metrics.k8s.io/v1beta1`).
     *   Conexão via `client-go` com refresh automático.
+*   **Filtros e Busca**: Filtre recursos diretamente na TUI:
+    *   `/` — filtro por namespace (server-side via `ListOptions`).
+    *   `L` — filtro por label selector.
+    *   `S` — filtro por status (Running/Failed/Pending, client-side).
+    *   `Esc` — limpa filtros ativos.
+    *   Filtros ativos são exibidos na status bar: `[ns:kube-system] [label:app=nginx]`.
+*   **Scroll e Navegação**:
+    *   `j`/`k` ou setas — scroll linha a linha.
+    *   `PgUp`/`PgDn` — scroll por página.
+    *   `Home`/`End` — início/fim da lista.
+    *   Indicador de posição na status bar: `Linha X/Y`.
+*   **Reconexão Automática**: Se a conexão com o cluster cair, o Viz tenta reconectar automaticamente com backoff exponencial (1s, 2s, 4s). Exibe "Reconectando..." na status bar e preserva o último estado conhecido durante a reconexão.
 
 ---
 

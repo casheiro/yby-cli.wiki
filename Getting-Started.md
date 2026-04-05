@@ -55,6 +55,21 @@ A maneira mais rápida de começar é utilizando o wizard interativo.
 
 O Yby vai gerar toda a estrutura de pastas (`charts/`, `.github/`, `.yby/`).
 
+### Atualizando um Projeto Existente (`yby init --update`)
+
+Quando o CLI é atualizado e os templates evoluem, você pode atualizar o scaffold do projeto **preservando suas customizações**:
+
+```bash
+yby init --update
+```
+
+O merge inteligente compara cada arquivo via SHA-256:
+*   **Arquivos que você não alterou**: atualizados silenciosamente.
+*   **Arquivos que você customizou**: preservados sem alteração.
+*   **Conflitos** (ambos mudaram): resolução interativa (manter seu, usar scaffold, ou marcadores de conflito estilo Git).
+
+Use `--force` para sobrescrever tudo (sem merge). As flags `--update` e `--force` são mutuamente exclusivas.
+
 ### 3. Ambiente Local (`yby up`)
 
 Para iniciar o desenvolvimento local:

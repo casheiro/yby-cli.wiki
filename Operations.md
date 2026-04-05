@@ -95,7 +95,51 @@ Por padrão, o Argo CD verifica mudanças a cada 3 minutos. Para deploys instant
 
 ---
 
-## 5. Troubleshooting (SRE Guide)
+## 5. Atualização do CLI
+
+### Self-Update (`yby upgrade`)
+O CLI pode se atualizar automaticamente via GitHub Releases:
+
+```bash
+# Verificar se há atualização disponível
+yby upgrade --check
+
+# Atualizar para a versão mais recente
+yby upgrade
+
+# Atualizar para uma versão específica
+yby upgrade --version v0.6.0
+```
+
+O processo de upgrade:
+1.  Verifica a versão mais recente no GitHub.
+2.  Baixa o asset correto para seu OS/arquitetura.
+3.  Verifica checksum SHA256 contra `checksums.txt`.
+4.  Substitui o binário com rollback automático em caso de falha.
+
+Use `--force` para reinstalar mesmo se já estiver na versão mais recente.
+
+---
+
+## 6. Telemetria
+
+O Yby coleta métricas de execução (duração, sucesso/falha) para diagnóstico de performance. Os dados são persistidos em `~/.yby/telemetry.jsonl` com rotação automática (5MB).
+
+```bash
+# Exportar dados de telemetria
+yby telemetry export
+
+# Desabilitar telemetria
+# Em ~/.yby/config.yaml:
+# telemetry:
+#   enabled: false
+```
+
+A telemetria pode ser desabilitada via config (`telemetry.enabled: false`) ou variável de ambiente (`YBY_TELEMETRY_ENABLED=false`).
+
+---
+
+## 7. Troubleshooting (SRE Guide)
 
 ### Healthcheck
 Antes de abrir uma issue, sempre rode `yby doctor`.
