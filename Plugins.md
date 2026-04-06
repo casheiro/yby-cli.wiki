@@ -33,104 +33,90 @@ O comando raiz para tudo relacionado a plugins é `yby plugin`.
 
 ## 🌌 Plugins Oficiais
 
-### 🗺️ Atlas (Context Engine)
-O **Atlas** é o cartógrafo do Yby. Ele roda silenciosamente na maioria dos casos, fornecendo o "Blueprint" do projeto para outros plugins.
+### 🗺️ Atlas (Scanner de Topologia) — v1.0.0
+O **Atlas** e o scanner de topologia de infraestrutura do Yby. Analisa qualquer projeto e gera diagramas Mermaid da infraestrutura configurada.
 
-*   **Funcionalidade**: Lê a estrutura de pastas (`apps/`, `infra/`) e cria um mapa mental do projeto.
-*   **Hook Principal**: `context` (Injeta metadados no contexto da IA).
-*   **Linguagens Detectadas**: Go, Node.js, Python (`pyproject.toml`, `requirements.txt`), Java (`pom.xml`, `build.gradle`), Rust (`Cargo.toml`), .NET (`*.csproj`, `*.sln`), Docker, Docker Compose (`docker-compose.yml`), Helm, Kustomize.
-*   **Detecção de Relações**: Além de `replace` directives em Go e `COPY`/`ADD` em Dockerfiles, o Atlas detecta:
-    *   **Go imports**: blocos `import()` que referenciam módulos internos do monorepo.
-    *   **Docker FROM multi-stage**: `COPY --from=<stage>` que referenciam componentes conhecidos.
-    *   **Helm deps remotas**: dependências com `repository:` que não sejam `file://` (tipo `"depends"`).
-    *   **package.json**: referências `file:` e `workspace:` em `dependencies`/`devDependencies`.
-*   **Ignores Inteligentes**: A filtragem de diretórios usa comparação por segmento de path (ex: `vendor` ignora `vendor/` mas NÃO `my-vendor-lib/`). Função `ShouldIgnore` exportada para reuso.
+*   **Comando**: `yby atlas diagram` (gera `.yby/atlas-diagram.mmd`)
+*   **Analyzers de infraestrutura**: Detecta e parseia automaticamente:
+    *   **Helm**: `Chart.yaml`, dependencias, templates com recursos K8s
+    *   **K8s Manifests**: qualquer YAML com `apiVersion`/`kind` (multi-documento)
+    *   **Docker Compose**: `docker-compose.yml` (services, networks, depends_on)
+    *   **Kustomize**: `kustomization.yaml` (resources, bases, components)
+    *   **Terraform**: `*.tf` (resources, modules, data sources)
+*   **Niveis de detalhe**:
+    *   `yby atlas diagram` — overview (max 25 nos, so topologia principal)
+    *   `yby atlas diagram --detail full` — todos os recursos descobertos
+*   **Refinamento com IA**: o diagrama programatico e enviado ao LLM para reorganizacao, nomes legiveis e agrupamento logico. Desativavel com `--no-ai`.
+*   **Filtros inteligentes**: exclui templates Helm nao renderizados (`{{ }}`), secrets SOPS encriptados, nos isolados
+*   **Hook `context`**: continua fornecendo Blueprint de componentes para outros plugins (backward compat)
 
-### 🤖 Bard (AI Assistant)
-O **Bard** é a interface humana do Yby, transformando o CLI em um assistente conversacional.
+### 🤖 Bard (Assistente IA) — v1.0.0
+O **Bard** e o assistente IA interativo do Yby com tool calling, TUI rica e integracao cross-plugin.
 
-*   **Comando**: `yby bard` (Inicia Chat TUI).
-*   **Token Budget**: O Bard calcula automaticamente os tokens do prompt (system prompt + histórico + contexto RAG + pergunta) e trunca o histórico ou contexto quando necessário para respeitar o context window do modelo.
-*   **Arquitetura "Brain in the Shell"**:
-    1.  **Contexto Local**: Coleta metadados do projeto (via Atlas) e arquivos relevantes.
-    2.  **LLM**: Envia o contexto + pergunta para o provedor de IA.
-    3.  **Resposta**: Renderiza Markdown rico no terminal.
+*   **Comando**: `yby bard` (TUI) ou `echo "pergunta" | yby bard` (batch)
+*   **Tool Calling**: sistema de tools executaveis pela IA:
+    *   `kubectl get/logs/events/describe` — consultas read-only ao cluster
+    *   `sentinel scan/investigate` — invoca Sentinel como subprocesso
+    *   `atlas blueprint` — consulta topologia via Atlas
+*   **Guardrails**: validacao de operacoes perigosas (delete namespace, drain, scale=0) antes de executar
+*   **TUI Bubbletea**: viewport com markdown rendering (Glamour), input multiline, status bar (namespace, cluster). Modo legado via `YBY_BARD_LEGACY_UI=1`
+*   **Context Awareness**: auto-injeta namespace atual, pods e eventos recentes no system prompt
+*   **Sessoes**: historico por sessao, `/sessions` lista, `/session <id>` carrega
+*   **Modo Batch**: non-TTY automatico, uma pergunta por linha, output sem styling
 
-#### Sessões de Histórico
-O histórico do Bard é organizado por **sessões**. Cada invocação do `yby bard` cria uma nova sessão com ID baseado em timestamp. Comandos interativos:
-*   `/sessions` — lista todas as sessões disponíveis com contagem de mensagens e datas.
-*   `/session <id>` — carrega o histórico de uma sessão anterior como contexto ativo.
-*   `/clear` — limpa a sessão atual.
+#### Configuracao de IA
+Ordem de prioridade configuravel via `~/.yby/config.yaml` (`ai.priority`):
+1.  Ollama (local) → 2. Claude Code CLI → 3. Gemini CLI → 4. Gemini API → 5. OpenAI API
 
-O formato JSONL (`.yby/.bard_history.jsonl`) é backward-compatible: entradas sem `session_id` são agrupadas na sessão `"legacy"`.
+> **Forcar um provider**: `export YBY_AI_PROVIDER=claude-cli`
 
-#### Modo Batch (Pipelines e CI)
-O Bard detecta automaticamente se o stdin é um terminal (TTY). Quando executado em modo **non-TTY** (pipe ou redirecionamento), opera em modo batch:
-```bash
-# Uma pergunta por linha
-echo "Como escalar o deployment?" | yby bard
+### 🛡️ Sentinel (Auditoria K8s) — v1.0.0
+O **Sentinel** e o plugin de auditoria de seguranca e conformidade K8s com scan, investigacao IA e remediacao.
 
-# Múltiplas perguntas de um arquivo
-cat perguntas.txt | yby bard
-```
-*   Sem prompt interativo, sem styling, sem histórico salvo.
-*   Respostas separadas por `---`. Erros logados em stderr.
-*   Exit code: `0` se tudo OK, `1` se qualquer erro de provider.
+*   **Scan de seguranca**: `yby sentinel scan -n <namespace>`
+    *   21 checks (pod security, RBAC, network, supply chain)
+    *   Resumo no terminal + relatorio completo em `~/.yby/reports/`
+*   **Compliance profiles**: `yby sentinel scan -n default --profile cis-l1`
+    *   CIS L1/L2, PCI-DSS, SOC2
+*   **Remediacao**: `yby sentinel scan -n default --fix-dry-run`
+    *   Gera e aplica patches (strategic-merge) para vulnerabilidades auto-corrigiveis
+*   **Investigacao IA**: `yby sentinel investigate <pod> -n <namespace>`
+    *   Coleta logs, eventos e metricas → analise IA com root cause e sugestao de fix
+    *   Cache de 1h para evitar chamadas redundantes
 
-#### Configuração de IA
-O Bard utiliza um sistema de **Auto-Detectação Híbrida**:
+### 🧠 Synapstor (Gestao de Conhecimento) — v1.0.0
+O **Synapstor** e o plugin de gestao de conhecimento com knowledge graph, quality scoring e export multi-formato.
 
-1.  **Ollama (Local)**: Prioridade máxima (Privacidade). Se `OLLAMA_HOST` ou `localhost:11434` estiver ativo.
-2.  **Google Gemini**: Se `GEMINI_API_KEY` estiver definida.
-3.  **OpenAI**: Se `OPENAI_API_KEY` estiver definida.
+*   **Comandos principais**:
+    *   `capture "texto"` — salva insights rapidos como UKIs
+    *   `study "topico"` — engenharia reversa de codigo para documentacao
+    *   `search "query" [--top-k N]` — busca semantica com ranking BM25
+    *   `index [--full]` — reindexacao incremental ou completa
+*   **Novos comandos**:
+    *   `graph` — constroi knowledge graph entre UKIs (depends_on, supersedes, relates_to)
+    *   `quality` — score 0-100 por UKI (contexto, exemplos, headers, links)
+    *   `decay` — detecta UKIs stale (>90 dias sem atividade git)
+    *   `tag` — extrai tags automaticamente via IA
+    *   `export --format <docusaurus|obsidian|markdown> --output <dir>` — export multi-formato
+    *   `sync-atlas` — sincroniza com snapshot do Atlas, gera UKI stubs para novos componentes
+*   **Hook `context`**: contribui metadados do indice para outros plugins
+*   **Knowledge Graph**: relacoes armazenadas em `.synapstor/.knowledge_graph.json`
 
-> **Force um Provedor**: `export YBY_AI_PROVIDER=gemini`
-
-### 🛡️ Sentinel (SRE & Observability)
-O **Sentinel** combina observabilidade com análise forense automatizada.
-
-*   **Comando**: `yby sentinel investigate [pod] -n [ns]`
-*   **Fluxo de Investigação**:
-    1.  **Coleta**: Pega Logs, Events, Describe e Métricas (Top).
-    2.  **Analisa**: Envia snapshot para IA identificar padrões de erro (OOMKilled, CrashLoop).
-    3.  **Relata**: Sugere comandos de correção (`kubectl scale`, `kubectl rollback`).
-
-### 🧠 Synapstor (Knowledge Base)
-O **Synapstor** é o agente de governança ativa.
-
-*   **Arquitetura Producer-Consumer**:
-    *   **Producer (Index)**: Varre markdown, quebra em chunks e gera vetores (Embeddings) em `.synapstor/.index`.
-    *   **Consumer (Bard)**: Usa o índice para RAG (Retrieval-Augmented Generation).
-*   **Comandos**:
-    *   `capture "texto"`: Salva insights rápidos como UKIs.
-    *   `study "tópico"`: Engenharia reversa de código para documentação.
-    *   `search "query" [--top-k N]`: Busca semântica no índice de conhecimento. Retorna os N resultados mais relevantes (padrão: 5) com score e preview.
-    *   `index [--full]`: Reindexação incremental (ou completa com `--full`). Exibe relatório de métricas ao final:
-        *   Arquivos escaneados/ignorados, chunks gerados, embeddings criados, duração.
-        *   Documentos de arquivos removidos são automaticamente limpos do vector store.
-*   **Hook `context`**: O Synapstor agora implementa o hook `context`, contribuindo metadados do índice (total de arquivos indexados, última data de indexação, status) para outros plugins consumirem.
-*   **Busca com BM25**: O scanner interno usa ranking BM25 (Best Match 25) para ordenar resultados por relevância, em vez de simples `string.Contains`. Disponível via `ScanWithScoring()`. Fallback para busca simples em queries de 1 token com poucos resultados.
-
-### 📊 Viz (TUI Dashboard)
-Dashboard visual para monitoramento em tempo real. Feito em [Bubbletea](https://github.com/charmbracelet/bubbletea).
+### 📊 Viz (Observabilidade TUI) — v1.0.0
+Dashboard visual para monitoramento K8s em tempo real via [Bubbletea](https://github.com/charmbracelet/bubbletea).
 
 *   **Comando**: `yby viz`
-*   **Features**:
-    *   Tabs para **Pods**, **Deployments**, **Services** e **Nodes** (`1`-`4` ou `Tab`/`Shift+Tab`).
-    *   Métricas de **CPU e Memória** em tempo real via `metrics-server` (`metrics.k8s.io/v1beta1`).
-    *   Conexão via `client-go` com refresh automático.
-*   **Filtros e Busca**: Filtre recursos diretamente na TUI:
-    *   `/` — filtro por namespace (server-side via `ListOptions`).
-    *   `L` — filtro por label selector.
-    *   `S` — filtro por status (Running/Failed/Pending, client-side).
-    *   `Esc` — limpa filtros ativos.
-    *   Filtros ativos são exibidos na status bar: `[ns:kube-system] [label:app=nginx]`.
-*   **Scroll e Navegação**:
-    *   `j`/`k` ou setas — scroll linha a linha.
-    *   `PgUp`/`PgDn` — scroll por página.
-    *   `Home`/`End` — início/fim da lista.
-    *   Indicador de posição na status bar: `Linha X/Y`.
-*   **Reconexão Automática**: Se a conexão com o cluster cair, o Viz tenta reconectar automaticamente com backoff exponencial (1s, 2s, 4s). Exibe "Reconectando..." na status bar e preserva o último estado conhecido durante a reconexão.
+*   **Dashboard**: Tabs para Pods, Deployments, StatefulSets, Services (`1`-`4` ou `Tab`/`Shift+Tab`)
+*   **Real K8s Client**: conexao direta ao cluster via client-go (nao usa kubectl)
+*   **Acoes**: delete, scale, restart direto da TUI com confirmacao
+*   **Detail View**: YAML viewer para inspecao de recursos
+*   **Logs**: visualizacao de logs de pods em tempo real
+*   **Search**: busca por nome de recurso com highlight
+*   **Filtros**:
+    *   `/` — namespace (server-side), `L` — label selector, `S` — status
+    *   `Esc` — limpa filtros. Status bar mostra filtros ativos
+*   **Scroll**: `j`/`k`, setas, `PgUp`/`PgDn`, `Home`/`End` com indicador de posicao
+*   **Reconexao**: backoff exponencial (1s, 2s, 4s) com preservacao do ultimo estado
 
 ---
 
