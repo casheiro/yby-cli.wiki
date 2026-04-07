@@ -51,24 +51,26 @@ O **Atlas** e o scanner de topologia de infraestrutura do Yby. Analisa qualquer 
 *   **Hook `context`**: continua fornecendo Blueprint de componentes para outros plugins (backward compat)
 
 ### 🤖 Bard (Assistente IA) — v1.0.0
-O **Bard** e o assistente IA interativo do Yby com tool calling, TUI rica e integracao cross-plugin.
+O **Bard** e um agent de infraestrutura que classifica intencoes, executa ferramentas e usa IA para interpretar resultados.
 
-*   **Comando**: `yby bard` (TUI) ou `echo "pergunta" | yby bard` (batch)
-*   **Tool Calling**: sistema de tools executaveis pela IA:
+*   **Modos de uso**:
+    *   `yby bard` — chat interativo (TUI)
+    *   `yby bard -p "pergunta"` — one-shot (responde e sai)
+    *   `echo "pergunta" | yby bard` — batch via pipe
+*   **Agent com intent classifier**: classifica a intencao do usuario via IA e executa tools programaticamente
+*   **Tools integradas** (executadas automaticamente pelo Bard):
+    *   `sentinel scan/investigate` — scan de seguranca e investigacao de pods
     *   `kubectl get/logs/events/describe` — consultas read-only ao cluster
-    *   `sentinel scan/investigate` — invoca Sentinel como subprocesso
-    *   `atlas blueprint` — consulta topologia via Atlas
-*   **Guardrails**: validacao de operacoes perigosas (delete namespace, drain, scale=0) antes de executar
-*   **TUI Bubbletea**: viewport com markdown rendering (Glamour), input multiline, status bar (namespace, cluster). Modo legado via `YBY_BARD_LEGACY_UI=1`
-*   **Context Awareness**: auto-injeta namespace atual, pods e eventos recentes no system prompt
+    *   `atlas blueprint` — topologia da infraestrutura
+*   **Enriquecimento Synapstor**: busca semantica nos UKIs do projeto para contexto automatico em cada pergunta
+*   **Capacidades do provider**: se o provider tem tools proprias (ex: Claude Code com MCP K8s), o Bard aproveita sem restricoes
+*   **Tools externas**: usuario registra tools customizadas via YAML em `~/.yby/tools/` ou `.yby/tools/`
+*   **TUI**: viewport Bubbletea com markdown rendering (Glamour), input multiline, status bar
 *   **Sessoes**: historico por sessao, `/sessions` lista, `/session <id>` carrega
-*   **Modo Batch**: non-TTY automatico, uma pergunta por linha, output sem styling
 
 #### Configuracao de IA
 Ordem de prioridade configuravel via `~/.yby/config.yaml` (`ai.priority`):
 1.  Ollama (local) → 2. Claude Code CLI → 3. Gemini CLI → 4. Gemini API → 5. OpenAI API
-
-> **Forcar um provider**: `export YBY_AI_PROVIDER=claude-cli`
 
 ### 🛡️ Sentinel (Auditoria K8s) — v1.0.0
 O **Sentinel** usa **Polaris** e **OPA** como backends de seguranca reais, com IA para recomendacoes.
