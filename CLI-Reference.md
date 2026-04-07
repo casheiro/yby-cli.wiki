@@ -23,7 +23,8 @@ Atua no bootstrap, governança e operação assistida, complementando o uso do k
 ### SEE ALSO
 
 * [yby access](#yby-access)	 - Abre túneis de acesso aos serviços do cluster
-* [yby bard](#yby-bard)	 - Assistente de IA interativo para diagnóstico e operações
+* [yby atlas](#yby-atlas)	 - Scanner de topologia de infraestrutura com diagramas Mermaid e refinamento IA
+* [yby bard](#yby-bard)	 - Assistente IA interativo com tool calling, TUI e integracao cross-plugin
 * [yby bootstrap](#yby-bootstrap)	 - Comandos para bootstrap (VPS ou Cluster)
 * [yby chart](#yby-chart)	 - Gerenciamento de Helm Charts (Workload Abstraction)
 * [yby completion](#yby-completion)	 - Gera script de autocompletar para seu shell
@@ -35,10 +36,10 @@ Atua no bootstrap, governança e operação assistida, complementando o uso do k
 * [yby logs](#yby-logs)	 - Exibe logs de um pod do cluster
 * [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
 * [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-* [yby sentinel](#yby-sentinel)	 - Auditoria de segurança e conformidade (CIS/NSA)
+* [yby sentinel](#yby-sentinel)	 - Auditoria de seguranca K8s com scan de vulnerabilidades e investigacao IA
 * [yby setup](#yby-setup)	 - Configura o ambiente de desenvolvimento local
 * [yby status](#yby-status)	 - Verifica status do cluster e apps
-* [yby synapstor](#yby-synapstor)	 - Governança semântica e gestão de conhecimento (UKIs)
+* [yby synapstor](#yby-synapstor)	 - Gestao de conhecimento com knowledge graph, quality scoring e export multi-formato
 * [yby telemetry](#yby-telemetry)	 - Gerencia dados de telemetria do Yby CLI
 * [yby uki](#yby-uki)	 - Gerencia Unidades de Conhecimento Interligada (UKIs)
 * [yby uninstall](#yby-uninstall)	 - Desinstala o Yby CLI do sistema
@@ -100,9 +101,38 @@ yby access [flags]
 
 ---
 
+## yby atlas
+
+Scanner de topologia de infraestrutura com diagramas Mermaid e refinamento IA
+
+```
+yby atlas [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for atlas
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
+
+
+---
+
 ## yby bard
 
-Assistente de IA interativo para diagnóstico e operações
+Assistente IA interativo com tool calling, TUI e integracao cross-plugin
 
 ```
 yby bard [flags]
@@ -1471,7 +1501,7 @@ yby secret webhook [provider] [secret] [flags]
 
 ## yby sentinel
 
-Auditoria de segurança e conformidade (CIS/NSA)
+Auditoria de seguranca K8s com scan de vulnerabilidades e investigacao IA
 
 ```
 yby sentinel [flags]
@@ -1579,7 +1609,7 @@ yby status [flags]
 
 ## yby synapstor
 
-Governança semântica e gestão de conhecimento (UKIs)
+Gestao de conhecimento com knowledge graph, quality scoring e export multi-formato
 
 ```
 yby synapstor [flags]
