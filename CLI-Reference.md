@@ -811,7 +811,7 @@ yby init [flags]
       --enable-metrics-server     Habilitar Metrics Server (Observability)
       --enable-minio              Habilitar módulo MinIO
       --env string                Nome do ambiente inicial (default "dev")
-      --environments string       Lista de ambientes separados por v��rgula (ex: local,dev,hom,prod). Sobrescreve os ambientes padrão da topologia
+      --environments string       Lista de ambientes separados por vírgula (ex: local,dev,hom,prod). Sobrescreve os ambientes padrão da topologia
       --force                     Sobrescrever projeto existente sem confirmação
       --git-branch string         Branch principal do git (default "main")
       --git-repo string           URL do Repositório Git
