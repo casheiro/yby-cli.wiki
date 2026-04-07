@@ -27,20 +27,23 @@ Atua no bootstrap, governança e operação assistida, complementando o uso do k
 * [yby bootstrap](#yby-bootstrap)	 - Comandos para bootstrap (VPS ou Cluster)
 * [yby chart](#yby-chart)	 - Gerenciamento de Helm Charts (Workload Abstraction)
 * [yby completion](#yby-completion)	 - Gera script de autocompletar para seu shell
-* [yby destroy](#yby-destroy)	 - Destroi o ambiente local (cluster k3d)
+* [yby destroy](#yby-destroy)	 - Destroi o ambiente (cluster k3d)
 * [yby doctor](#yby-doctor)	 - Verifica dependências e saúde do ambiente
 * [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
 * [yby generate](#yby-generate)	 - Gerar recursos e manifestos (alias: gen)
 * [yby init](#yby-init)	 - Inicializa um novo projeto Yby (Scaffold)
+* [yby logs](#yby-logs)	 - Exibe logs de um pod do cluster
 * [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
 * [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
 * [yby sentinel](#yby-sentinel)	 - Auditoria de segurança e conformidade (CIS/NSA)
 * [yby setup](#yby-setup)	 - Configura o ambiente de desenvolvimento local
 * [yby status](#yby-status)	 - Verifica status do cluster e apps
 * [yby synapstor](#yby-synapstor)	 - Governança semântica e gestão de conhecimento (UKIs)
+* [yby telemetry](#yby-telemetry)	 - Gerencia dados de telemetria do Yby CLI
 * [yby uki](#yby-uki)	 - Gerencia Unidades de Conhecimento Interligada (UKIs)
 * [yby uninstall](#yby-uninstall)	 - Desinstala o Yby CLI do sistema
 * [yby up](#yby-up)	 - Inicia ou verifica o ambiente (Local = Sync, Remoto = Check)
+* [yby upgrade](#yby-upgrade)	 - Atualiza o Yby CLI para a versão mais recente
 * [yby validate](#yby-validate)	 - Valida charts Helm e manifests
 * [yby version](#yby-version)	 - Exibe informações de versão do Yby CLI
 * [yby viz](#yby-viz)	 - Observabilidade visual no terminal (Dashboards TUI)
@@ -65,6 +68,15 @@ Você pode especificar um contexto (local/prod) com --context.
 
 ```
 yby access [flags]
+```
+
+### Examples
+
+```
+  yby access
+  yby access --context prod
+  # Abre túnel para o ArgoCD
+  yby access --context local
 ```
 
 ### Options
@@ -268,6 +280,15 @@ Gerenciamento de Helm Charts (Workload Abstraction)
 
 Utilitários para criar, validar e gerenciar Charts Helm seguindo os padrões do Yby.
 
+### Examples
+
+```
+  yby chart create my-service
+  yby chart create my-api --dir infra/charts
+  # Validar chart existente
+  yby chart validate charts/my-service
+```
+
 ### Options
 
 ```
@@ -369,13 +390,14 @@ yby completion [bash|zsh|fish|powershell]
 
 ## yby destroy
 
-Destroi o ambiente local (cluster k3d)
+Destroi o ambiente (cluster k3d)
 
 ### Synopsis
 
-Remove o cluster Yby local e limpa recursos associados.
-ATENÇÃO: Este comando é destrutivo e removerá o cluster criado pelo 'yby up' no modo local.
-Não afeta ambientes remotos (dev/staging/prod) por segurança.
+Remove o cluster Yby e limpa recursos associados.
+ATENÇÃO: Este comando é destrutivo e removerá o cluster criado pelo 'yby up'.
+Para ambientes não-locais (dev/staging/prod), exige a flag --yes-destroy-production
+e confirmação interativa digitando o nome do cluster.
 
 ```
 yby destroy [flags]
@@ -384,7 +406,8 @@ yby destroy [flags]
 ### Options
 
 ```
-  -h, --help   help for destroy
+  -h, --help                     help for destroy
+      --yes-destroy-production   Confirma destruição de ambientes não-locais (requerido para dev/staging/prod)
 ```
 
 ### Options inherited from parent commands
@@ -463,11 +486,41 @@ Gerencia ambientes e contextos (dev, staging, prod)
 ### SEE ALSO
 
 * [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
+* [yby env check](#yby-env-check)	 - Valida integridade dos ambientes configurados
 * [yby env create](#yby-env-create)	 - Cria um novo ambiente e gera values correspondente
 * [yby env dump](#yby-env-dump)	 - Exibe o contexto atual e variáveis carregadas
 * [yby env list](#yby-env-list)	 - Lista os ambientes disponíveis
 * [yby env show](#yby-env-show)	 - Mostra detalhes do ambiente atual
 * [yby env use](#yby-env-use)	 - Define o ambiente ativo
+
+
+---
+
+## yby env check
+
+Valida integridade dos ambientes configurados
+
+```
+yby env check [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for check
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
 
 
 ---
@@ -490,9 +543,11 @@ yby env create [name] [flags]
 ### Options
 
 ```
-      --description string   Descrição do ambiente
-  -h, --help                 help for create
-      --type string          Tipo do ambiente (local/remote)
+      --description string    Descrição do ambiente
+  -h, --help                  help for create
+      --kube-context string   Contexto kubectl associado ao ambiente
+      --namespace string      Namespace padrão do ambiente
+      --type string           Tipo do ambiente (local/remote)
 ```
 
 ### Options inherited from parent commands
@@ -692,13 +747,14 @@ yby generate keda [flags]
 ### Options
 
 ```
-      --deployment string   Nome do Deployment
-  -h, --help                help for keda
-      --name string         Nome do ScaledObject
-      --namespace string    Namespace
-      --replicas string     Máximo de réplicas ao ligar (default "1")
-      --schedule string     Cron de início (desligar) (default "0 20 * * *")
-      --timezone string     Timezone (default "America/Sao_Paulo")
+      --deployment string     Nome do Deployment
+      --end-schedule string   Cron schedule para desligar o scaler (padrão: 08:00 diário) (default "0 8 * * *")
+  -h, --help                  help for keda
+      --name string           Nome do ScaledObject
+      --namespace string      Namespace
+      --replicas string       Máximo de réplicas ao ligar (default "1")
+      --schedule string       Cron de início (desligar) (default "0 20 * * *")
+      --timezone string       Timezone (default "America/Sao_Paulo")
 ```
 
 ### Options inherited from parent commands
@@ -746,6 +802,7 @@ yby init [flags]
 
 ```
       --ai-provider string        Forçar provedor de IA específico (ollama, gemini, openai)
+      --config string             Arquivo de configuração enterprise (.yby/overrides.yaml)
       --description string        Descrição em linguagem natural do projeto (Habilita geração por IA)
       --domain string             Domínio base do cluster (default "yby.local")
       --email string              Email do admin (default "admin@yby.local")
@@ -754,6 +811,7 @@ yby init [flags]
       --enable-metrics-server     Habilitar Metrics Server (Observability)
       --enable-minio              Habilitar módulo MinIO
       --env string                Nome do ambiente inicial (default "dev")
+      --environments string       Lista de ambientes separados por v��rgula (ex: local,dev,hom,prod). Sobrescreve os ambientes padrão da topologia
       --force                     Sobrescrever projeto existente sem confirmação
       --git-branch string         Branch principal do git (default "main")
       --git-repo string           URL do Repositório Git
@@ -766,7 +824,54 @@ yby init [flags]
       --secrets-strategy string   Estratégia de secrets: sealed-secrets, external-secrets, sops (default "external-secrets")
   -t, --target-dir string         Diretório alvo para inicialização do projeto
       --topology string           Estratégia de Topologia: single, standard, complete
+      --update                    Atualiza scaffold preservando alterações do usuário
       --workflow string           Padrão de Workflow: essential, gitflow, trunkbased
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
+
+
+---
+
+## yby logs
+
+Exibe logs de um pod do cluster
+
+### Synopsis
+
+Exibe ou acompanha logs de pods Kubernetes.
+
+Sem argumentos, apresenta uma seleção interativa de pods.
+Com argumento, detecta automaticamente o namespace do pod.
+
+Exemplos:
+  yby logs                          # Seleção interativa
+  yby logs nginx-abc123             # Auto-detect namespace
+  yby logs nginx-abc123 -f          # Acompanhar logs (follow)
+  yby logs nginx-abc123 -t 100      # Últimas 100 linhas
+  yby logs nginx-abc123 --container sidecar  # Container específico
+
+```
+yby logs [pod] [flags]
+```
+
+### Options
+
+```
+      --container string   Nome do container (para pods multi-container)
+  -f, --follow             Acompanhar logs em tempo real
+  -h, --help               help for logs
+  -t, --tail int           Número de linhas do final (0 = todas)
 ```
 
 ### Options inherited from parent commands
@@ -816,6 +921,8 @@ yby plugin [flags]
 * [yby plugin install](#yby-plugin-install)	 - Instala um plugin a partir de um arquivo local ou nome (atlas, bard, sentinel)
 * [yby plugin list](#yby-plugin-list)	 - Lista plugins instalados
 * [yby plugin remove](#yby-plugin-remove)	 - Remove um plugin instalado
+* [yby plugin trust](#yby-plugin-trust)	 - Registra um plugin como confiável na whitelist
+* [yby plugin untrust](#yby-plugin-untrust)	 - Remove um plugin da whitelist de confiança
 * [yby plugin update](#yby-plugin-update)	 - Atualiza um ou todos os plugins instalados
 
 
@@ -910,6 +1017,68 @@ yby plugin remove [name] [flags]
 
 ---
 
+## yby plugin trust
+
+Registra um plugin como confiável na whitelist
+
+### Synopsis
+
+Calcula o SHA256 do binário do plugin e o registra como confiável. Plugins não registrados não podem ser executados.
+
+```
+yby plugin trust [name] [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for trust
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
+
+
+---
+
+## yby plugin untrust
+
+Remove um plugin da whitelist de confiança
+
+```
+yby plugin untrust [name] [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for untrust
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
+
+
+---
+
 ## yby plugin update
 
 Atualiza um ou todos os plugins instalados
@@ -970,6 +1139,7 @@ Agrupa utilitários para gerar e gerenciar segredos.
 * [yby secret init-sops](#yby-secret-init-sops)	 - Inicializa SOPS + age para o projeto
 * [yby secret minio](#yby-secret-minio)	 - Gera Sealed Secret do MinIO
 * [yby secret restore](#yby-secret-restore)	 - Restaura chave mestre do Sealed Secrets
+* [yby secret rotate](#yby-secret-rotate)	 - Rotaciona a chave de encriptação do Sealed Secrets
 * [yby secret seal](#yby-secret-seal)	 - Cria e encripta um Kubernetes Secret (SealedSecret ou SOPS)
 * [yby secret webhook](#yby-secret-webhook)	 - Gera ou exibe segredo do Webhook
 
@@ -1164,6 +1334,52 @@ yby secret restore [file] [flags]
 
 ```
   -h, --help   help for restore
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
+
+
+---
+
+## yby secret rotate
+
+Rotaciona a chave de encriptação do Sealed Secrets
+
+### Synopsis
+
+Remove a chave ativa atual do Sealed Secrets e reinicia o controller,
+forçando a geração de uma nova chave de encriptação.
+
+IMPORTANTE: Faça backup da chave atual antes de rotacionar!
+  yby secret backup
+
+Após a rotação, todos os SealedSecrets existentes continuam funcionando
+(o controller mantém chaves antigas para decriptação), mas novos secrets
+serão selados com a nova chave.
+
+A flag --schedule é apenas informativa para documentar a política de rotação
+recomendada (ex: --schedule "0 0 1 */3 *" para rotação trimestral).
+O agendamento real deve ser configurado via CronJob no cluster ou pipeline CI.
+
+```
+yby secret rotate [flags]
+```
+
+### Options
+
+```
+  -h, --help              help for rotate
+      --schedule string   Expressão cron para documentar política de rotação (ex: "0 0 1 */3 *")
 ```
 
 ### Options inherited from parent commands
@@ -1390,6 +1606,61 @@ yby synapstor [flags]
 
 ---
 
+## yby telemetry
+
+Gerencia dados de telemetria do Yby CLI
+
+### Options
+
+```
+  -h, --help   help for telemetry
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
+* [yby telemetry export](#yby-telemetry-export)	 - Exporta dados de telemetria coletados (formato JSONL)
+
+
+---
+
+## yby telemetry export
+
+Exporta dados de telemetria coletados (formato JSONL)
+
+```
+yby telemetry export [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for export
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby telemetry](#yby-telemetry)	 - Gerencia dados de telemetria do Yby CLI
+
+
+---
+
 ## yby uki
 
 Gerencia Unidades de Conhecimento Interligada (UKIs)
@@ -1442,6 +1713,7 @@ yby uki capture [description] [flags]
 
 ```
       --ai-provider string   Forçar provedor de IA (ollama, gemini, openai)
+      --file string          Arquivo de texto para capturar como UKI
   -h, --help                 help for capture
 ```
 
@@ -1514,7 +1786,55 @@ yby up [flags]
 ### Options
 
 ```
-  -h, --help   help for up
+  -h, --help            help for up
+      --plain-secrets   Usa secrets simples (não encriptados) no ambiente local. Evita problemas ao recriar clusters.
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
+
+
+---
+
+## yby upgrade
+
+Atualiza o Yby CLI para a versão mais recente
+
+### Synopsis
+
+Verifica e instala a versão mais recente do Yby CLI.
+
+Busca o último release no GitHub, verifica o checksum SHA256
+e substitui o binário atual.
+
+```
+yby upgrade [flags]
+```
+
+### Examples
+
+```
+  yby upgrade --check
+  yby upgrade
+  yby upgrade --version v0.6.0
+```
+
+### Options
+
+```
+      --check            Apenas verificar se há atualização disponível
+      --force            Forçar atualização mesmo se já estiver na versão mais recente
+  -h, --help             help for upgrade
+      --version string   Versão específica para instalar (ex: v0.6.0)
 ```
 
 ### Options inherited from parent commands
