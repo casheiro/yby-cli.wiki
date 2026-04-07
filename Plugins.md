@@ -71,18 +71,20 @@ Ordem de prioridade configuravel via `~/.yby/config.yaml` (`ai.priority`):
 > **Forcar um provider**: `export YBY_AI_PROVIDER=claude-cli`
 
 ### 🛡️ Sentinel (Auditoria K8s) — v1.0.0
-O **Sentinel** e o plugin de auditoria de seguranca e conformidade K8s com scan, investigacao IA e remediacao.
+O **Sentinel** usa **Polaris** e **OPA** como backends de seguranca reais, com IA para recomendacoes.
 
-*   **Scan de seguranca**: `yby sentinel scan -n <namespace>`
-    *   21 checks (pod security, RBAC, network, supply chain)
+*   **Backends de seguranca**:
+    *   **Polaris SDK**: pod security, best practices, resource limits, probes, topology — findings agrupados por check
+    *   **OPA SDK**: politicas Rego embarcadas para RBAC e network — com allowlists de `system:*` e controllers conhecidos
+*   **Scan**: `yby sentinel scan -n <namespace>`
     *   Resumo no terminal + relatorio completo em `~/.yby/reports/`
-*   **Compliance profiles**: `yby sentinel scan -n default --profile cis-l1`
-    *   CIS L1/L2, PCI-DSS, SOC2
+    *   Deduplicacao: "Deployment/api (+5)" em vez de repetir por workload
 *   **Remediacao**: `yby sentinel scan -n default --fix-dry-run`
     *   Gera e aplica patches (strategic-merge) para vulnerabilidades auto-corrigiveis
-*   **Investigacao IA**: `yby sentinel investigate <pod> -n <namespace>`
-    *   Coleta logs, eventos e metricas → analise IA com root cause e sugestao de fix
-    *   Cache de 1h para evitar chamadas redundantes
+*   **Investigacao IA inteligente**: `yby sentinel investigate <pod> -n <namespace>`
+    *   Verifica saude do pod antes de chamar IA — so aciona quando tem problemas reais
+    *   Coleta logs, eventos e metricas → analise com root cause e sugestao de fix
+    *   Cache em `~/.yby/sentinel/cache/` (TTL 1h)
 
 ### 🧠 Synapstor (Gestao de Conhecimento) — v1.0.0
 O **Synapstor** e o plugin de gestao de conhecimento com knowledge graph, quality scoring e export multi-formato.
