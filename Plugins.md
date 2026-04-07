@@ -87,22 +87,18 @@ O **Sentinel** usa **Polaris** e **OPA** como backends de seguranca reais, com I
     *   Cache em `~/.yby/sentinel/cache/` (TTL 1h)
 
 ### 🧠 Synapstor (Gestao de Conhecimento) — v1.0.0
-O **Synapstor** e o plugin de gestao de conhecimento com knowledge graph, quality scoring e export multi-formato.
+O **Synapstor** e o plugin de gestao de conhecimento com busca semantica, quality scoring e export multi-formato.
 
-*   **Comandos principais**:
-    *   `capture "texto"` — salva insights rapidos como UKIs
-    *   `study "topico"` — engenharia reversa de codigo para documentacao
-    *   `search "query" [--top-k N]` — busca semantica com ranking BM25
-    *   `index [--full]` — reindexacao incremental ou completa
-*   **Novos comandos**:
-    *   `graph` — constroi knowledge graph entre UKIs (depends_on, supersedes, relates_to)
-    *   `quality` — score 0-100 por UKI (contexto, exemplos, headers, links)
-    *   `decay` — detecta UKIs stale (>90 dias sem atividade git)
-    *   `tag` — extrai tags automaticamente via IA
+*   **Comandos**:
+    *   `capture "texto"` — captura e estrutura conhecimento via IA
+    *   `study "topico"` — analisa codigo e gera documentacao tecnica via IA
+    *   `search "query" [--top-k N]` — busca semantica nos UKIs via embeddings
+    *   `index [--full]` — indexa UKIs com embeddings (incremental, modelo configuravel por provider)
+    *   `quality` — avalia qualidade dos UKIs (score 0-100)
+    *   `decay` — detecta UKIs desatualizados (>90 dias sem atividade git)
     *   `export --format <docusaurus|obsidian|markdown> --output <dir>` — export multi-formato
-    *   `sync-atlas` — sincroniza com snapshot do Atlas, gera UKI stubs para novos componentes
+*   **Embeddings**: prioriza Ollama local (modelo configuravel via `ai.embedding.ollama`), fallback pra embedding local (all-MiniLM-L6-v2)
 *   **Hook `context`**: contribui metadados do indice para outros plugins
-*   **Knowledge Graph**: relacoes armazenadas em `.synapstor/.knowledge_graph.json`
 
 ### 📊 Viz (Observabilidade TUI) — v1.0.0
 Dashboard visual para monitoramento K8s em tempo real via [Bubbletea](https://github.com/charmbracelet/bubbletea).
