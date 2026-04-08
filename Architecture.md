@@ -183,6 +183,7 @@ pkg/cloud/
 
 1. **Camada CLI-first**: Cada provider (aws.go, azure.go, gcp.go) usa `shared.Runner` para invocar os CLIs nativos (`aws`, `az`, `gcloud`). Zero dependências externas — funciona em qualquer máquina com o CLI instalado.
 2. **Camada SDK (build tags)**: Arquivos como `aws_token.go` (build tag `aws`) usam SDKs nativos para gerar tokens com melhor performance. Quando a build tag não está presente, stubs (`*_token_stub.go`) fazem fallback para a camada CLI.
+3. **Auth avançada (build tags)**: `aws_auth.go` (tag `aws`), `azure_auth.go` (tag `azure`), `gcp_auth.go` (tag `gcp`) implementam métodos enterprise de autenticação — SSO/MFA/IRSA (AWS), device code/interactive/cert/MSI (Azure), WIF/SA impersonation/Connect Gateway (GCP). Stubs correspondentes para fallback CLI.
 
 ### AutoRefreshTransport
 
@@ -206,6 +207,29 @@ Cache in-memory thread-safe para tokens cloud. Usa uma **margem de 60 segundos**
 Em `GetKubeClient()`, quando o ambiente tem `Cloud != nil`:
 - Injeta `BearerToken` na rest.Config
 - Injeta `WrapTransport` com `AutoRefreshTransport` para refresh automático
+
+### Credential Store (`credential_store.go`)
+
+Armazenamento seguro de tokens cloud de longa duração (ex: SSO sessions):
+- **Keychain nativo**: via `go-keyring` (macOS Keychain, Linux secret-service/kwallet, Windows Credential Manager)
+- **Fallback encriptado**: arquivo `~/.yby/credentials.enc` com AES-256-GCM e chave derivada de passphrase
+- Thread-safe, operações `Store`, `Retrieve`, `Delete`
+
+### Audit Log (`audit.go`)
+
+Log JSONL de operações de autenticação cloud em `~/.yby/audit.log`:
+- Registra: provider, método de auth, cluster, identidade, timestamp, resultado
+- Rotação automática em 10MB
+- Consulta via `yby cloud audit [--since DURATION] [--export json|csv] [--provider P]`
+
+### AuthConfig
+
+Struct `AuthConfig` em `CloudConfig` configura método de autenticação avançada:
+- `method` — sso, assume-role, web-identity, mfa
+- `sso_start_url`, `sso_region`, `sso_account`, `sso_role_name` — campos SSO AWS
+- `mfa_serial` — ARN do dispositivo MFA
+
+Campos adicionais em `CloudConfig` para GCP: `service_account`, `credentials_file`, `fleet_membership`.
 
 ---
 

@@ -23,9 +23,11 @@ Atua no bootstrap, governança e operação assistida, complementando o uso do k
 ### SEE ALSO
 
 * [yby access](#yby-access)	 - Abre túneis de acesso aos serviços do cluster
-* [yby bard](#yby-bard)	 - Assistente de IA interativo para diagnóstico e operações
+* [yby atlas](#yby-atlas)	 - Scanner de topologia de infraestrutura com diagramas Mermaid e refinamento IA
+* [yby bard](#yby-bard)	 - Assistente IA interativo com tool calling, TUI e integracao cross-plugin
 * [yby bootstrap](#yby-bootstrap)	 - Comandos para bootstrap (VPS ou Cluster)
 * [yby chart](#yby-chart)	 - Gerenciamento de Helm Charts (Workload Abstraction)
+* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
 * [yby completion](#yby-completion)	 - Gera script de autocompletar para seu shell
 * [yby destroy](#yby-destroy)	 - Destroi o ambiente (cluster k3d)
 * [yby doctor](#yby-doctor)	 - Verifica dependências e saúde do ambiente
@@ -35,10 +37,10 @@ Atua no bootstrap, governança e operação assistida, complementando o uso do k
 * [yby logs](#yby-logs)	 - Exibe logs de um pod do cluster
 * [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
 * [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-* [yby sentinel](#yby-sentinel)	 - Auditoria de segurança e conformidade (CIS/NSA)
+* [yby sentinel](#yby-sentinel)	 - Auditoria de seguranca K8s com scan de vulnerabilidades e investigacao IA
 * [yby setup](#yby-setup)	 - Configura o ambiente de desenvolvimento local
 * [yby status](#yby-status)	 - Verifica status do cluster e apps
-* [yby synapstor](#yby-synapstor)	 - Governança semântica e gestão de conhecimento (UKIs)
+* [yby synapstor](#yby-synapstor)	 - Gestao de conhecimento com knowledge graph, quality scoring e export multi-formato
 * [yby telemetry](#yby-telemetry)	 - Gerencia dados de telemetria do Yby CLI
 * [yby uki](#yby-uki)	 - Gerencia Unidades de Conhecimento Interligada (UKIs)
 * [yby uninstall](#yby-uninstall)	 - Desinstala o Yby CLI do sistema
@@ -100,9 +102,38 @@ yby access [flags]
 
 ---
 
+## yby atlas
+
+Scanner de topologia de infraestrutura com diagramas Mermaid e refinamento IA
+
+```
+yby atlas [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for atlas
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
+
+
+---
+
 ## yby bard
 
-Assistente de IA interativo para diagnóstico e operações
+Assistente IA interativo com tool calling, TUI e integracao cross-plugin
 
 ```
 yby bard [flags]
@@ -340,6 +371,278 @@ yby chart create [NAME] [flags]
 
 ---
 
+## yby cloud
+
+Gerencia integrações com provedores cloud (AWS, Azure, GCP)
+
+```
+yby cloud [flags]
+```
+
+### Options
+
+```
+  -h, --help   help for cloud
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
+* [yby cloud audit](#yby-cloud-audit)	 - Visualiza log de auditoria de operações cloud
+* [yby cloud connect](#yby-cloud-connect)	 - Conecta a um cluster K8s em um provedor cloud
+* [yby cloud dashboard](#yby-cloud-dashboard)	 - Dashboard interativo de clusters cloud
+* [yby cloud list](#yby-cloud-list)	 - Lista clusters K8s disponíveis nos provedores cloud
+* [yby cloud refresh](#yby-cloud-refresh)	 - Renova tokens de autenticação dos provedores cloud
+* [yby cloud status](#yby-cloud-status)	 - Exibe o status de credenciais dos provedores cloud
+
+
+---
+
+## yby cloud audit
+
+Visualiza log de auditoria de operações cloud
+
+```
+yby cloud audit [flags]
+```
+
+### Examples
+
+```
+  yby cloud audit --since 2026-04-01 --provider aws
+```
+
+### Options
+
+```
+      --export string     Formato de exportação (json, csv)
+  -h, --help              help for audit
+      --provider string   Filtrar por provider (aws, azure, gcp)
+      --since string      Filtrar eventos desde data (formato: 2006-01-02)
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
+
+
+---
+
+## yby cloud connect
+
+Conecta a um cluster K8s em um provedor cloud
+
+### Synopsis
+
+Configura o kubeconfig local para acessar um cluster K8s gerenciado.
+
+Modo interativo (sem flags): detecta provedores, lista clusters e guia a configuração.
+Modo não-interativo: forneça --provider, --region e --cluster.
+
+```
+yby cloud connect [flags]
+```
+
+### Examples
+
+```
+  # Modo interativo (guiado)
+  yby cloud connect
+
+  # Modo não-interativo
+  yby cloud connect --provider aws --region us-east-1 --cluster meu-cluster
+
+  # Com criação de ambiente
+  yby cloud connect --provider gcp --region us-central1 --cluster prod --env-name prod
+```
+
+### Options
+
+```
+      --cluster string    Nome do cluster
+      --env-name string   Nome do ambiente a criar
+  -h, --help              help for connect
+      --provider string   Cloud provider (aws, azure, gcp)
+      --region string     Região do cluster
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
+
+
+---
+
+## yby cloud dashboard
+
+Dashboard interativo de clusters cloud
+
+```
+yby cloud dashboard [flags]
+```
+
+### Examples
+
+```
+  yby cloud dashboard
+```
+
+### Options
+
+```
+  -h, --help   help for dashboard
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
+
+
+---
+
+## yby cloud list
+
+Lista clusters K8s disponíveis nos provedores cloud
+
+```
+yby cloud list [flags]
+```
+
+### Examples
+
+```
+  yby cloud list
+  yby cloud list --provider aws
+  yby cloud list --provider gcp --region us-central1
+```
+
+### Options
+
+```
+  -h, --help              help for list
+      --provider string   Filtrar por provider (aws, azure, gcp)
+      --region string     Filtrar por região
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
+
+
+---
+
+## yby cloud refresh
+
+Renova tokens de autenticação dos provedores cloud
+
+```
+yby cloud refresh [flags]
+```
+
+### Examples
+
+```
+  yby cloud refresh
+  yby cloud refresh --provider aws
+```
+
+### Options
+
+```
+  -h, --help              help for refresh
+      --provider string   Filtrar por provider (aws, azure, gcp)
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
+
+
+---
+
+## yby cloud status
+
+Exibe o status de credenciais dos provedores cloud
+
+```
+yby cloud status [flags]
+```
+
+### Examples
+
+```
+  yby cloud status
+```
+
+### Options
+
+```
+  -h, --help   help for status
+```
+
+### Options inherited from parent commands
+
+```
+  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
+      --log-format string   Formato de log (text, json) (default "text")
+      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```
+
+### SEE ALSO
+
+* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
+
+
+---
+
 ## yby completion
 
 Gera script de autocompletar para seu shell
@@ -543,11 +846,14 @@ yby env create [name] [flags]
 ### Options
 
 ```
-      --description string    Descrição do ambiente
-  -h, --help                  help for create
-      --kube-context string   Contexto kubectl associado ao ambiente
-      --namespace string      Namespace padrão do ambiente
-      --type string           Tipo do ambiente (local/remote)
+      --cloud-cluster string    Nome do cluster cloud
+      --cloud-provider string   Cloud provider (aws, azure, gcp)
+      --cloud-region string     Região do cloud provider
+      --description string      Descrição do ambiente
+  -h, --help                    help for create
+      --kube-context string     Contexto kubectl associado ao ambiente
+      --namespace string        Namespace padrão do ambiente
+      --type string             Tipo do ambiente (local/remote)
 ```
 
 ### Options inherited from parent commands
@@ -1471,7 +1777,7 @@ yby secret webhook [provider] [secret] [flags]
 
 ## yby sentinel
 
-Auditoria de segurança e conformidade (CIS/NSA)
+Auditoria de seguranca K8s com scan de vulnerabilidades e investigacao IA
 
 ```
 yby sentinel [flags]
@@ -1579,7 +1885,7 @@ yby status [flags]
 
 ## yby synapstor
 
-Governança semântica e gestão de conhecimento (UKIs)
+Gestao de conhecimento com knowledge graph, quality scoring e export multi-formato
 
 ```
 yby synapstor [flags]

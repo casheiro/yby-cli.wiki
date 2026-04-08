@@ -192,6 +192,37 @@ yby viz
 
 > **Nota:** O build padrão (`yby`) não inclui SDKs cloud. Para suporte nativo a AWS/Azure/GCP, use o build variant `yby-cloud`.
 
+### Auditoria de Operações Cloud
+
+O Yby registra automaticamente todas as operações de autenticação cloud (connect, refresh, token renewal) em `~/.yby/audit.log` (formato JSONL com rotação em 10MB).
+
+```bash
+# Consultar log de auditoria
+yby cloud audit
+
+# Filtrar por período e provider
+yby cloud audit --since 24h --provider aws
+
+# Exportar para compliance/SIEM
+yby cloud audit --since 30d --export json > audit-export.json
+yby cloud audit --since 30d --export csv > audit-export.csv
+```
+
+Cada entrada registra: provider, método de auth, cluster, identidade, timestamp e resultado da operação.
+
+### Dashboard Multi-Cluster
+
+O comando `yby cloud dashboard` abre uma TUI interativa (Bubbletea) que exibe todos os clusters conectados com status em tempo real:
+
+```bash
+yby cloud dashboard
+```
+
+Funcionalidades:
+- Status de cada cluster (conectado/desconectado/token expirado)
+- Auto-refresh periódico do status
+- Ações rápidas: switch context, refresh token
+
 ---
 
 ## 8. Troubleshooting (SRE Guide)

@@ -115,7 +115,44 @@ Comandos úteis para gerenciar conexões cloud:
 yby cloud list      # Lista clusters disponíveis no provider
 yby cloud status    # Verifica status da conexão atual
 yby cloud refresh   # Renova credenciais manualmente
+yby cloud dashboard # Dashboard multi-cluster interativo
+yby cloud audit     # Consulta log de auditoria de operações cloud
 yby env show        # Exibe metadata cloud do ambiente ativo
+```
+
+### Auth Avançada (SSO, MFA, etc.)
+
+Para ambientes enterprise com SSO AWS, configure o método de auth no `environments.yaml`:
+
+```yaml
+cloud:
+  provider: aws
+  region: us-east-1
+  cluster: prod-cluster
+  auth:
+    method: sso
+    sso_start_url: https://my-org.awsapps.com/start
+    sso_region: us-east-1
+    sso_account: "123456789012"
+    sso_role_name: EKSAdmin
+```
+
+Métodos disponíveis por provider:
+- **AWS**: `sso`, `assume-role`, `web-identity` (IRSA), `mfa`
+- **Azure**: `devicecode`, `interactive`, `certificate`, `msi`
+- **GCP**: `workload-identity`, `impersonation`, `connect-gateway`
+
+### Auditoria de Operações Cloud
+
+O Yby registra todas as operações de autenticação cloud em `~/.yby/audit.log` (formato JSONL). Para consultar:
+
+```bash
+# Últimas 24 horas
+yby cloud audit --since 24h
+
+# Filtrar por provider e exportar
+yby cloud audit --provider aws --export json
+yby cloud audit --since 7d --export csv
 ```
 
 ### IA com Amazon Bedrock
