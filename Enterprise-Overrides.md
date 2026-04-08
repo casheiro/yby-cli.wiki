@@ -198,6 +198,109 @@ namespaces:
 
 ---
 
+## Configuração Cloud em Environments
+
+O arquivo `.yby/environments.yaml` suporta configuração de clusters cloud gerenciados via `cloud_config`:
+
+### Campos por Provider
+
+| Campo | AWS | Azure | GCP | Descrição |
+| :--- | :---: | :---: | :---: | :--- |
+| `provider` | x | x | x | Provider cloud (`aws`, `azure`, `gcp`) |
+| `region` | x | | | Região AWS (ex: `sa-east-1`) |
+| `cluster` | x | x | x | Nome do cluster K8s gerenciado |
+| `profile` | x | | | AWS profile (~/.aws/credentials) |
+| `role_arn` | x | | | ARN do IAM Role para AssumeRole |
+| `resource_group` | | x | | Resource Group do AKS |
+| `subscription` | | x | | ID da Subscription Azure |
+| `tenant_id` | | x | | ID do Tenant Azure AD |
+| `login_mode` | | x | | Modo de login (`cli`, `sp`, `msi`) |
+| `project_id` | | | x | ID do projeto GCP |
+| `zone` | | | x | Zona GCP (ex: `us-east1-b`) |
+
+### Exemplo AWS (ECR + EKS)
+
+```yaml
+# .yby/environments.yaml
+environments:
+  prod-aws:
+    type: remote
+    cloud_config:
+      provider: aws
+      region: sa-east-1
+      cluster: prod-eks
+      profile: production
+      role_arn: "arn:aws:iam::123456789:role/eks-admin"
+```
+
+Combinado com overrides para ECR:
+
+```yaml
+# .yby/overrides.yaml
+registry:
+  url: "012345678.dkr.ecr.sa-east-1.amazonaws.com"
+  pullSecret: "ecr-regcred"
+cloud:
+  provider: "aws"
+  storageClass: "gp3"
+```
+
+### Exemplo Azure (ACR + AKS)
+
+```yaml
+# .yby/environments.yaml
+environments:
+  prod-azure:
+    type: remote
+    cloud_config:
+      provider: azure
+      cluster: prod-aks
+      resource_group: rg-platform
+      subscription: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+      tenant_id: "ffffffff-gggg-hhhh-iiii-jjjjjjjjjjjj"
+      login_mode: cli
+```
+
+Combinado com overrides para ACR:
+
+```yaml
+# .yby/overrides.yaml
+registry:
+  url: "meurepo.azurecr.io"
+  pullSecret: "acr-regcred"
+cloud:
+  provider: "azure"
+  storageClass: "managed-premium"
+```
+
+### Exemplo GCP (GCR + GKE)
+
+```yaml
+# .yby/environments.yaml
+environments:
+  prod-gcp:
+    type: remote
+    cloud_config:
+      provider: gcp
+      cluster: prod-gke
+      project_id: meu-projeto-id
+      zone: us-east1-b
+```
+
+Combinado com overrides para GCR:
+
+```yaml
+# .yby/overrides.yaml
+registry:
+  url: "gcr.io/meu-projeto-id"
+  pullSecret: "gcr-regcred"
+cloud:
+  provider: "gcp"
+  storageClass: "standard-rwo"
+```
+
+---
+
 ## Integracao com Bootstrap
 
 O arquivo de overrides tambem afeta o `yby bootstrap`:

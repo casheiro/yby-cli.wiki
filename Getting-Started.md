@@ -83,6 +83,55 @@ Este comando sobe um cluster `k3d`, inicia o **Mirror Git** interno e configura 
 > **Modo Offline**: Use `yby init --offline` para pular verificações de Git remoto. O `yby up` funcionará 100% localmente.
 > **Modo Headless**: Use `yby init --non-interactive` com todas as flags necessárias para pipelines de CI/CD.
 
+## ☁️ Cloud Setup
+
+Para trabalhar com clusters gerenciados (EKS, AKS, GKE), você precisa do CLI do provider instalado:
+
+| Provider | Pré-requisito | Verificação |
+| :--- | :--- | :--- |
+| AWS (EKS) | [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) | `aws sts get-caller-identity` |
+| Azure (AKS) | [Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli) | `az account show` |
+| GCP (GKE) | [gcloud CLI](https://cloud.google.com/sdk/docs/install) | `gcloud auth list` |
+
+O comando `yby doctor` verifica automaticamente a disponibilidade dos CLIs cloud na seção **Cloud Providers**.
+
+### Conectando a um Cluster Cloud
+
+Use o wizard guiado para configurar a conexão:
+
+```bash
+yby cloud connect
+```
+
+Ou crie um ambiente cloud diretamente:
+
+```bash
+yby env create --cloud-provider aws --cloud-region us-east-1 --cloud-cluster meu-cluster
+```
+
+Comandos úteis para gerenciar conexões cloud:
+
+```bash
+yby cloud list      # Lista clusters disponíveis no provider
+yby cloud status    # Verifica status da conexão atual
+yby cloud refresh   # Renova credenciais manualmente
+yby env show        # Exibe metadata cloud do ambiente ativo
+```
+
+### IA com Amazon Bedrock
+
+Para usar o Bedrock como provider de IA, configure em `~/.yby/config.yaml`:
+
+```yaml
+ai:
+  provider: bedrock
+  model: anthropic.claude-3-sonnet   # modelo disponível na sua conta
+```
+
+Requer AWS CLI configurado e permissões para as APIs `bedrock-runtime:Converse` e `bedrock-runtime:InvokeModel`.
+
+---
+
 ## 🔌 Projetos Existentes (Monorepos)
 
 Se você já tem um projeto (ex: backend em Node.js) e quer adicionar a infraestrutura do Yby:
@@ -100,7 +149,7 @@ Para evitar repetir flags a cada execução, crie o arquivo `~/.yby/config.yaml`
 
 ```yaml
 ai:
-  provider: gemini       # ollama, gemini ou openai
+  provider: gemini       # ollama, gemini, openai, bedrock, claude-cli ou gemini-cli
   model: gemini-pro      # modelo específico do provider
   language: pt-BR        # idioma das respostas de IA
 log:

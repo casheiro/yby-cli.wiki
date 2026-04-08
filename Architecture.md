@@ -164,12 +164,57 @@ Todas as funcoes fazem nil-check — sem overrides, retornam o valor original (b
 
 ---
 
+## ☁️ Arquitetura Multi-Cloud (pkg/cloud/)
+
+O Yby suporta clusters gerenciados (EKS, AKS, GKE) através de uma camada de abstração multi-cloud com duas estratégias complementares:
+
+### Camadas
+
+```
+pkg/cloud/
+├── provider.go          → Interface CloudProvider (GetToken, GetKubeConfig, IsAvailable)
+├── detect.go            → Detecção automática do provider via kubeconfig context
+├── aws.go / azure.go / gcp.go         → Implementações CLI-first (via shared.Runner, zero deps externas)
+├── aws_token.go / azure_token.go / gcp_token.go  → Token generators SDK (build tags aws/azure/gcp)
+├── *_token_stub.go      → Stubs CLI fallback quando build tag ausente
+├── token_cache.go       → Cache in-memory thread-safe com TTL e margem 60s
+└── token_refresh.go     → AutoRefreshTransport (http.RoundTripper)
+```
+
+1. **Camada CLI-first**: Cada provider (aws.go, azure.go, gcp.go) usa `shared.Runner` para invocar os CLIs nativos (`aws`, `az`, `gcloud`). Zero dependências externas — funciona em qualquer máquina com o CLI instalado.
+2. **Camada SDK (build tags)**: Arquivos como `aws_token.go` (build tag `aws`) usam SDKs nativos para gerar tokens com melhor performance. Quando a build tag não está presente, stubs (`*_token_stub.go`) fazem fallback para a camada CLI.
+
+### AutoRefreshTransport
+
+O `AutoRefreshTransport` é um `http.RoundTripper` que intercepta respostas 401 e renova credenciais automaticamente:
+
+```
+Requisição HTTP → Cluster responde 401
+  → mutex.Lock() (serializa refreshes concorrentes)
+    → Invalida cache do token
+    → Gera novo token via CloudProvider
+    → Retry da requisição original com novo BearerToken
+  → mutex.Unlock()
+```
+
+### TokenCache
+
+Cache in-memory thread-safe para tokens cloud. Usa uma **margem de 60 segundos** antes da expiração real para evitar race conditions — o token é considerado expirado 60s antes do TTL oficial.
+
+### Integração com KubeClient
+
+Em `GetKubeClient()`, quando o ambiente tem `Cloud != nil`:
+- Injeta `BearerToken` na rest.Config
+- Injeta `WrapTransport` com `AutoRefreshTransport` para refresh automático
+
+---
+
 ## 🧠 Arquitetura de IA (pkg/ai/)
 
 O sistema de IA do Yby usa uma **cadeia de decorators** (pattern Middleware) que envolve cada provider com camadas de funcionalidade:
 
 ```
-Raw Provider (Ollama/OpenAI/Gemini)
+Raw Provider (Ollama/OpenAI/Gemini/Bedrock)
   → CachedEmbeddingProvider (cache LRU de embeddings)
     → TokenAwareProvider (validação de context window)
       → CostTrackingProvider (logging de uso e custo)
@@ -186,6 +231,14 @@ Raw Provider (Ollama/OpenAI/Gemini)
 | **Cost Tracking** | Extrai `usage` das respostas OpenAI/Gemini. Loga via `slog.Info("ai.usage")`. | Automático |
 | **Rate Limit** | Token bucket + circuit breaker (abre após 5 erros 5xx, cooldown 30s). Respeita `Retry-After`. | `ai.rate_limit.requests_per_second` |
 | **Retry** | Backoff exponencial para erros 429/502/503. | `retry.DefaultOptions()` |
+
+### Amazon Bedrock (build tag `aws`)
+
+O provider Bedrock é registrado via `init()` em `bedrock_factory.go`, usando o sistema de `registeredProviders` que permite registro condicional via build tags. Quando compilado com `-tags aws`:
+
+- **Completion/StreamCompletion**: Usa a Converse API (`Converse` e `ConverseStream`) para compatibilidade com múltiplos modelos (Claude, Titan, etc.)
+- **Embeddings**: Usa `InvokeModel` sequencial com modelos Titan Embeddings
+- **Prioridade**: Na cadeia de auto-detect, Bedrock fica após OpenAI: Ollama → Claude CLI → Gemini CLI → Gemini API → OpenAI API → Bedrock
 
 ### Vector Store
 O `VectorStore` (ChromemDB) suporta: `AddDocuments`, `Search`, `DeleteDocuments`, `DeleteByMetadata`, `Count`. O Synapstor usa `DeleteByMetadata` para limpeza automática durante reindexação.

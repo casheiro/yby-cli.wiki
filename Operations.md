@@ -139,7 +139,62 @@ A telemetria pode ser desabilitada via config (`telemetry.enabled: false`) ou va
 
 ---
 
-## 7. Troubleshooting (SRE Guide)
+## 7. Operando em Clusters Cloud (EKS/AKS/GKE)
+
+O Yby suporta clusters K8s gerenciados em clouds públicas (AWS EKS, Azure AKS, GCP GKE) através dos comandos `yby cloud`.
+
+### Conectando a um Cluster Cloud
+
+```bash
+# Conectar a um cluster EKS
+yby cloud connect --provider aws --cluster meu-cluster --region sa-east-1
+
+# Conectar a um cluster AKS
+yby cloud connect --provider azure --cluster meu-cluster --resource-group meu-rg
+
+# Conectar a um cluster GKE
+yby cloud connect --provider gcp --cluster meu-cluster --project-id meu-projeto --zone us-east1-b
+```
+
+### Token Refresh Automático
+
+O Yby usa `AutoRefreshTransport` para renovar tokens de autenticação automaticamente durante operações longas (deploy, monitoring, bootstrap). Isso evita falhas de `401 Unauthorized` em operações que excedem o TTL do token cloud.
+
+### Verificando Credenciais
+
+Antes de operações críticas, verifique o estado das credenciais:
+
+```bash
+# Status das credenciais e conectividade
+yby cloud status
+
+# Forçar refresh manual do token
+yby cloud refresh
+
+# Listar clusters configurados
+yby cloud list
+```
+
+### Workflow Típico
+
+```bash
+# 1. Conectar ao cluster
+yby cloud connect --provider aws --cluster prod --region sa-east-1
+
+# 2. Verificar credenciais
+yby cloud status
+
+# 3. Operar normalmente (token refresh automático)
+yby bootstrap
+yby sentinel scan -n default
+yby viz
+```
+
+> **Nota:** O build padrão (`yby`) não inclui SDKs cloud. Para suporte nativo a AWS/Azure/GCP, use o build variant `yby-cloud`.
+
+---
+
+## 8. Troubleshooting (SRE Guide)
 
 ### Healthcheck
 Antes de abrir uma issue, sempre rode `yby doctor`.

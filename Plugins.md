@@ -70,7 +70,9 @@ O **Bard** e um agent de infraestrutura que classifica intencoes, executa ferram
 
 #### Configuracao de IA
 Ordem de prioridade configuravel via `~/.yby/config.yaml` (`ai.priority`):
-1.  Ollama (local) → 2. Claude Code CLI → 3. Gemini CLI → 4. Gemini API → 5. OpenAI API
+1.  Ollama (local) → 2. Claude Code CLI → 3. Gemini CLI → 4. Gemini API → 5. OpenAI API → 6. Bedrock
+
+> **Bedrock**: O Bard funciona com Amazon Bedrock se configurado como provider (`ai.provider: bedrock`). Usa Converse API com streaming.
 
 ### 🛡️ Sentinel (Auditoria K8s) — v1.0.0
 O **Sentinel** usa **Polaris** e **OPA** como backends de seguranca reais, com IA para recomendacoes.
@@ -99,7 +101,7 @@ O **Synapstor** e o plugin de gestao de conhecimento com busca semantica, qualit
     *   `quality` — avalia qualidade dos UKIs (score 0-100)
     *   `decay` — detecta UKIs desatualizados (>90 dias sem atividade git)
     *   `export --format <docusaurus|obsidian|markdown> --output <dir>` — export multi-formato
-*   **Embeddings**: prioriza Ollama local (modelo configuravel via `ai.embedding.ollama`), fallback pra embedding local (all-MiniLM-L6-v2)
+*   **Embeddings**: prioriza Ollama local (modelo configuravel via `ai.embedding.ollama`), fallback pra embedding local (all-MiniLM-L6-v2). Suporta Titan Embeddings via Bedrock se configurado como provider
 *   **Hook `context`**: contribui metadados do indice para outros plugins
 
 ### 📊 Viz (Observabilidade TUI) — v1.0.0

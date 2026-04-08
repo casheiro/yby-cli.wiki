@@ -24,6 +24,48 @@ environments:
   prod:  { type: "remote", values: "config/values-prod.yaml" }
 ```
 
+### Ambientes Cloud (eks, aks, gke)
+
+Além dos tipos `local` e `remote`, o Yby suporta tipos de ambiente cloud que integram diretamente com clusters gerenciados:
+
+| Tipo | Provider | Descrição |
+| :--- | :--- | :--- |
+| `eks` | AWS | Amazon Elastic Kubernetes Service |
+| `aks` | Azure | Azure Kubernetes Service |
+| `gke` | GCP | Google Kubernetes Engine |
+
+Para ambientes cloud, o campo `cloud` define a configuração do provider:
+
+```yaml
+environments:
+  prod-eks:
+    type: eks
+    description: Cluster EKS de produção
+    cloud:
+      provider: aws
+      region: us-east-1
+      cluster: prod-cluster
+      profile: prod-profile
+  staging-aks:
+    type: aks
+    description: Cluster AKS de staging
+    cloud:
+      provider: azure
+      resource_group: rg-staging
+      cluster: staging-cluster
+      subscription: sub-id
+  dev-gke:
+    type: gke
+    description: Cluster GKE de desenvolvimento
+    cloud:
+      provider: gcp
+      project_id: meu-projeto
+      zone: us-central1-a
+      cluster: dev-cluster
+```
+
+Campos disponíveis em `cloud`: `provider`, `region`, `cluster`, `profile`, `role_arn`, `resource_group`, `subscription`, `tenant_id`, `login_mode`, `project_id`, `zone`.
+
 ---
 
 ## 2. Estrutura de Diretórios (`infra/`)
@@ -95,6 +137,10 @@ Comando idempotente que "traz o ambiente à vida", com comportamento adaptativo:
     - Verifica credenciais e acesso ao cluster.
     - Garante que a stack de GitOps (ArgoCD) está saudável.
     - Não faz sync de arquivos (usa Git push puro).
+- **Contexto Cloud (eks/aks/gke)**:
+    - Executa `yby cloud connect` para autenticar no provider.
+    - Gera/renova token via TokenCache com refresh automático.
+    - Verifica saúde do cluster remoto e stack GitOps.
 
 ### `yby destroy`
 Comando seguro para desmontar o ambiente **local**.

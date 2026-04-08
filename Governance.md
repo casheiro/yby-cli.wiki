@@ -60,6 +60,7 @@ O CLI atua como um "Arquiteto Virtual" conectando-se ao seu provedor de IA prefe
 | **1** | **Ollama (Local)** | `localhost` ou `OLLAMA_HOST` |
 | **2** | **Google Gemini** | `GEMINI_API_KEY` |
 | **3** | **OpenAI / Anthropic** | `OPENAI_API_KEY` |
+| **4** | **Amazon Bedrock** | Credenciais AWS configuradas |
 
 Ao rodar `yby init`, ele gera um `.synapstor` rico contendo **ADRs** (Decisões Arquiteturais) e **Skills** (`UKI_AGENT_SKILLS.md`) ensinando a IA a operar *este projeto específico*.
 
