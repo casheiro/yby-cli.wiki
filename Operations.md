@@ -139,7 +139,9 @@ A telemetria pode ser desabilitada via config (`telemetry.enabled: false`) ou va
 
 ---
 
-## 7. Operando em Clusters Cloud (EKS/AKS/GKE)
+## 7. Operando em Clusters Cloud (EKS/AKS/GKE) · beta
+
+> **Beta:** os comandos `yby cloud` foram testados com os CLIs `aws`, `az` e `gcloud` e conferidos contra a documentação oficial, mas ainda não contra clusters reais. Login, tokens e kubeconfig podem falhar de jeitos que os testes não pegaram; relate nas [issues](https://github.com/casheiro/yby-cli/issues). O que falta para sair do beta está no [ROADMAP](https://github.com/casheiro/yby-cli/blob/main/ROADMAP.md).
 
 O Yby suporta clusters K8s gerenciados em clouds públicas (AWS EKS, Azure AKS, GCP GKE) através dos comandos `yby cloud`.
 
@@ -149,11 +151,14 @@ O Yby suporta clusters K8s gerenciados em clouds públicas (AWS EKS, Azure AKS, 
 # Conectar a um cluster EKS
 yby cloud connect --provider aws --cluster meu-cluster --region sa-east-1
 
-# Conectar a um cluster AKS
-yby cloud connect --provider azure --cluster meu-cluster --resource-group meu-rg
+# Conectar a um cluster AKS (o grupo de recursos vem da listagem do az)
+yby cloud connect --provider azure --cluster meu-cluster --region brazilsouth
 
-# Conectar a um cluster GKE
-yby cloud connect --provider gcp --cluster meu-cluster --project-id meu-projeto --zone us-east1-b
+# Conectar a um cluster GKE (zona ou região; o projeto é o do gcloud config)
+yby cloud connect --provider gcp --cluster meu-cluster --region us-central1-a
+
+# Sem flags, o connect detecta os CLIs, lista os clusters e guia a escolha
+yby cloud connect
 ```
 
 ### Token Refresh Automático
@@ -212,16 +217,29 @@ Cada entrada registra: provider, método de auth, cluster, identidade, timestamp
 
 ### Dashboard Multi-Cluster
 
-O comando `yby cloud dashboard` abre uma TUI interativa (Bubbletea) que exibe todos os clusters conectados com status em tempo real:
+O comando `yby cloud dashboard` abre o painel dos clusters dos CLIs instalados, com a validade de cada token:
 
 ```bash
 yby cloud dashboard
 ```
 
-Funcionalidades:
-- Status de cada cluster (conectado/desconectado/token expirado)
-- Auto-refresh periódico do status
-- Ações rápidas: switch context, refresh token
+![yby cloud dashboard](imagens/cloud-painel.png)
+
+- Resumo no topo (prontos, tokens perto de vencer, vencidos, clusters parados) e releitura periódica.
+- Detalhe do cluster com a identidade (conta, papel, método) e a auditoria recente.
+- Leitura parcial (um CLI que não respondeu) avisa na tela e mantém os dados da última leitura, com o horário.
+
+| Tecla | Ação |
+| :--- | :--- |
+| `↑` `↓` (ou `j` `k`) | mover |
+| `↵` | abrir o cluster no Viz; abaixo de 120 colunas, abre o detalhe |
+| `t` | renovar o token do cluster |
+| `r` | recarregar |
+| `/` | buscar pelo nome do cluster |
+| `?` | ajuda |
+| `esc` | fecha a camada de cima ou limpa a busca |
+| `q` | sai do nível de cima |
+| `ctrl+c` | sai de qualquer lugar |
 
 ---
 

@@ -1,63 +1,59 @@
-# 📖 CLI Reference
+# Referência da CLI
 
-Referência completa de todos os comandos do Yby CLI.
+Todos os comandos do yby, com a mesma ajuda de `yby <comando> --help`.
 
 ## yby
-
-Yby - Developer Experience & Infrastructure Assistant
-
-### Synopsis
 
 Yby CLI: Plataforma de Engenharia e Assistente Inteligente para clusters Kubernetes.
 Atua no bootstrap, governança e operação assistida, complementando o uso do kubectl.
 
-### Options
+**Uso**
 
 ```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-  -h, --help                help for yby
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+yby <comando>
 ```
 
-### SEE ALSO
+**Flags**
 
-* [yby access](#yby-access)	 - Abre túneis de acesso aos serviços do cluster
-* [yby atlas](#yby-atlas)	 - Scanner de topologia de infraestrutura com diagramas Mermaid e refinamento IA
-* [yby bard](#yby-bard)	 - Assistente IA interativo com tool calling, TUI e integracao cross-plugin
-* [yby bootstrap](#yby-bootstrap)	 - Comandos para bootstrap (VPS ou Cluster)
-* [yby chart](#yby-chart)	 - Gerenciamento de Helm Charts (Workload Abstraction)
-* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
-* [yby completion](#yby-completion)	 - Gera script de autocompletar para seu shell
-* [yby destroy](#yby-destroy)	 - Destroi o ambiente (cluster k3d)
-* [yby doctor](#yby-doctor)	 - Verifica dependências e saúde do ambiente
-* [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
-* [yby generate](#yby-generate)	 - Gerar recursos e manifestos (alias: gen)
-* [yby init](#yby-init)	 - Inicializa um novo projeto Yby (Scaffold)
-* [yby logs](#yby-logs)	 - Exibe logs de um pod do cluster
-* [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-* [yby sentinel](#yby-sentinel)	 - Auditoria de seguranca K8s com scan de vulnerabilidades e investigacao IA
-* [yby setup](#yby-setup)	 - Configura o ambiente de desenvolvimento local
-* [yby status](#yby-status)	 - Verifica status do cluster e apps
-* [yby synapstor](#yby-synapstor)	 - Gestao de conhecimento com knowledge graph, quality scoring e export multi-formato
-* [yby telemetry](#yby-telemetry)	 - Gerencia dados de telemetria do Yby CLI
-* [yby uki](#yby-uki)	 - Gerencia Unidades de Conhecimento Interligada (UKIs)
-* [yby uninstall](#yby-uninstall)	 - Desinstala o Yby CLI do sistema
-* [yby up](#yby-up)	 - Inicia ou verifica o ambiente (Local = Sync, Remoto = Check)
-* [yby upgrade](#yby-upgrade)	 - Atualiza o Yby CLI para a versão mais recente
-* [yby validate](#yby-validate)	 - Valida charts Helm e manifests
-* [yby version](#yby-version)	 - Exibe informações de versão do Yby CLI
-* [yby viz](#yby-viz)	 - Observabilidade visual no terminal (Dashboards TUI)
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
+**Comandos**
+
+* [yby access](#yby-access) — Abre túneis de acesso aos serviços do cluster
+* [yby atlas](#yby-atlas) — Mapa da topologia da infraestrutura em diagramas Mermaid, refinados pela IA
+* [yby bard](#yby-bard) — Assistente de IA do cluster: conversa, ferramentas e diagnóstico
+* [yby bootstrap](#yby-bootstrap) — Comandos para bootstrap (VPS ou Cluster)
+* [yby chart](#yby-chart) — Gerenciamento de Helm Charts (Workload Abstraction)
+* [yby cloud](#yby-cloud) — Gerencia clusters em AWS, Azure e GCP (beta)
+* [yby completion](#yby-completion) — Gera script de autocompletar para seu shell
+* [yby destroy](#yby-destroy) — Destroi o ambiente (cluster k3d)
+* [yby doctor](#yby-doctor) — Verifica dependências e saúde do ambiente
+* [yby env](#yby-env) — Gerencia ambientes e contextos (dev, staging, prod)
+* [yby generate](#yby-generate) — Gera recursos e manifestos
+* [yby init](#yby-init) — Inicializa um novo projeto Yby (Scaffold)
+* [yby logs](#yby-logs) — Exibe logs de um pod do cluster
+* [yby plugin](#yby-plugin) — Gerencia plugins do YBY CLI
+* [yby secret](#yby-secret) — Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
+* [yby sentinel](#yby-sentinel) — Auditoria de segurança K8s com scan de vulnerabilidades e investigação por IA
+* [yby setup](#yby-setup) — Configura o ambiente de desenvolvimento local
+* [yby status](#yby-status) — Verifica status do cluster e apps
+* [yby synapstor](#yby-synapstor) — Gestão de conhecimento do projeto: UKIs, busca semântica, nota de qualidade e exportação
+* [yby telemetry](#yby-telemetry) — Gerencia dados de telemetria do Yby CLI
+* [yby uki](#yby-uki) — Gerencia Unidades de Conhecimento Interligada (UKIs)
+* [yby uninstall](#yby-uninstall) — Desinstala o Yby CLI do sistema
+* [yby up](#yby-up) — Inicia ou verifica o ambiente (Local = Sync, Remoto = Check)
+* [yby upgrade](#yby-upgrade) — Atualiza o Yby CLI para a versão mais recente
+* [yby validate](#yby-validate) — Valida charts Helm e manifests
+* [yby version](#yby-version) — Exibe informações de versão do Yby CLI
+* [yby viz](#yby-viz) — Painel do cluster ao vivo no terminal
 
 ---
 
 ## yby access
-
-Abre túneis de acesso aos serviços do cluster
-
-### Synopsis
 
 Estabelece conexões seguras (port-forward) para os serviços disponíveis:
 - Argo CD
@@ -68,103 +64,77 @@ Estabelece conexões seguras (port-forward) para os serviços disponíveis:
 
 Você pode especificar um contexto (local/prod) com --context.
 
+**Uso**
+
 ```
 yby access [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby access
-  yby access --context prod
-  # Abre túnel para o ArgoCD
-  yby access --context local
-```
-
-### Options
-
-```
-  -c, --context string   Nome do contexto Kubernetes
-  -h, --help             help for access
+```bash
+yby access
+yby access --context prod
+# Abre túnel para o ArgoCD
+yby access --context local
 ```
 
-### Options inherited from parent commands
+**Flags**
 
-```
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Nome do contexto Kubernetes |
 
-### SEE ALSO
+**Flags globais**
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby atlas
 
-Scanner de topologia de infraestrutura com diagramas Mermaid e refinamento IA
+Mapa da topologia da infraestrutura em diagramas Mermaid, refinados pela IA
+
+**Uso**
 
 ```
 yby atlas [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for atlas
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby bard
 
-Assistente IA interativo com tool calling, TUI e integracao cross-plugin
+Assistente de IA do cluster: conversa, ferramentas e diagnóstico
+
+**Uso**
 
 ```
 yby bard [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for bard
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby bootstrap
-
-Comandos para bootstrap (VPS ou Cluster)
-
-### Synopsis
 
 Grupo de comandos para inicializar a infraestrutura.
 
@@ -172,39 +142,28 @@ Disponível:
   yby bootstrap vps      - Provisiona um servidor Linux do zero (K3s, Docker, Firewall)
   yby bootstrap cluster  - Instala a stack GitOps (ArgoCD, Workflows) no cluster conectado
 
+**Uso**
 
 ```
-yby bootstrap [flags]
+yby bootstrap <comando>
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for bootstrap
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
-### Options inherited from parent commands
+**Comandos**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-* [yby bootstrap cluster](#yby-bootstrap-cluster)	 - Instala a stack GitOps (ArgoCD, Workflows) no cluster conectado
-* [yby bootstrap vps](#yby-bootstrap-vps)	 - Provisiona um VPS com K3s e prepara para GitOps
-
+* [yby bootstrap cluster](#yby-bootstrap-cluster) — Instala a stack GitOps (ArgoCD, Workflows) no cluster conectado
+* [yby bootstrap vps](#yby-bootstrap-vps) — Provisiona um VPS com K3s e prepara para GitOps
 
 ---
 
 ## yby bootstrap cluster
-
-Instala a stack GitOps (ArgoCD, Workflows) no cluster conectado
-
-### Synopsis
 
 Executa o bootstrap completo do cluster, instalando:
 1. Argo CD, Argo Workflows e Argo Events (Infraestrutura)
@@ -213,46 +172,33 @@ Executa o bootstrap completo do cluster, instalando:
 4. Aplicação Root (App of Apps) para início do GitOps
 5. Versions são lidas de .yby/blueprint.yaml se disponível.
 
+**Uso**
+
 ```
 yby bootstrap cluster [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  # Bootstrap padrão (lê variáveis GITHUB_REPO e TOKEN do ambiente)
-  yby bootstrap cluster
+```bash
+# Bootstrap padrão (lê variáveis GITHUB_REPO e TOKEN do ambiente)
+yby bootstrap cluster
 
-  # Forçar uso do blueprint para versões
-  yby bootstrap cluster --context prod
-```
-
-### Options
-
-```
-  -h, --help   help for cluster
+# Forçar uso do blueprint para versões
+yby bootstrap cluster --context prod
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby bootstrap](#yby-bootstrap)	 - Comandos para bootstrap (VPS ou Cluster)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby bootstrap vps
-
-Provisiona um VPS com K3s e prepara para GitOps
-
-### Synopsis
 
 Conecta via SSH a um servidor VPS (definido no .env) ou executa localmente.
 Instala dependências, configura firewall, instala K3s e configura o kubeconfig local.
@@ -262,83 +208,73 @@ Pré-requisitos (verificados automaticamente):
 * 4GB RAM (Mínimo recomendado para stack completa)
 * Acesso root/sudo
 
+**Uso**
+
 ```
 yby bootstrap vps [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  # Provisionar VPS remoto (requer acesso SSH por chave)
-  yby bootstrap vps --host 192.168.1.10 --user ubuntu
+```bash
+# Provisionar VPS remoto (requer acesso SSH por chave)
+yby bootstrap vps --host 192.168.1.10 --user ubuntu
 
-  # Provisionar máquina local (laptop/desktop)
-  yby bootstrap vps --local
-```
-
-### Options
-
-```
-  -h, --help                 help for vps
-      --host string          IP ou Hostname do VPS
-      --k3s-version string   Versão do K3s a ser instalada (default "v1.31.2+k3s1")
-      --local                Executa o bootstrap na máquina local (auto-provisionamento)
-      --port string          Porta SSH (default "22")
-      --skip-tls-verify      Desabilita verificação TLS do certificado do cluster (INSEGURO, usar apenas para debug)
-      --user string          Usuário SSH (default "root")
+# Provisionar máquina local (laptop/desktop)
+yby bootstrap vps --local
 ```
 
-### Options inherited from parent commands
+**Flags**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--host texto` | IP ou Hostname do VPS |
+| `--k3s-version texto` | Versão do K3s a ser instalada (padrão v1.31.2+k3s1) |
+| `--local` | Executa o bootstrap na máquina local (auto-provisionamento) |
+| `--port texto` | Porta SSH (padrão 22) |
+| `--skip-tls-verify` | Desabilita verificação TLS do certificado do cluster (INSEGURO, usar apenas para debug) |
+| `--user texto` | Usuário SSH (padrão root) |
 
-### SEE ALSO
+**Flags globais**
 
-* [yby bootstrap](#yby-bootstrap)	 - Comandos para bootstrap (VPS ou Cluster)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby chart
 
-Gerenciamento de Helm Charts (Workload Abstraction)
-
-### Synopsis
-
 Utilitários para criar, validar e gerenciar Charts Helm seguindo os padrões do Yby.
 
-### Examples
+**Uso**
 
 ```
-  yby chart create my-service
-  yby chart create my-api --dir infra/charts
-  # Validar chart existente
-  yby chart validate charts/my-service
+yby chart <comando>
 ```
 
-### Options
+**Exemplos**
 
-```
-  -h, --help   help for chart
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
+```bash
+yby chart create my-service
+yby chart create my-api --dir infra/charts
+# Validar chart existente
+yby chart validate charts/my-service
 ```
 
-### SEE ALSO
+**Flags globais**
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-* [yby chart create](#yby-chart-create)	 - Cria um novo Helm Chart otimizado para a stack Yby
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
+**Comandos**
+
+* [yby chart create](#yby-chart-create) — Cria um novo Helm Chart otimizado para a stack Yby
 
 ---
 
@@ -346,63 +282,50 @@ Utilitários para criar, validar e gerenciar Charts Helm seguindo os padrões do
 
 Cria um novo Helm Chart otimizado para a stack Yby
 
+**Uso**
+
 ```
 yby chart create [NAME] [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for create
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby chart](#yby-chart)	 - Gerenciamento de Helm Charts (Workload Abstraction)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby cloud
 
-Gerencia integrações com provedores cloud (AWS, Azure, GCP)
+Gerencia clusters em AWS, Azure e GCP
+
+Beta: testado com os CLIs aws, az e gcloud e conferido contra a documentação oficial, mas ainda não contra clusters reais. Login, tokens e kubeconfig podem falhar de jeitos que os testes não pegaram; relate em github.com/casheiro/yby-cli/issues.
+
+**Uso**
 
 ```
-yby cloud [flags]
+yby cloud <comando>
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for cloud
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
-### Options inherited from parent commands
+**Comandos**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-* [yby cloud audit](#yby-cloud-audit)	 - Visualiza log de auditoria de operações cloud
-* [yby cloud connect](#yby-cloud-connect)	 - Conecta a um cluster K8s em um provedor cloud
-* [yby cloud dashboard](#yby-cloud-dashboard)	 - Dashboard interativo de clusters cloud
-* [yby cloud list](#yby-cloud-list)	 - Lista clusters K8s disponíveis nos provedores cloud
-* [yby cloud refresh](#yby-cloud-refresh)	 - Renova tokens de autenticação dos provedores cloud
-* [yby cloud status](#yby-cloud-status)	 - Exibe o status de credenciais dos provedores cloud
-
+* [yby cloud audit](#yby-cloud-audit) — Visualiza log de auditoria de operações cloud
+* [yby cloud connect](#yby-cloud-connect) — Conecta a um cluster K8s em um provedor cloud
+* [yby cloud dashboard](#yby-cloud-dashboard) — Painel dos clusters cloud, com a validade dos tokens
+* [yby cloud list](#yby-cloud-list) — Lista clusters K8s disponíveis nos provedores cloud
+* [yby cloud refresh](#yby-cloud-refresh) — Renova tokens de autenticação dos provedores cloud
+* [yby cloud status](#yby-cloud-status) — Exibe o status de credenciais dos provedores cloud
 
 ---
 
@@ -410,125 +333,110 @@ yby cloud [flags]
 
 Visualiza log de auditoria de operações cloud
 
+Beta: testado com os CLIs aws, az e gcloud e conferido contra a documentação oficial, mas ainda não contra clusters reais. Login, tokens e kubeconfig podem falhar de jeitos que os testes não pegaram; relate em github.com/casheiro/yby-cli/issues.
+
+**Uso**
+
 ```
 yby cloud audit [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby cloud audit --since 2026-04-01 --provider aws
-```
-
-### Options
-
-```
-      --export string     Formato de exportação (json, csv)
-  -h, --help              help for audit
-      --provider string   Filtrar por provider (aws, azure, gcp)
-      --since string      Filtrar eventos desde data (formato: 2006-01-02)
+```bash
+yby cloud audit --since 2026-04-01 --provider aws
 ```
 
-### Options inherited from parent commands
+**Flags**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--export texto` | Formato de exportação (json, csv) |
+| `--provider texto` | Filtrar por provider (aws, azure, gcp) |
+| `--since texto` | Filtrar eventos desde data (formato: 2006-01-02) |
 
-### SEE ALSO
+**Flags globais**
 
-* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby cloud connect
-
-Conecta a um cluster K8s em um provedor cloud
-
-### Synopsis
 
 Configura o kubeconfig local para acessar um cluster K8s gerenciado.
 
 Modo interativo (sem flags): detecta provedores, lista clusters e guia a configuração.
 Modo não-interativo: forneça --provider, --region e --cluster.
 
+Beta: testado com os CLIs aws, az e gcloud e conferido contra a documentação oficial, mas ainda não contra clusters reais. Login, tokens e kubeconfig podem falhar de jeitos que os testes não pegaram; relate em github.com/casheiro/yby-cli/issues.
+
+**Uso**
+
 ```
 yby cloud connect [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  # Modo interativo (guiado)
-  yby cloud connect
+```bash
+# Modo interativo (guiado)
+yby cloud connect
 
-  # Modo não-interativo
-  yby cloud connect --provider aws --region us-east-1 --cluster meu-cluster
+# Modo não-interativo
+yby cloud connect --provider aws --region us-east-1 --cluster meu-cluster
 
-  # Com criação de ambiente
-  yby cloud connect --provider gcp --region us-central1 --cluster prod --env-name prod
-```
-
-### Options
-
-```
-      --cluster string    Nome do cluster
-      --env-name string   Nome do ambiente a criar
-  -h, --help              help for connect
-      --provider string   Cloud provider (aws, azure, gcp)
-      --region string     Região do cluster
+# Com criação de ambiente
+yby cloud connect --provider gcp --region us-central1 --cluster prod --env-name prod
 ```
 
-### Options inherited from parent commands
+**Flags**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--cluster texto` | Nome do cluster |
+| `--env-name texto` | Nome do ambiente a criar |
+| `--provider texto` | Cloud provider (aws, azure, gcp) |
+| `--region texto` | Região do cluster |
 
-### SEE ALSO
+**Flags globais**
 
-* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby cloud dashboard
 
-Dashboard interativo de clusters cloud
+Painel dos clusters cloud, com a validade dos tokens
+
+Beta: testado com os CLIs aws, az e gcloud e conferido contra a documentação oficial, mas ainda não contra clusters reais. Login, tokens e kubeconfig podem falhar de jeitos que os testes não pegaram; relate em github.com/casheiro/yby-cli/issues.
+
+**Uso**
 
 ```
 yby cloud dashboard [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby cloud dashboard
-```
-
-### Options
-
-```
-  -h, --help   help for dashboard
+```bash
+yby cloud dashboard
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -536,38 +444,36 @@ yby cloud dashboard [flags]
 
 Lista clusters K8s disponíveis nos provedores cloud
 
+Beta: testado com os CLIs aws, az e gcloud e conferido contra a documentação oficial, mas ainda não contra clusters reais. Login, tokens e kubeconfig podem falhar de jeitos que os testes não pegaram; relate em github.com/casheiro/yby-cli/issues.
+
+**Uso**
+
 ```
 yby cloud list [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby cloud list
-  yby cloud list --provider aws
-  yby cloud list --provider gcp --region us-central1
-```
-
-### Options
-
-```
-  -h, --help              help for list
-      --provider string   Filtrar por provider (aws, azure, gcp)
-      --region string     Filtrar por região
+```bash
+yby cloud list
+yby cloud list --provider aws
+yby cloud list --provider gcp --region us-central1
 ```
 
-### Options inherited from parent commands
+**Flags**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--provider texto` | Filtrar por provider (aws, azure, gcp) |
+| `--region texto` | Filtrar por região |
 
-### SEE ALSO
+**Flags globais**
 
-* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -575,36 +481,34 @@ yby cloud list [flags]
 
 Renova tokens de autenticação dos provedores cloud
 
+Beta: testado com os CLIs aws, az e gcloud e conferido contra a documentação oficial, mas ainda não contra clusters reais. Login, tokens e kubeconfig podem falhar de jeitos que os testes não pegaram; relate em github.com/casheiro/yby-cli/issues.
+
+**Uso**
+
 ```
 yby cloud refresh [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby cloud refresh
-  yby cloud refresh --provider aws
-```
-
-### Options
-
-```
-  -h, --help              help for refresh
-      --provider string   Filtrar por provider (aws, azure, gcp)
+```bash
+yby cloud refresh
+yby cloud refresh --provider aws
 ```
 
-### Options inherited from parent commands
+**Flags**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--provider texto` | Filtrar por provider (aws, azure, gcp) |
 
-### SEE ALSO
+**Flags globais**
 
-* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -612,42 +516,31 @@ yby cloud refresh [flags]
 
 Exibe o status de credenciais dos provedores cloud
 
+Beta: testado com os CLIs aws, az e gcloud e conferido contra a documentação oficial, mas ainda não contra clusters reais. Login, tokens e kubeconfig podem falhar de jeitos que os testes não pegaram; relate em github.com/casheiro/yby-cli/issues.
+
+**Uso**
+
 ```
 yby cloud status [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby cloud status
-```
-
-### Options
-
-```
-  -h, --help   help for status
+```bash
+yby cloud status
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby cloud](#yby-cloud)	 - Gerencia integrações com provedores cloud (AWS, Azure, GCP)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby completion
-
-Gera script de autocompletar para seu shell
-
-### Synopsis
 
 Para carregar as completions em sua sessão de shell atual:
 
@@ -665,106 +558,76 @@ Fish:
 PowerShell:
   PS> yby completion powershell | Out-String | Invoke-Expression
 
+**Uso**
 
 ```
 yby completion [bash|zsh|fish|powershell]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for completion
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby destroy
 
-Destroi o ambiente (cluster k3d)
-
-### Synopsis
-
 Remove o cluster Yby e limpa recursos associados.
 ATENÇÃO: Este comando é destrutivo e removerá o cluster criado pelo 'yby up'.
-Para ambientes não-locais (dev/staging/prod), exige a flag --yes-destroy-production
-e confirmação interativa digitando o nome do cluster.
+Para ambientes não-locais (dev/staging/prod), o cluster k3d vem de YBY_CLUSTER_NAME
+(sem ela, o comando recusa em vez de apagar o cluster local) e exige a flag
+--yes-destroy-production e confirmação interativa digitando o nome do cluster.
+
+**Uso**
 
 ```
 yby destroy [flags]
 ```
 
-### Options
+**Flags**
 
-```
-  -h, --help                     help for destroy
-      --yes-destroy-production   Confirma destruição de ambientes não-locais (requerido para dev/staging/prod)
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--yes-destroy-production` | Confirma destruição de ambientes não-locais (requerido para dev/staging/prod) |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby doctor
 
-Verifica dependências e saúde do ambiente
-
-### Synopsis
-
 Verifica se as ferramentas necessárias (kubectl, helm, kubeseal) estão instaladas
 e se há conexão com o cluster Kubernetes configurado.
+
+**Uso**
 
 ```
 yby doctor [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby doctor
-```
-
-### Options
-
-```
-  -h, --help   help for doctor
+```bash
+yby doctor
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -772,30 +635,30 @@ yby doctor [flags]
 
 Gerencia ambientes e contextos (dev, staging, prod)
 
-### Options
+**Uso**
 
 ```
-  -h, --help   help for env
+yby env <comando>
 ```
 
-### Options inherited from parent commands
+**Apelidos:** `context`
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+**Flags globais**
 
-### SEE ALSO
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-* [yby env check](#yby-env-check)	 - Valida integridade dos ambientes configurados
-* [yby env create](#yby-env-create)	 - Cria um novo ambiente e gera values correspondente
-* [yby env dump](#yby-env-dump)	 - Exibe o contexto atual e variáveis carregadas
-* [yby env list](#yby-env-list)	 - Lista os ambientes disponíveis
-* [yby env show](#yby-env-show)	 - Mostra detalhes do ambiente atual
-* [yby env use](#yby-env-use)	 - Define o ambiente ativo
+**Comandos**
 
+* [yby env check](#yby-env-check) — Valida integridade dos ambientes configurados
+* [yby env create](#yby-env-create) — Cria um novo ambiente e gera values correspondente
+* [yby env dump](#yby-env-dump) — Exibe o contexto atual e variáveis carregadas
+* [yby env list](#yby-env-list) — Lista os ambientes disponíveis
+* [yby env show](#yby-env-show) — Mostra detalhes do ambiente atual
+* [yby env use](#yby-env-use) — Define o ambiente ativo
 
 ---
 
@@ -803,28 +666,19 @@ Gerencia ambientes e contextos (dev, staging, prod)
 
 Valida integridade dos ambientes configurados
 
+**Uso**
+
 ```
 yby env check [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for check
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -832,76 +686,59 @@ yby env check [flags]
 
 Cria um novo ambiente e gera values correspondente
 
+**Uso**
+
 ```
 yby env create [name] [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby env create qa --type remote --description "Quality Assurance"
-  # Cria config/values-qa.yaml e adiciona entry em .yby/environments.yaml
-```
-
-### Options
-
-```
-      --cloud-cluster string    Nome do cluster cloud
-      --cloud-provider string   Cloud provider (aws, azure, gcp)
-      --cloud-region string     Região do cloud provider
-      --description string      Descrição do ambiente
-  -h, --help                    help for create
-      --kube-context string     Contexto kubectl associado ao ambiente
-      --namespace string        Namespace padrão do ambiente
-      --type string             Tipo do ambiente (local/remote)
+```bash
+yby env create qa --type remote --description "Quality Assurance"
+# Cria config/values-qa.yaml e adiciona entry em .yby/environments.yaml
 ```
 
-### Options inherited from parent commands
+**Flags**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--cloud-cluster texto` | Nome do cluster cloud |
+| `--cloud-provider texto` | Cloud provider (aws, azure, gcp) |
+| `--cloud-region texto` | Região do cloud provider |
+| `--description texto` | Descrição do ambiente |
+| `--kube-context texto` | Contexto kubectl associado ao ambiente |
+| `--namespace texto` | Namespace padrão do ambiente |
+| `--type texto` | Tipo do ambiente (local/remote) |
 
-### SEE ALSO
+**Flags globais**
 
-* [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby env dump
 
-Exibe o contexto atual e variáveis carregadas
-
-### Synopsis
-
 Mostra as variáveis de ambiente que foram injetadas pelo Motor de Contextos.
 Útil para debugar se o .env correto está sendo carregado.
+
+**Uso**
 
 ```
 yby env dump [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for dump
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -909,37 +746,26 @@ yby env dump [flags]
 
 Lista os ambientes disponíveis
 
+**Uso**
+
 ```
 yby env list [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby env list
-  # Saída:
-  # * local (local)
-  #   prod (remote)
+```bash
+yby env list
+# Lista ambiente, tipo e descrição; o ambiente ativo vem marcado
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for list
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -947,28 +773,19 @@ yby env list [flags]
 
 Mostra detalhes do ambiente atual
 
+**Uso**
+
 ```
 yby env show [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for show
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -976,69 +793,52 @@ yby env show [flags]
 
 Define o ambiente ativo
 
+**Uso**
+
 ```
 yby env use [name] [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby env use prod
-  # Atualiza automaticamente o contexto do kubectl e helm
-```
-
-### Options
-
-```
-  -h, --help   help for use
+```bash
+yby env use prod
+# Atualiza automaticamente o contexto do kubectl e helm
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby env](#yby-env)	 - Gerencia ambientes e contextos (dev, staging, prod)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby generate
 
-Gerar recursos e manifestos (alias: gen)
-
-### Synopsis
-
 Utilitário para gerar manifestos Kubernetes e outros recursos.
 
-```
-yby generate [flags]
-```
-
-### Options
+**Uso**
 
 ```
-  -h, --help   help for generate
+yby generate <comando>
 ```
 
-### Options inherited from parent commands
+**Apelidos:** `gen`
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+**Flags globais**
 
-### SEE ALSO
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-* [yby generate keda](#yby-generate-keda)	 - Gerar um KEDA ScaledObject (Cron)
+**Comandos**
 
+* [yby generate keda](#yby-generate-keda) — Gerar um KEDA ScaledObject (Cron)
 
 ---
 
@@ -1046,114 +846,98 @@ yby generate [flags]
 
 Gerar um KEDA ScaledObject (Cron)
 
+**Uso**
+
 ```
 yby generate keda [flags]
 ```
 
-### Options
+**Flags**
 
-```
-      --deployment string     Nome do Deployment
-      --end-schedule string   Cron schedule para desligar o scaler (padrão: 08:00 diário) (default "0 8 * * *")
-  -h, --help                  help for keda
-      --name string           Nome do ScaledObject
-      --namespace string      Namespace
-      --replicas string       Máximo de réplicas ao ligar (default "1")
-      --schedule string       Cron de início (desligar) (default "0 20 * * *")
-      --timezone string       Timezone (default "America/Sao_Paulo")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--deployment texto` | Nome do Deployment |
+| `--end-schedule texto` | Cron schedule para desligar o scaler (padrão: 08:00 diário) (padrão 0 8 * * *) |
+| `--name texto` | Nome do ScaledObject |
+| `--namespace texto` | Namespace |
+| `--replicas texto` | Máximo de réplicas ao ligar (padrão 1) |
+| `--schedule texto` | Cron de início (desligar) (padrão 0 20 * * *) |
+| `--timezone texto` | Timezone (padrão America/Sao_Paulo) |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby generate](#yby-generate)	 - Gerar recursos e manifestos (alias: gen)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby init
 
-Inicializa um novo projeto Yby (Scaffold)
-
-### Synopsis
-
 Gera a estrutura inicial do projeto (Charts, Manifests, Workflows) baseada em padrões.
 Suporta execução interativa (Wizard) ou Headless (Flags).
+
+**Uso**
 
 ```
 yby init [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  # Modo Interativo (Wizard)
-  yby init
+```bash
+# Modo Interativo (Wizard)
+yby init
 
-  # Modo Headless (CI/CD ou Scripts)
-  yby init --project-name meu-app --git-repo https://github.com/org/repo.git --topology standard --workflow gitflow --target-dir infra
+# Modo Headless (CI/CD ou Scripts)
+yby init --project-name meu-app --git-repo https://github.com/org/repo.git --topology standard --workflow gitflow --target-dir infra
 
-  # AI-Native Initialization
-  yby init --description "A secure payment gateway for crypto assets"
-```
-
-### Options
-
-```
-      --ai-provider string        Forçar provedor de IA específico (ollama, gemini, openai)
-      --config string             Arquivo de configuração enterprise (.yby/overrides.yaml)
-      --description string        Descrição em linguagem natural do projeto (Habilita geração por IA)
-      --domain string             Domínio base do cluster (default "yby.local")
-      --email string              Email do admin (default "admin@yby.local")
-      --enable-keda               Habilitar módulo KEDA
-      --enable-kepler             Habilitar módulo Kepler
-      --enable-metrics-server     Habilitar Metrics Server (Observability)
-      --enable-minio              Habilitar módulo MinIO
-      --env string                Nome do ambiente inicial (default "dev")
-      --environments string       Lista de ambientes separados por vírgula (ex: local,dev,hom,prod). Sobrescreve os ambientes padrão da topologia
-      --force                     Sobrescrever projeto existente sem confirmação
-      --git-branch string         Branch principal do git (default "main")
-      --git-repo string           URL do Repositório Git
-  -h, --help                      help for init
-      --include-ci                Habilitar geração de CI/CD (default true)
-      --include-devcontainer      Gerar configuração .devcontainer
-      --non-interactive           Modo Não-Interativo: Falha se argumentos obrigatórios estiverem faltando (Ideal para VPS/CI)
-      --offline                   Modo Offline: Pula verificações de Git remoto e usa defaults locais
-      --project-name string       Nome do Projeto/Slug (Sobrescreve derivação padrão)
-      --secrets-strategy string   Estratégia de secrets: sealed-secrets, external-secrets, sops (default "external-secrets")
-  -t, --target-dir string         Diretório alvo para inicialização do projeto
-      --topology string           Estratégia de Topologia: single, standard, complete
-      --update                    Atualiza scaffold preservando alterações do usuário
-      --workflow string           Padrão de Workflow: essential, gitflow, trunkbased
+# AI-Native Initialization
+yby init --description "A secure payment gateway for crypto assets"
 ```
 
-### Options inherited from parent commands
+**Flags**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--ai-provider texto` | Forçar provedor de IA específico (ollama, gemini, openai) |
+| `--config texto` | Arquivo de configuração enterprise (.yby/overrides.yaml) |
+| `--description texto` | Descrição em linguagem natural do projeto (Habilita geração por IA) |
+| `--domain texto` | Domínio base do cluster (padrão yby.local) |
+| `--email texto` | Email do admin (padrão admin@yby.local) |
+| `--enable-keda` | Habilitar módulo KEDA |
+| `--enable-kepler` | Habilitar módulo Kepler |
+| `--enable-metrics-server` | Habilitar Metrics Server (Observability) |
+| `--enable-minio` | Habilitar módulo MinIO |
+| `--env texto` | Nome do ambiente inicial (padrão dev) |
+| `--environments texto` | Lista de ambientes separados por vírgula (ex: local,dev,hom,prod). Sobrescreve os ambientes padrão da topologia |
+| `--force` | Sobrescrever projeto existente sem confirmação |
+| `--git-branch texto` | Branch principal do git (padrão main) |
+| `--git-repo texto` | URL do Repositório Git |
+| `--include-ci` | Habilitar geração de CI/CD (padrão true) |
+| `--include-devcontainer` | Gerar configuração .devcontainer |
+| `--non-interactive` | Modo Não-Interativo: Falha se argumentos obrigatórios estiverem faltando (Ideal para VPS/CI) |
+| `--offline` | Modo offline: pula as verificações do Git remoto e usa os padrões locais |
+| `--project-name texto` | Nome do Projeto/Slug (Sobrescreve derivação padrão) |
+| `--secrets-strategy texto` | Estratégia de secrets: sealed-secrets, external-secrets, sops (padrão external-secrets) |
+| `-t, --target-dir texto` | Diretório alvo para inicialização do projeto |
+| `--topology texto` | Estratégia de Topologia: single, standard, complete |
+| `--update` | Atualiza scaffold preservando alterações do usuário |
+| `--workflow texto` | Padrão de Workflow: essential, gitflow, trunkbased |
 
-### SEE ALSO
+**Flags globais**
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby logs
-
-Exibe logs de um pod do cluster
-
-### Synopsis
 
 Exibe ou acompanha logs de pods Kubernetes.
 
@@ -1167,70 +951,56 @@ Exemplos:
   yby logs nginx-abc123 -t 100      # Últimas 100 linhas
   yby logs nginx-abc123 --container sidecar  # Container específico
 
+**Uso**
+
 ```
 yby logs [pod] [flags]
 ```
 
-### Options
+**Flags**
 
-```
-      --container string   Nome do container (para pods multi-container)
-  -f, --follow             Acompanhar logs em tempo real
-  -h, --help               help for logs
-  -t, --tail int           Número de linhas do final (0 = todas)
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--container texto` | Nome do container (para pods multi-container) |
+| `-f, --follow` | Acompanhar logs em tempo real |
+| `-t, --tail n` | Número de linhas do final (0 = todas) |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby plugin
 
-Gerencia plugins do YBY CLI
-
-### Synopsis
-
 Lista, instala e gerencia plugins que estendem as funcionalidades da CLI.
 
-```
-yby plugin [flags]
-```
-
-### Options
+**Uso**
 
 ```
-  -h, --help   help for plugin
+yby plugin <comando>
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
-### SEE ALSO
+**Comandos**
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-* [yby plugin install](#yby-plugin-install)	 - Instala um plugin a partir de um arquivo local ou nome (atlas, bard, sentinel)
-* [yby plugin list](#yby-plugin-list)	 - Lista plugins instalados
-* [yby plugin remove](#yby-plugin-remove)	 - Remove um plugin instalado
-* [yby plugin trust](#yby-plugin-trust)	 - Registra um plugin como confiável na whitelist
-* [yby plugin untrust](#yby-plugin-untrust)	 - Remove um plugin da whitelist de confiança
-* [yby plugin update](#yby-plugin-update)	 - Atualiza um ou todos os plugins instalados
-
+* [yby plugin install](#yby-plugin-install) — Instala um plugin a partir de um arquivo local ou nome (atlas, bard, sentinel)
+* [yby plugin list](#yby-plugin-list) — Lista plugins instalados
+* [yby plugin remove](#yby-plugin-remove) — Remove um plugin instalado
+* [yby plugin trust](#yby-plugin-trust) — Registra um plugin como confiável na whitelist
+* [yby plugin untrust](#yby-plugin-untrust) — Remove um plugin da whitelist de confiança
+* [yby plugin update](#yby-plugin-update) — Atualiza um ou todos os plugins instalados
 
 ---
 
@@ -1238,30 +1008,26 @@ yby plugin [flags]
 
 Instala um plugin a partir de um arquivo local ou nome (atlas, bard, sentinel)
 
+**Uso**
+
 ```
 yby plugin install [path|name] [flags]
 ```
 
-### Options
+**Flags**
 
-```
-  -f, --force            Forçar reinstalação se já existir
-  -h, --help             help for install
-      --version string   Versão específica para instalar (ex: v1.0.0)
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `-f, --force` | Forçar reinstalação se já existir |
+| `--version texto` | Versão específica para instalar (ex: v1.0.0) |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -1269,28 +1035,19 @@ yby plugin install [path|name] [flags]
 
 Lista plugins instalados
 
+**Uso**
+
 ```
 yby plugin list [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for list
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -1298,61 +1055,41 @@ yby plugin list [flags]
 
 Remove um plugin instalado
 
+**Uso**
+
 ```
 yby plugin remove [name] [flags]
 ```
 
-### Options
+**Apelidos:** `rm`, `uninstall`, `delete`
 
-```
-  -h, --help   help for remove
-```
+**Flags globais**
 
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby plugin trust
 
-Registra um plugin como confiável na whitelist
-
-### Synopsis
-
 Calcula o SHA256 do binário do plugin e o registra como confiável. Plugins não registrados não podem ser executados.
+
+**Uso**
 
 ```
 yby plugin trust [name] [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for trust
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -1360,28 +1097,19 @@ yby plugin trust [name] [flags]
 
 Remove um plugin da whitelist de confiança
 
+**Uso**
+
 ```
 yby plugin untrust [name] [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for untrust
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -1389,279 +1117,187 @@ yby plugin untrust [name] [flags]
 
 Atualiza um ou todos os plugins instalados
 
+**Uso**
+
 ```
 yby plugin update [name] [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for update
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby plugin](#yby-plugin)	 - Gerencia plugins do YBY CLI
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby secret
 
-Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
-### Synopsis
-
 Agrupa utilitários para gerar e gerenciar segredos.
 
-### Options
+**Uso**
 
 ```
-  -h, --help   help for secret
+yby secret <comando>
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
-### SEE ALSO
+**Comandos**
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-* [yby secret backup](#yby-secret-backup)	 - Backup da chave mestre do Sealed Secrets
-* [yby secret github-token](#yby-secret-github-token)	 - Cria secret para Discovery (GitHub Token)
-* [yby secret init-eso](#yby-secret-init-eso)	 - Gera scaffold do SecretStore para External Secrets Operator
-* [yby secret init-sops](#yby-secret-init-sops)	 - Inicializa SOPS + age para o projeto
-* [yby secret minio](#yby-secret-minio)	 - Gera Sealed Secret do MinIO
-* [yby secret restore](#yby-secret-restore)	 - Restaura chave mestre do Sealed Secrets
-* [yby secret rotate](#yby-secret-rotate)	 - Rotaciona a chave de encriptação do Sealed Secrets
-* [yby secret seal](#yby-secret-seal)	 - Cria e encripta um Kubernetes Secret (SealedSecret ou SOPS)
-* [yby secret webhook](#yby-secret-webhook)	 - Gera ou exibe segredo do Webhook
-
+* [yby secret backup](#yby-secret-backup) — Backup da chave mestre do Sealed Secrets
+* [yby secret github-token](#yby-secret-github-token) — Cria secret para Discovery (GitHub Token)
+* [yby secret init-eso](#yby-secret-init-eso) — Gera scaffold do SecretStore para External Secrets Operator
+* [yby secret init-sops](#yby-secret-init-sops) — Inicializa SOPS + age para o projeto
+* [yby secret minio](#yby-secret-minio) — Gera Sealed Secret do MinIO
+* [yby secret restore](#yby-secret-restore) — Restaura chave mestre do Sealed Secrets
+* [yby secret rotate](#yby-secret-rotate) — Rotaciona a chave de encriptação do Sealed Secrets
+* [yby secret seal](#yby-secret-seal) — Cria e encripta um Kubernetes Secret (SealedSecret ou SOPS)
+* [yby secret webhook](#yby-secret-webhook) — Gera ou exibe segredo do Webhook
 
 ---
 
 ## yby secret backup
 
-Backup da chave mestre do Sealed Secrets
-
-### Synopsis
-
 Faz backup da chave privada do Sealed Secrets (cuidado!).
-Salva em: bootstrap/sealed-secrets-backup.yaml (default) ou no caminho especificado.
+Salva em: bootstrap/sealed-secrets-backup.yaml (padrão) ou no caminho especificado.
+
+**Uso**
 
 ```
 yby secret backup [file] [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for backup
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby secret github-token
 
-Cria secret para Discovery (GitHub Token)
-
-### Synopsis
-
 Cria o secret 'github-token' no namespace 'argocd' com o PAT do GitHub.
 Necessário para o ApplicationSet descobrir repositórios.
+
+**Uso**
 
 ```
 yby secret github-token [token] [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for github-token
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby secret init-eso
 
-Gera scaffold do SecretStore para External Secrets Operator
-
-### Synopsis
-
 Gera o YAML de ClusterSecretStore para o backend especificado.
 Use com --backend: vault, aws, gcp, azure
+
+**Uso**
 
 ```
 yby secret init-eso [flags]
 ```
 
-### Options
+**Flags**
 
-```
-      --backend string   Backend ESO: vault, aws, gcp, azure
-  -h, --help             help for init-eso
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--backend texto` | Backend ESO: vault, aws, gcp, azure |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby secret init-sops
 
-Inicializa SOPS + age para o projeto
-
-### Synopsis
-
 Gera um par de chaves age e exibe a chave pública para configurar .sops.yaml.
 A chave privada é salva localmente e NUNCA deve ir para o Git.
+
+**Uso**
 
 ```
 yby secret init-sops [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for init-sops
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby secret minio
 
-Gera Sealed Secret do MinIO
-
-### Synopsis
-
 Gera credenciais aleatórias para o MinIO, cria o Secret e sela.
 Salva em: charts/system/templates/secrets/sealed-secret-minio.yaml
+
+**Uso**
 
 ```
 yby secret minio [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for minio
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby secret restore
 
-Restaura chave mestre do Sealed Secrets
-
-### Synopsis
-
 Aplica um backup de chave mestre e reinicia o controller.
-Default file: bootstrap/sealed-secrets-backup.yaml
+Arquivo padrão: bootstrap/sealed-secrets-backup.yaml
+
+**Uso**
 
 ```
 yby secret restore [file] [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for restore
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby secret rotate
-
-Rotaciona a chave de encriptação do Sealed Secrets
-
-### Synopsis
 
 Remove a chave ativa atual do Sealed Secrets e reinicia o controller,
 forçando a geração de uma nova chave de encriptação.
@@ -1677,138 +1313,100 @@ A flag --schedule é apenas informativa para documentar a política de rotação
 recomendada (ex: --schedule "0 0 1 */3 *" para rotação trimestral).
 O agendamento real deve ser configurado via CronJob no cluster ou pipeline CI.
 
+**Uso**
+
 ```
 yby secret rotate [flags]
 ```
 
-### Options
+**Flags**
 
-```
-  -h, --help              help for rotate
-      --schedule string   Expressão cron para documentar política de rotação (ex: "0 0 1 */3 *")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--schedule texto` | Expressão cron para documentar política de rotação (ex: "0 0 1 */3 *") |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby secret seal
 
-Cria e encripta um Kubernetes Secret (SealedSecret ou SOPS)
-
-### Synopsis
-
 Helper interativo para criar secrets encriptados.
 Coleta nome, namespace e dados, gera um Secret Kubernetes e encripta
 usando a estratégia configurada (sealed-secrets ou sops).
+
+**Uso**
 
 ```
 yby secret seal [flags]
 ```
 
-### Options
+**Flags**
 
-```
-  -h, --help              help for seal
-      --strategy string   Estrategia de encriptacao: sealed-secrets, sops (default "sealed-secrets")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--strategy texto` | Estrategia de encriptacao: sealed-secrets, sops (padrão sealed-secrets) |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby secret webhook
-
-Gera ou exibe segredo do Webhook
-
-### Synopsis
 
 Cria um SealedSecret para o Webhook (ex: GitHub).
 Uso: yby secret webhook github [my-secret-value]
 Se o valor não for fornecido, gera um aleatório.
 Salva em: charts/cluster-config/templates/events/sealed-secret-github.yaml
 
+**Uso**
+
 ```
 yby secret webhook [provider] [secret] [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for webhook
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby secret](#yby-secret)	 - Gerenciamento de Segredos (Webhooks, MinIO, SealedSecrets)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby sentinel
 
-Auditoria de seguranca K8s com scan de vulnerabilidades e investigacao IA
+Auditoria de segurança K8s com scan de vulnerabilidades e investigação por IA
+
+**Uso**
 
 ```
 yby sentinel [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for sentinel
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby setup
-
-Configura o ambiente de desenvolvimento local
-
-### Synopsis
 
 Verifica e auxilia na instalação das dependências necessárias para
 rodar o ambiente de desenvolvimento localmente (kubectl, helm, k3d, direnv).
@@ -1816,99 +1414,72 @@ rodar o ambiente de desenvolvimento localmente (kubectl, helm, k3d, direnv).
 Exemplo:
   yby setup
 
+**Uso**
 
 ```
 yby setup [flags]
 ```
 
-### Options
+**Flags**
 
-```
-  -h, --help             help for setup
-      --profile string   Perfil de configuração: 'dev' (completo) ou 'server' (operações básicas) (default "dev")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--profile texto` | Perfil de configuração: 'dev' (completo) ou 'server' (operações básicas) (padrão dev) |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby status
 
-Verifica status do cluster e apps
-
-### Synopsis
-
 Exibe informações sobre os nós do cluster, pods do Argo CD e Ingresses configurados.
 Equivalente ao antigo 'make status'.
+
+**Uso**
 
 ```
 yby status [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby status
-```
-
-### Options
-
-```
-  -h, --help   help for status
+```bash
+yby status
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby synapstor
 
-Gestao de conhecimento com knowledge graph, quality scoring e export multi-formato
+Gestão de conhecimento do projeto: UKIs, busca semântica, nota de qualidade e exportação
+
+**Uso**
 
 ```
 yby synapstor [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for synapstor
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
@@ -1916,25 +1487,23 @@ yby synapstor [flags]
 
 Gerencia dados de telemetria do Yby CLI
 
-### Options
+**Uso**
 
 ```
-  -h, --help   help for telemetry
+yby telemetry <comando>
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
-### SEE ALSO
+**Comandos**
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-* [yby telemetry export](#yby-telemetry-export)	 - Exporta dados de telemetria coletados (formato JSONL)
-
+* [yby telemetry export](#yby-telemetry-export) — Exporta dados de telemetria coletados (formato JSONL)
 
 ---
 
@@ -1942,67 +1511,48 @@ Gerencia dados de telemetria do Yby CLI
 
 Exporta dados de telemetria coletados (formato JSONL)
 
+**Uso**
+
 ```
 yby telemetry export [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for export
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby telemetry](#yby-telemetry)	 - Gerencia dados de telemetria do Yby CLI
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby uki
 
-Gerencia Unidades de Conhecimento Interligada (UKIs)
-
-### Synopsis
-
 O comando UKI permite interagir com a camada de governança do Synapstor.
 Use 'capture' para transformar intenções e descrições em documentação estruturada assistida por IA.
 
-### Options
+**Uso**
 
 ```
-  -h, --help   help for uki
+yby uki <comando>
 ```
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
-### SEE ALSO
+**Comandos**
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-* [yby uki capture](#yby-uki-capture)	 - Captura conhecimento e gera arquivos UKI via IA
-
+* [yby uki capture](#yby-uki-capture) — Captura conhecimento e gera arquivos UKI via IA
 
 ---
 
 ## yby uki capture
-
-Captura conhecimento e gera arquivos UKI via IA
-
-### Synopsis
 
 Analisa uma descrição em linguagem natural e gera artefatos de governança (Markdown)
 dentro do diretório .synapstor/.uki/.
@@ -2011,73 +1561,58 @@ Exemplo:
   yby uki capture "Precisamos de uma política de retenção de logs de 30 dias para compliance PCI-DSS"
   yby uki capture --file minutas/reuniao-seguranca.txt
 
+**Uso**
+
 ```
 yby uki capture [description] [flags]
 ```
 
-### Options
+**Flags**
 
-```
-      --ai-provider string   Forçar provedor de IA (ollama, gemini, openai)
-      --file string          Arquivo de texto para capturar como UKI
-  -h, --help                 help for capture
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--ai-provider texto` | Forçar provedor de IA (ollama, gemini, openai) |
+| `--file texto` | Arquivo de texto para capturar como UKI |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby uki](#yby-uki)	 - Gerencia Unidades de Conhecimento Interligada (UKIs)
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby uninstall
 
-Desinstala o Yby CLI do sistema
-
-### Synopsis
-
 Remove o binário do Yby CLI do sistema.
 Esta ação é irreversível e removerá apenas o executável atual.
-Arquivos de configuração e dados em ~/.yby PAG não serã removidos automaticamente.
+Arquivos de configuração e dados em ~/.yby não serão removidos automaticamente.
+
+**Uso**
 
 ```
 yby uninstall [flags]
 ```
 
-### Options
+**Flags**
 
-```
-  -h, --help   help for uninstall
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `-y, --yes` | Remove sem perguntar (para scripts e terminais não interativos) |
 
-### Options inherited from parent commands
+**Flags globais**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby up
-
-Inicia ou verifica o ambiente (Local = Sync, Remoto = Check)
-
-### Synopsis
 
 O comando 'up' coloca o ambiente no estado desejado.
 
@@ -2085,174 +1620,129 @@ Comportamento por Ambiente:
   - local: Inicia cluster (se necessário), configura Git Mirror, cria Túnel de Sync e mantém sincronização automática.
   - dev/staging/prod: Verifica acesso ao cluster e estado do GitOps. NÃO inicia sincronização local (use 'git push').
 
+**Uso**
+
 ```
 yby up [flags]
 ```
 
-### Options
+**Apelidos:** `dev`
 
-```
-  -h, --help            help for up
-      --plain-secrets   Usa secrets simples (não encriptados) no ambiente local. Evita problemas ao recriar clusters.
-```
+**Flags**
 
-### Options inherited from parent commands
+| Flag | Descrição |
+| :--- | :--- |
+| `--plain-secrets` | Usa secrets simples (não encriptados) no ambiente local. Evita problemas ao recriar clusters. |
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+**Flags globais**
 
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby upgrade
-
-Atualiza o Yby CLI para a versão mais recente
-
-### Synopsis
 
 Verifica e instala a versão mais recente do Yby CLI.
 
 Busca o último release no GitHub, verifica o checksum SHA256
 e substitui o binário atual.
 
+**Uso**
+
 ```
 yby upgrade [flags]
 ```
 
-### Examples
+**Exemplos**
 
-```
-  yby upgrade --check
-  yby upgrade
-  yby upgrade --version v0.6.0
-```
-
-### Options
-
-```
-      --check            Apenas verificar se há atualização disponível
-      --force            Forçar atualização mesmo se já estiver na versão mais recente
-  -h, --help             help for upgrade
-      --version string   Versão específica para instalar (ex: v0.6.0)
+```bash
+yby upgrade --check
+yby upgrade
+yby upgrade --version v0.6.0
 ```
 
-### Options inherited from parent commands
+**Flags**
 
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
+| Flag | Descrição |
+| :--- | :--- |
+| `--check` | Apenas verificar se há atualização disponível |
+| `--force` | Forçar atualização mesmo se já estiver na versão mais recente |
+| `--version texto` | Versão específica para instalar (ex: v0.6.0) |
 
-### SEE ALSO
+**Flags globais**
 
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby validate
-
-Valida charts Helm e manifests
-
-### Synopsis
 
 Executa linting e renderização de templates (dry-run) para garantir
 que os charts Helm estão válidos antes do commit.
 
 Equivalente ao antigo 'make validate'.
 
+**Uso**
+
 ```
 yby validate [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for validate
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby version
 
-Exibe informações de versão do Yby CLI
-
-### Synopsis
-
 Mostra a versão atual, hash do commit, data de build e informações do sistema.
+
+**Uso**
 
 ```
 yby version [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for version
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 
 ## yby viz
 
-Observabilidade visual no terminal (Dashboards TUI)
+Painel do cluster ao vivo no terminal
+
+**Uso**
 
 ```
 yby viz [flags]
 ```
 
-### Options
+**Flags globais**
 
-```
-  -h, --help   help for viz
-```
-
-### Options inherited from parent commands
-
-```
-  -c, --context string      Define o contexto de execução (ex: local, staging, prod)
-      --log-format string   Formato de log (text, json) (default "text")
-      --log-level string    Nível de log (debug, info, warn, error) (default "info")
-```
-
-### SEE ALSO
-
-* [yby](#yby)	 - Yby - Developer Experience & Infrastructure Assistant
-
+| Flag | Descrição |
+| :--- | :--- |
+| `-c, --context texto` | Define o contexto de execução (ex: local, staging, prod) |
+| `--log-format texto` | Formato de log (text, json) (padrão text) |
+| `--log-level texto` | Nível de log (debug, info, warn, error) (padrão info) |
 
 ---
 

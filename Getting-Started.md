@@ -83,7 +83,25 @@ Este comando sobe um cluster `k3d`, inicia o **Mirror Git** interno e configura 
 > **Modo Offline**: Use `yby init --offline` para pular verificações de Git remoto. O `yby up` funcionará 100% localmente.
 > **Modo Headless**: Use `yby init --non-interactive` com todas as flags necessárias para pipelines de CI/CD.
 
+## 🎨 Modo visual
+
+As telas do yby seguem o tema do terminal. A ajuda de qualquer comando sai em português com `yby <comando> --help`:
+
+![yby --help](imagens/ajuda.png)
+
+| Ajuste | Variável de ambiente | `~/.yby/config.yaml` |
+| :--- | :--- | :--- |
+| Tema (`auto`, `dark`, `light`) | `YBY_THEME=light` | `ui.theme: light` |
+| Glifos em ASCII, para terminais sem Unicode | `YBY_ASCII=1` | `ui.ascii: true` |
+| Sem cores | `NO_COLOR=1` | — |
+
+A variável de ambiente vence o config. No tema claro:
+
+![yby up --help no tema claro](imagens/ajuda-tema-claro.png)
+
 ## ☁️ Cloud Setup
+
+> **Beta:** os comandos `yby cloud` foram testados com os CLIs `aws`, `az` e `gcloud` e conferidos contra a documentação oficial, mas ainda não contra clusters reais. Login, tokens e kubeconfig podem falhar de jeitos que os testes não pegaram; relate nas [issues](https://github.com/casheiro/yby-cli/issues). O que falta para sair do beta está no [ROADMAP](https://github.com/casheiro/yby-cli/blob/main/ROADMAP.md).
 
 Para trabalhar com clusters gerenciados (EKS, AKS, GKE), você precisa do CLI do provider instalado:
 

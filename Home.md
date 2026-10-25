@@ -28,7 +28,7 @@ Acreditamos que desenvolvedores não deveriam gastar dias configurando arquivos 
 
 *   **[[Enterprise Overrides]]**: Adapte a stack para ambientes corporativos (registry privado, namespaces, TLS, compliance).
 
-## ☁️ Multi-Cloud
+## ☁️ Multi-Cloud (beta)
 
 *   **[[Getting Started#cloud-setup]]**: Configure conexão com clusters EKS, AKS ou GKE.
 *   **[[Architecture#arquitetura-multi-cloud]]**: Design da camada de abstração cloud e refresh automático de tokens.
