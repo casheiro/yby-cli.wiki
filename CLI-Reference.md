@@ -998,8 +998,8 @@ yby plugin <comando>
 * [yby plugin install](#yby-plugin-install) — Instala um plugin a partir de um arquivo local ou nome (atlas, bard, sentinel)
 * [yby plugin list](#yby-plugin-list) — Lista plugins instalados
 * [yby plugin remove](#yby-plugin-remove) — Remove um plugin instalado
-* [yby plugin trust](#yby-plugin-trust) — Registra um plugin como confiável na whitelist
-* [yby plugin untrust](#yby-plugin-untrust) — Remove um plugin da whitelist de confiança
+* [yby plugin trust](#yby-plugin-trust) — Registra um plugin, ou uma ferramenta ou prompt do projeto, como confiável
+* [yby plugin untrust](#yby-plugin-untrust) — Remove um plugin, ou uma ferramenta ou prompt do projeto, da whitelist de confiança
 * [yby plugin update](#yby-plugin-update) — Atualiza um ou todos os plugins instalados
 
 ---
@@ -1077,10 +1077,19 @@ yby plugin remove [name] [flags]
 
 Calcula o SHA256 do binário do plugin e o registra como confiável. Plugins não registrados não podem ser executados.
 
+Com um arquivo do projeto (.yby/tools/*.yaml, as ferramentas do Bard, ou .yby/prompts/*.txt), registra o SHA256 do arquivo naquele caminho: sem isso, o yby não o usa, porque um repositório clonado pode trazê-lo. Se o arquivo mudar, a confiança cai e é preciso confirmar de novo.
+
 **Uso**
 
 ```
-yby plugin trust [name] [flags]
+yby plugin trust [name|arquivo] [flags]
+```
+
+**Exemplos**
+
+```bash
+yby plugin trust sentinel
+yby plugin trust .yby/tools/backup.yaml
 ```
 
 **Flags globais**
@@ -1095,12 +1104,12 @@ yby plugin trust [name] [flags]
 
 ## yby plugin untrust
 
-Remove um plugin da whitelist de confiança
+Remove um plugin, ou uma ferramenta ou prompt do projeto, da whitelist de confiança
 
 **Uso**
 
 ```
-yby plugin untrust [name] [flags]
+yby plugin untrust [name|arquivo] [flags]
 ```
 
 **Flags globais**

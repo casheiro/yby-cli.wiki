@@ -1,6 +1,6 @@
 # Conceitos Core
 
-O **Yby** não é apenas um script de automação; é uma plataforma de engenharia Iac (Infrastructure as Code).
+O **Yby** não é apenas um script de automação; é uma plataforma de engenharia IaC (infraestrutura como código).
 
 ## 1. Engine de Blueprints & Contextos
 
@@ -18,11 +18,31 @@ O Yby utiliza o **Argo CD ApplicationSet** para varrer sua organização no GitH
 O cérebro do projeto, mapeando nomes lógicos (`local`, `prod`) para configurações concretas.
 
 ```yaml
-context: local
+current: local
 environments:
   local: { type: "local", values: "config/values-local.yaml" }
-  prod:  { type: "remote", values: "config/values-prod.yaml" }
+  prod:
+    type: remote
+    values: config/values-prod.yaml
+    kube_config: ~/.kube/prod.yaml   # relativo vale a partir da pasta do projeto
+    kube_context: prod-admin
+    namespace: payments
 ```
+
+Os campos `kube_config`, `kube_context` e `namespace` são opcionais e dizem onde o ambiente roda.
+
+### Ambiente nos plugins
+
+Os plugins (Sentinel, Viz, Bard...) só recebem um ambiente quando ele é pedido:
+
+*   **`-c`/`--context` antes do nome do plugin**: `yby -c prod sentinel scan` (vale em qualquer forma: `-c prod`, `-cprod`, `-c=prod`, `--context=prod`). Depois do nome, a flag é do plugin: em `yby viz --context x`, o `--context` é o contexto do kubeconfig do Viz.
+*   **`YBY_ENV`**: `YBY_ENV=prod yby viz`.
+
+Com o ambiente pedido, o plugin recebe, sem que nada rode antes dele, o nome do projeto, o ambiente, a infra (`kube_config` já resolvido, `kube_context` e `namespace`) e os `values`. Sem ambiente pedido, nenhum vai: o `current` não conta, e o Viz e o Sentinel ficam no current-context do kubeconfig.
+
+Erros que barram o plugin antes de ele abrir:
+*   Ambiente pedido que não existe no `environments.yaml`: `ERR_CONFIG_INVALID` (rode `yby env list`).
+*   Flag antes do nome do plugin que não é do core (o core aceita ali só `-c`/`--context`, `--log-level` e `--log-format`): `ERR_VALIDATION`. Para passar a flag ao plugin, escreva-a depois do nome.
 
 ### Ambientes Cloud (eks, aks, gke)
 

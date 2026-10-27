@@ -22,6 +22,21 @@ Para alternar o contexto do `kubectl` para seu cluster de produção:
 yby context use prod
 ```
 
+O `yby context use` (o mesmo que `yby env use`) marca o ambiente ativo e, quando ele tem `kube_context`, troca o contexto do kubectl.
+
+### Plugins num Ambiente
+O Viz e o Sentinel não leem o ambiente ativo: ficam no current-context do kubeconfig. Para abrir um deles no cluster de um ambiente do `.yby/environments.yaml` sem trocar nada, passe `-c` (ou `YBY_ENV`) **antes** do nome do plugin; depois do nome, a flag é do plugin.
+
+```bash
+yby -c staging viz                        # kubeconfig, contexto e namespace do ambiente
+yby -c staging sentinel scan -n payments  # kubeconfig e contexto do ambiente; namespace pelo -n (sem ele, default)
+YBY_ENV=staging yby viz
+```
+
+O scan do Sentinel não usa o namespace do ambiente: sem `-n`, varre o `default`.
+
+Rode na pasta que tem o `.yby/` (num monorepo, em `infra/`): o `-c` lê o `environments.yaml` só da pasta atual. Ambiente que não existe no `environments.yaml` dá erro antes de o plugin abrir.
+
 ---
 
 ## 2. Fluxo de GitOps
@@ -56,7 +71,7 @@ Se você usar `sealed-secrets`, a chave privada vive dentro do cluster. **Se per
 
 **Backup das Chaves Mestras (Critical):**
 ```bash
-yby secrets backup master-key-backup.yaml
+yby secret backup master-key-backup.yaml
 ```
 > Armazene este arquivo OFFLINE (Pen Drive, Cofre, 1Password). Nunca commite no Git.
 
@@ -64,7 +79,7 @@ yby secrets backup master-key-backup.yaml
 1.  Provisione um novo cluster (`yby bootstrap vps`).
 2.  **ANTES** de instalar qualquer app, restaure a chave mestra:
     ```bash
-    yby secrets restore master-key-backup.yaml
+    yby secret restore master-key-backup.yaml
     ```
 3.  Reinicie o controlador:
     ```bash
@@ -76,9 +91,9 @@ O controlador cria nova chave a cada 30 dias. Faça backup após cada rotação.
 
 ### 3.2 SOPS + age
 
-Se você usar `sops`, as chaves `age` ficam no seu ambiente local. O DR depende de manter backup seguro do arquivo de chave age (geralmente em `~/.config/sops/age/keys.txt`).
+Se você usar `sops`, as chaves `age` ficam no seu ambiente local. O DR depende de manter backup seguro do arquivo de chave age (o que o yby gera fica em `~/.sops/age-key.txt`).
 
-Para gerar novas chaves age: `yby secrets generate-age-key`.
+Para gerar as chaves age: `yby secret init-sops` (grava a chave privada em `~/.sops/age-key.txt` e mostra a pública para o `.sops.yaml`).
 
 ### 3.3 External Secrets Operator (ESO)
 
@@ -190,7 +205,7 @@ yby cloud connect --provider aws --cluster prod --region sa-east-1
 yby cloud status
 
 # 3. Operar normalmente (token refresh automático)
-yby bootstrap
+yby bootstrap cluster
 yby sentinel scan -n default
 yby viz
 ```
@@ -257,15 +272,15 @@ O doctor verifica:
 
 | Sintoma | Causa Provável | Solução |
 | :--- | :--- | :--- |
-| **ArgoCD Travado / App Unhealthy** | Rede ou OOM | `yby up --restart` ou `kubectl rollout restart deploy argocd-server -n argocd` |
+| **ArgoCD Travado / App Unhealthy** | Rede ou OOM | `kubectl rollout restart deploy argocd-server -n argocd` |
 | **TLS Handshake Timeout** | Falta de RAM (Cluster) | Aumente VM para 4GB+. Verifique `kubectl top nodes`. |
 | **Permission Denied (Docker)** | Usuário fora do grupo | `sudo usermod -aG docker $USER` |
-| **SealedSecret Error (Key)** | Chave errada ou cluster novo | Restaure o backup da chave mestra (`yby secrets restore`). |
+| **SealedSecret Error (Key)** | Chave errada ou cluster novo | Restaure o backup da chave mestra (`yby secret restore`). |
 | **"Type mismatch" (Helm)** | Dependência desatualizada | `helm dependency update infra/charts/bootstrap` |
 
 ### Apagando tudo (Nuke)
 Se precisar começar do zero localmente:
 ```bash
-yby destroy --all
+yby destroy
 ```
-Isso remove cluster, volumes e caches locais.
+Isso remove o cluster k3d criado pelo `yby up`.

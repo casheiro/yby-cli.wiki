@@ -148,19 +148,19 @@ contextFuncMap(ctx)  →  template.FuncMap com Resolve*
                                      {{ .Values.namespaces.argocd }}
 ```
 
-### Camadas de Resolucao
+### Camadas de Resolução
 
-| Funcao | Logica |
+| Função | Lógica |
 | :--- | :--- |
-| `ResolveImage(img)` | Override explicito > Registry prefix > Original |
-| `ResolveNamespace(ns)` | Se prefix: `prefix-ns`, senao: `ns` |
-| `ResolveStorageClass(fb)` | Se cloud.storageClass: usa, senao: fallback |
-| `ResolveHelmRepo(url)` | Se helm.repoBaseURL: substitui, senao: original |
-| `ResolveChartVersion(c,v)` | Se helm.versions[c]: usa, senao: fallback |
-| `ResolveTLSIssuer(fb)` | Se tls.issuer: usa, senao: fallback |
+| `ResolveImage(img)` | Override explícito > Registry prefix > Original |
+| `ResolveNamespace(ns)` | Se prefix: `prefix-ns`, senão: `ns` |
+| `ResolveStorageClass(fb)` | Se cloud.storageClass: usa, senão: fallback |
+| `ResolveHelmRepo(url)` | Se helm.repoBaseURL: substitui, senão: original |
+| `ResolveChartVersion(c,v)` | Se helm.versions[c]: usa, senão: fallback |
+| `ResolveTLSIssuer(fb)` | Se tls.issuer: usa, senão: fallback |
 | `ResourceProfile()` | small/medium/large → CPU/Memory values |
 
-Todas as funcoes fazem nil-check — sem overrides, retornam o valor original (backward-compat total).
+Todas as funções fazem nil-check — sem overrides, retornam o valor original (backward-compat total).
 
 ---
 
@@ -172,7 +172,7 @@ O Yby suporta clusters gerenciados (EKS, AKS, GKE) através de uma camada de abs
 
 ```
 pkg/cloud/
-├── provider.go          → Interface CloudProvider (GetToken, GetKubeConfig, IsAvailable)
+├── provider.go          → Interface CloudProvider (Name, IsAvailable, CLIVersion, ListClusters, ConfigureKubeconfig, ValidateCredentials, RefreshToken)
 ├── detect.go            → Detecção automática do provider via kubeconfig context
 ├── aws.go / azure.go / gcp.go         → Implementações CLI-first (via shared.Runner, zero deps externas)
 ├── aws_token.go / azure_token.go / gcp_token.go  → Token generators SDK (build tags aws/azure/gcp)
@@ -233,6 +233,67 @@ Campos adicionais em `CloudConfig` para GCP: `service_account`, `credentials_fil
 
 ---
 
+## 🧩 Arquitetura de Plugins (pkg/plugin/)
+
+Plugins são binários separados (`yby-plugin-<nome>`) que conversam com o core por JSON. O core os descobre a cada execução e registra cada um como subcomando (`yby sentinel`, `yby viz`...).
+
+```
+yby [-c ambiente] <plugin> [args do plugin]
+       |
+       v
+Discover: ~/.yby/plugins, depois ./.yby/plugins (mesmo nome: vale o primeiro achado)
+       |  roda o hook manifest de cada yby-plugin-*, sem verificar confiança
+       v
+Contexto do command (barato e/ou caro, abaixo)
+       |  ambiente pedido que não existe → ERR_CONFIG_INVALID
+       v
+RunInteractive:
+  1. Confiança: SHA-256 do binário confere com ~/.yby/plugins/trusted.json?
+       não → ERR_PLUGIN (confie com yby plugin trust <nome>)
+  2. pedido em YBY_PLUGIN_REQUEST, caminho do core em YBY_BIN, TTY ligado
+```
+
+### Hooks
+
+| Hook | Uso |
+| :--- | :--- |
+| `manifest` | Nome, versão, descrição, hooks e `consome_contexto`, dentro de `data`. Lido na descoberta, a cada `yby`, sem verificar confiança. |
+| `context` | O plugin **fornece** dados (o Atlas dá o blueprint, o Synapstor o estado do índice lido de `.synapstor/.index/manifest.json`). O `yby init` junta as respostas. |
+| `command` | Execução interativa, quando o usuário chama `yby <plugin>`. |
+| `assets` | Pasta de templates que o `yby init` põe por cima dos do core no scaffold. |
+
+O `Run()` manda o pedido pelo STDIN e lê a resposta JSON no STDOUT. O `RunInteractive()` passa o pedido na variável `YBY_PLUGIN_REQUEST` (ou, grande demais para uma variável, num arquivo apontado por `YBY_PLUGIN_REQUEST_FILE`) e liga o terminal ao plugin.
+
+### Contexto do `command`
+
+Declarar o hook `context` é fornecer contexto, não consumir. O que chega ao `command` depende de duas coisas:
+
+| Contexto | O que leva | Quando vai |
+| :--- | :--- | :--- |
+| **Barato** | `project_name` (nome da pasta), `environment`, `infra` (`kube_config` resolvido, `kube_context`, `namespace`) e `values` do ambiente pedido no `.yby/environments.yaml`, sem rodar nada | A todo plugin, só quando o ambiente foi pedido: `-c`/`--context` antes do nome do plugin ou `YBY_ENV` |
+| **Caro** | Overview (ou o `README.md`) e backlog do `.synapstor` e os hooks `context` dos outros plugins | Só a quem declara `"consome_contexto": true` no manifesto |
+
+*   Sem ambiente pedido e sem `consome_contexto`, o plugin abre direto, sem contexto. O `current` do `environments.yaml` não conta.
+*   Ambiente pedido que não existe é `ERR_CONFIG_INVALID`; flag antes do nome do plugin que não é do core é `ERR_VALIDATION`. Depois do nome, toda flag é do plugin.
+*   Args com `-h`/`--help` abrem a ajuda sem contexto nenhum.
+*   Nenhum plugin nativo declara `consome_contexto`: o Bard pega o blueprint pela ferramenta `atlas_blueprint`, não pelo contexto.
+
+```json
+{ "data": { "name": "meu-plugin", "version": "1.0.0", "hooks": ["command"], "consome_contexto": true } }
+```
+
+### Confiança
+
+*   **Binários**: o `yby plugin install` registra o SHA-256 do binário em `~/.yby/plugins/trusted.json`; um plugin copiado à mão (inclusive em `./.yby/plugins`, que um repositório clonado pode trazer) só abre pelo `yby <plugin>` depois de `yby plugin trust <nome>`, e os hooks `context` que o `yby <plugin>` junta para quem consome contexto passam pela mesma verificação. Se o binário mudar, o checksum não bate e o core recusa. A verificação não cobre tudo: a descoberta executa todo `yby-plugin-*` das duas pastas para ler o `manifest` a cada `yby`, e o `yby init` roda os hooks `context` e `assets` sem conferir a confiança.
+*   **Arquivos do projeto**: `.yby/tools/*.yaml` (ferramentas do Bard) e `.yby/prompts/*.txt` só valem depois de `yby plugin trust <arquivo>`, que guarda o SHA-256 em `~/.yby/trusted-files.json`. Se o arquivo mudar, a confiança cai.
+*   **Plugin chamado por plugin**: o Bard só roda o Sentinel e o Atlas que passam pela mesma verificação; sem ela, o `/ferramentas` mostra "não confiável · rode yby plugin trust <nome>".
+
+### Plugin que abre plugin (`YBY_BIN`)
+
+O `RunInteractive()` passa em `YBY_BIN` o caminho do executável do core. O `b` do Viz roda `$YBY_BIN bard --pergunta "…" --voltar Viz --context … --namespace …` (sem `YBY_BIN`, o `yby` do PATH): a chamada passa de novo pelo core e pela verificação de confiança. O Viz volta quando o Bard fecha pelo esc; o ctrl+c faz o yby sair com 130 e fecha o Viz também (no Windows, o core troca o código do ctrl+c por 130).
+
+---
+
 ## 🧠 Arquitetura de IA (pkg/ai/)
 
 O sistema de IA do Yby usa uma **cadeia de decorators** (pattern Middleware) que envolve cada provider com camadas de funcionalidade:
@@ -245,6 +306,8 @@ Raw Provider (Ollama/OpenAI/Gemini/Bedrock)
         → RateLimitProvider (token bucket + circuit breaker)
           → RetryProvider (retry com backoff exponencial)
 ```
+
+Os providers CLI (`claude-cli` e `gemini-cli`) passam só por `TokenAwareProvider` (com a janela do CLI) e `RetryProvider`: não geram embeddings, não informam uso de tokens e não devolvem erro HTTP. Falha do CLI que não adianta repetir (não autenticado, modelo inexistente) volta na primeira tentativa.
 
 ### Funcionalidades por Camada
 
@@ -265,10 +328,17 @@ O provider Bedrock é registrado via `init()` em `bedrock_factory.go`, usando o 
 - **Prioridade**: Na cadeia de auto-detect, Bedrock fica após OpenAI: Ollama → Claude CLI → Gemini CLI → Gemini API → OpenAI API → Bedrock
 
 ### Vector Store
-O `VectorStore` (ChromemDB) suporta: `AddDocuments`, `Search`, `DeleteDocuments`, `DeleteByMetadata`, `Count`. O Synapstor usa `DeleteByMetadata` para limpeza automática durante reindexação.
+O `VectorStore` (ChromemDB) suporta: `AddDocuments`, `Search`, `DeleteDocuments`, `DeleteByMetadata`, `Count`. Ao lado da coleção, grava em `identidade.json` com que embeddings o índice foi feito; `Conferir` diz se o provider ou o modelo mudou, sem gerar embedding, e `Recriar` apaga o índice para refazê-lo.
+
+### Índice do Synapstor
+O `yby synapstor index` guarda o índice em `.synapstor/.index/`, com o manifest em `.synapstor/.index/manifest.json` (SHA-256 e número de trechos por arquivo):
+*   **Trechos**: cada arquivo é partido pelas seções `##` (o texto antes da primeira também vira trecho), e seção longa vira mais de um trecho (IDs `caminho#n`, com `n` o número do trecho). Arquivo novo ou alterado tem os trechos antigos apagados (`DeleteByMetadata`) antes dos novos entrarem; arquivo removido sai do índice.
+*   **Refazer do zero**: o `index` apaga e recria o índice com `--full`, quando os embeddings mudaram (outro provider ou modelo) e quando o índice não bate com o manifest. A busca e o Bard, diante de um índice de outro modelo, avisam "rode yby synapstor index --full".
+*   **Trava**: dois `index` ao mesmo tempo no projeto são barrados por `.synapstor/.index/index.lock`.
+*   **Embeddings**: Ollama, se estiver rodando; senão Gemini ou OpenAI configurados em `ai.embedding`; senão o modelo local paraphrase-multilingual-MiniLM-L12-v2 em int8 (entende português), baixado no primeiro uso para `~/.yby/models`. Os providers CLI não geram embeddings.
 
 ### Ollama Batch Embeddings
-Usa `/api/embed` (batch nativo, Ollama v0.5+) com batches de 50 textos. Fallback automático para `/api/embeddings` (sequencial) em versões antigas.
+Usa `/api/embed` (batch nativo, Ollama v0.5+), um texto por chamada, porque um UKI inteiro pode passar da janela do modelo. Fallback automático para `/api/embeddings` (sequencial) em versões antigas.
 
 ---
 

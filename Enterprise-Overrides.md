@@ -200,7 +200,7 @@ namespaces:
 
 ## Configuração Cloud em Environments
 
-O arquivo `.yby/environments.yaml` suporta configuração de clusters cloud gerenciados via `cloud_config`:
+O arquivo `.yby/environments.yaml` suporta configuração de clusters cloud gerenciados via `cloud`:
 
 ### Campos por Provider
 
@@ -225,7 +225,7 @@ O arquivo `.yby/environments.yaml` suporta configuração de clusters cloud gere
 environments:
   prod-aws:
     type: remote
-    cloud_config:
+    cloud:
       provider: aws
       region: sa-east-1
       cluster: prod-eks
@@ -252,7 +252,7 @@ cloud:
 environments:
   prod-azure:
     type: remote
-    cloud_config:
+    cloud:
       provider: azure
       cluster: prod-aks
       resource_group: rg-platform
@@ -280,7 +280,7 @@ cloud:
 environments:
   prod-gcp:
     type: remote
-    cloud_config:
+    cloud:
       provider: gcp
       cluster: prod-gke
       project_id: meu-projeto-id
@@ -303,14 +303,15 @@ cloud:
 
 ## Integracao com Bootstrap
 
-O arquivo de overrides tambem afeta o `yby bootstrap`:
+O `yby bootstrap cluster` não lê o arquivo de overrides nem aceita `--config` (a flag só existe no `yby init`). Os overrides chegam ao cluster pelo que o `yby init --config` gerou: os `values.yaml` dos charts `bootstrap` e `cluster-config` saem com eles aplicados.
 
-- **Helm repo**: Usa o mirror configurado em `helm.repoBaseURL`
-- **Chart versions**: Instala a versao especificada em `helm.versions.argocd`
-- **Namespaces**: Cria namespaces com o prefixo configurado
-- **Registry**: Templates gerados ja apontam para o registry privado
+- **Namespaces**: Nomes com o prefixo configurado
+- **Registry**: Imagens apontando para o registry privado
+- **Chart versions**: Versões de `keda` e `kepler` em `helm.versions`
+- **Ingress e TLS**: Ingress class e issuer configurados
 
 ```bash
-# O bootstrap respeita os mesmos overrides
-yby bootstrap --config .yby/overrides.yaml
+# Os overrides entram na geração; o bootstrap instala o que foi gerado
+yby init --config .yby/overrides.yaml
+yby bootstrap cluster
 ```
