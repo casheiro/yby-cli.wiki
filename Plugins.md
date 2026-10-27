@@ -35,7 +35,7 @@ O `install` registra o plugin como confiável (o SHA-256 do binário); se não c
 
 Só entram executáveis chamados `yby-plugin-<nome>` (no Windows, `yby-plugin-<nome>.exe`). O nome do plugin, porém, é o `name` que o `manifest` responde: é ele que vira o comando (`yby <nome>`), que o `yby plugin trust`, o `remove` e o `update` aceitam e que decide a repetição entre as pastas (o yby lê a global primeiro; com o mesmo nome nas duas, vale o da global). Use o mesmo nome do arquivo.
 
-**Confiança:** o yby só roda o `command` de plugin confiável, venha de qual pasta vier. O `manifest` de todo `yby-plugin-*` das duas pastas roda a cada execução do yby, mesmo sem confiança, e o `yby init` roda os hooks `context` e `assets` sem conferir a confiança: não deixe executável desconhecido em `.yby/plugins` (nem o de um repositório clonado). Plugin copiado à mão para a pasta precisa de `yby plugin trust <nome>`; se o binário mudar, a confiança cai e é preciso confirmar de novo. O mesmo vale para os arquivos do projeto que um repositório clonado pode trazer: `.yby/tools/*.yaml` (ferramentas do Bard) e `.yby/prompts/*.txt` só valem depois de `yby plugin trust <arquivo>` (por exemplo `yby plugin trust .yby/tools/backup.yaml`), e a confiança cai quando o arquivo muda. Os arquivos confiáveis ficam em `~/.yby/trusted-files.json`.
+**Confiança:** o yby só roda plugin confiável, venha de qual pasta vier, nem que seja para ler o `manifest`. Plugin copiado à mão para a pasta (inclusive o de um repositório clonado, em `.yby/plugins`) aparece na ajuda e no `yby plugin list` pelo nome do arquivo, como "não confiável · rode yby plugin trust <nome>", e não roda até `yby plugin trust <nome>`; o `yby init` pula os hooks dele e avisa. Se o binário mudar, a confiança cai e é preciso confirmar de novo. O mesmo vale para os arquivos do projeto que um repositório clonado pode trazer: `.yby/tools/*.yaml` (ferramentas do Bard) e `.yby/prompts/*.txt` só valem depois de `yby plugin trust <arquivo>` (por exemplo `yby plugin trust .yby/tools/backup.yaml`), e a confiança cai quando o arquivo muda. Os arquivos confiáveis ficam em `~/.yby/trusted-files.json`.
 
 ---
 
@@ -134,6 +134,7 @@ O **Sentinel** usa **Polaris** e **OPA** como backends de segurança, com IA par
     *   **Polaris SDK**: pod security, boas práticas, limites de recursos, probes, topologia; achados agrupados por check
     *   **OPA SDK**: políticas Rego embarcadas para RBAC e rede
     *   **Checks internos**: só rodam quando nenhum dos dois varre. O `cosign` só verifica com chave ou identidade configuradas; o que não pôde ser verificado entra como "não rodou" (`nao_rodaram` no JSON), sem virar achado.
+*   **Namespace**: `-n <namespace>`; sem ele, o do ambiente pedido ao core (`yby -c <ambiente> sentinel …`), depois o do contexto do kubeconfig e, por fim, `default`.
 *   **Scan**: `yby sentinel scan -n <namespace>`
     *   Achados só do namespace pedido, em colunas e em ordem fixa, com um resumo das recomendações da IA. `--no-ai` dispensa as recomendações.
     *   Uma seção por categoria, na tela e no relatório: segurança dos pods, RBAC, rede, secrets, cadeia de suprimentos, confiabilidade e eficiência.
@@ -150,7 +151,7 @@ O **Sentinel** usa **Polaris** e **OPA** como backends de segurança, com IA par
     *   Só entram as correções seguras: `allowPrivilegeEscalation: false` e `capabilities.drop: [ALL]`. As outras ficam sem correção automática, e a tela diz quantas. Pod sem dono, ReplicaSet sem Deployment, Job solto e recursos do Argo CD são recusados com o motivo.
 *   **Investigação com IA**: `yby sentinel investigate <pod> -n <namespace>`
     *   Confere a saúde do pod antes do cache e da IA; pod saudável não gasta IA (um reinício só conta se o contêiner terminou nas últimas 2 h)
-    *   Coleta os logs de cada contêiner (com os da execução anterior nos que reiniciaram), os eventos e, com um ambiente pedido ao core (`yby -c <ambiente> sentinel …`), as métricas do `kubectl top`. Tudo passa pela redação de segredos antes de ir à IA. Devolve diagnóstico, confiança, sugestão e o comando sugerido
+    *   Coleta os logs de cada contêiner (com os da execução anterior nos que reiniciaram), os eventos e as métricas do `kubectl top`, no mesmo cluster em que o pod foi lido (até 5 s; sem `kubectl` ou sem metrics-server, segue sem elas). Tudo passa pela redação de segredos antes de ir à IA. Devolve diagnóstico, confiança, sugestão e o comando sugerido
     *   `--no-ai` só coleta: mostra o estado do pod, os eventos e o fim dos logs, já sem segredos, sem chamar a IA nem o cache
     *   Cache em `~/.yby/sentinel/cache/` (TTL 1 h), por pod (contexto, UID e reinícios) e logs; `--no-cache` pergunta à IA de novo
     *   Saída: `-o terminal|json|markdown`, com `-f <arquivo>`
@@ -273,7 +274,7 @@ Quando o usuário roda `yby -c staging meu-plugin scan -n payments`, o `YBY_PLUG
 *   `YBY_BIN` traz o caminho do executável do yby que abriu o plugin. Um plugin que abre outro roda `$YBY_BIN <plugin> …` e passa pelo mesmo core e pela verificação de confiança.
 
 #### 3. O Hook `context` (Fornecimento de Dados)
-Permite que o plugin forneça dados ao contexto do projeto. O `yby init` roda o hook de todos os plugins que o declaram (sem conferir a confiança), e os plugins com `consome_contexto` recebem o resultado. O **Atlas**, por exemplo, fornece o `blueprint` com os componentes do projeto.
+Permite que o plugin forneça dados ao contexto do projeto. O `yby init` roda o hook dos plugins confiáveis que o declaram, e os plugins com `consome_contexto` recebem o resultado. O **Atlas**, por exemplo, fornece o `blueprint` com os componentes do projeto.
 
 **Payload de Entrada:**
 ```json

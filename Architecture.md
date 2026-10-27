@@ -242,7 +242,7 @@ yby [-c ambiente] <plugin> [args do plugin]
        |
        v
 Discover: ~/.yby/plugins, depois ./.yby/plugins (mesmo nome: vale o primeiro achado)
-       |  roda o hook manifest de cada yby-plugin-*, sem verificar confiança
+       |  roda o hook manifest só dos confiáveis; o não confiável entra pelo nome do arquivo
        v
 Contexto do command (barato e/ou caro, abaixo)
        |  ambiente pedido que não existe → ERR_CONFIG_INVALID
@@ -257,7 +257,7 @@ RunInteractive:
 
 | Hook | Uso |
 | :--- | :--- |
-| `manifest` | Nome, versão, descrição, hooks e `consome_contexto`, dentro de `data`. Lido na descoberta, a cada `yby`, sem verificar confiança. |
+| `manifest` | Nome, versão, descrição, hooks e `consome_contexto`, dentro de `data`. Lido na descoberta, a cada `yby`, só dos plugins confiáveis. |
 | `context` | O plugin **fornece** dados (o Atlas dá o blueprint, o Synapstor o estado do índice lido de `.synapstor/.index/manifest.json`). O `yby init` junta as respostas. |
 | `command` | Execução interativa, quando o usuário chama `yby <plugin>`. |
 | `assets` | Pasta de templates que o `yby init` põe por cima dos do core no scaffold. |
@@ -284,7 +284,7 @@ Declarar o hook `context` é fornecer contexto, não consumir. O que chega ao `c
 
 ### Confiança
 
-*   **Binários**: o `yby plugin install` registra o SHA-256 do binário em `~/.yby/plugins/trusted.json`; um plugin copiado à mão (inclusive em `./.yby/plugins`, que um repositório clonado pode trazer) só abre pelo `yby <plugin>` depois de `yby plugin trust <nome>`, e os hooks `context` que o `yby <plugin>` junta para quem consome contexto passam pela mesma verificação. Se o binário mudar, o checksum não bate e o core recusa. A verificação não cobre tudo: a descoberta executa todo `yby-plugin-*` das duas pastas para ler o `manifest` a cada `yby`, e o `yby init` roda os hooks `context` e `assets` sem conferir a confiança.
+*   **Binários**: o `yby plugin install` registra o SHA-256 do binário em `~/.yby/plugins/trusted.json`; um plugin copiado à mão (inclusive em `./.yby/plugins`, que um repositório clonado pode trazer) só abre pelo `yby <plugin>` depois de `yby plugin trust <nome>`, e os hooks `context` que o `yby <plugin>` junta para quem consome contexto passam pela mesma verificação. Se o binário mudar, o checksum não bate e o core recusa. A descoberta também confere: o `manifest` só roda nos confiáveis (pelo carimbo de caminho, tamanho e mtime que o registro guarda, sem recalcular o hash a cada `yby`), e o não confiável entra com um manifesto sintético, pelo nome do arquivo e só com o `command`, que cai na verificação do executor. O `yby plugin` e o `yby init` usam a mesma verificação; o init pula os hooks dos não confiáveis e avisa. O registro é gravado num temporário e trocado por `Rename`.
 *   **Arquivos do projeto**: `.yby/tools/*.yaml` (ferramentas do Bard) e `.yby/prompts/*.txt` só valem depois de `yby plugin trust <arquivo>`, que guarda o SHA-256 em `~/.yby/trusted-files.json`. Se o arquivo mudar, a confiança cai.
 *   **Plugin chamado por plugin**: o Bard só roda o Sentinel e o Atlas que passam pela mesma verificação; sem ela, o `/ferramentas` mostra "não confiável · rode yby plugin trust <nome>".
 

@@ -29,11 +29,11 @@ O Viz e o Sentinel não leem o ambiente ativo: ficam no current-context do kubec
 
 ```bash
 yby -c staging viz                        # kubeconfig, contexto e namespace do ambiente
-yby -c staging sentinel scan -n payments  # kubeconfig e contexto do ambiente; namespace pelo -n (sem ele, default)
+yby -c staging sentinel scan              # kubeconfig, contexto e namespace do ambiente
 YBY_ENV=staging yby viz
 ```
 
-O scan do Sentinel não usa o namespace do ambiente: sem `-n`, varre o `default`.
+Sem `-n`, o `sentinel scan` e o `investigate` usam o namespace do ambiente pedido; sem ambiente (ou num ambiente sem namespace), o do contexto do kubeconfig, como o kubectl e o Viz; `default` só quando nenhum dos dois diz. Em scripts, passe `-n`.
 
 Rode na pasta que tem o `.yby/` (num monorepo, em `infra/`): o `-c` lê o `environments.yaml` só da pasta atual. Ambiente que não existe no `environments.yaml` dá erro antes de o plugin abrir.
 
